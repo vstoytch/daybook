@@ -209,7 +209,7 @@ button,input{font:inherit;color:inherit}
 </style>
 <section class="wrap" id="guitar" hidden>
   <div class="sec-h"><h2>Guitar practice</h2><p>Metronome, chord trainer, change counter, progress graphs and a 3-month course</p></div>
-  <div class="gtabs" role="tablist"><button class="gtab on" data-p="met" role="tab">Metronome</button><button class="gtab" data-p="chd" role="tab">Chord trainer</button><button class="gtab" data-p="cnt" role="tab">Change counter</button><button class="gtab" data-p="prg" role="tab">Progress</button><button class="gtab" data-p="crs" role="tab">Course</button></div>
+  <div class="gtabs" role="tablist"><button class="gtab on" data-p="met" role="tab">Metronome</button><button class="gtab" data-p="chd" role="tab">Chord trainer</button><button class="gtab" data-p="cnt" role="tab">Change counter</button><button class="gtab" data-p="lib" role="tab">Chord library</button><button class="gtab" data-p="prg" role="tab">Progress</button><button class="gtab" data-p="crs" role="tab">Course</button></div>
 
   <div class="gpane on" id="p-met">
     <div class="met-top"><button class="rnd" id="mDown" aria-label="Slower">−</button><div class="bpmbox"><input id="mBpm" type="number" min="30" max="300" inputmode="numeric" aria-label="Beats per minute"><small>BPM · <span id="mName"></span></small></div><button class="rnd" id="mUp" aria-label="Faster">+</button></div>
@@ -241,6 +241,41 @@ button,input{font:inherit;color:inherit}
     <div class="grow"><button class="gbtn" id="cSkip">Skip</button><button class="gbtn" id="cFree">Free play</button><label>Mic sensitivity <input type="range" id="cSens" min="1" max="10"></label></div>
     <p class="ghelp">A change is timed from the moment a new chord appears until I hear it ringing correctly. If I clearly hear a different chord first, that change counts as not clean. Strum the chord and let it ring: the bar fills while I hear the right notes, and after about half a second you move on. Works best in a quiet room, with the phone 30–50 cm from the guitar and the guitar in tune. If nothing registers, raise the sensitivity. Nothing is recorded or sent anywhere: the sound is analysed on your device only.</p>
   </div>
+  <div class="gpane" id="p-lib">
+    <style>
+    .lpick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+    .lpick button{min-width:46px;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+    .lpick button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+    .lhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:14px 0 6px}
+    .lname{font:800 52px/1 Fraunces,serif}.lname small{display:block;font:600 15px "Public Sans",sans-serif;color:var(--mute);margin-top:6px}
+    .lnotes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}.lnotes span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:14px}.lnotes span b{margin-right:4px}
+    .lgrid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start;margin:10px 0}
+    @media(max-width:640px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+    .lbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;place-items:center}
+    .lbox svg{width:100%;max-width:220px;height:auto;color:var(--ink)}
+    .ltips{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+    .ltips h4{margin:0 0 6px;font-size:16px}.ltips ul{margin:0;padding-left:18px}.ltips li{margin:4px 0;font-size:15px}
+    .lneck{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px;margin:10px 0}
+    .lneck svg{display:block;min-width:640px;width:100%;height:auto;color:var(--ink)}
+    .lvars{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+    .lvar{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:center;font:600 13px "Public Sans",sans-serif;color:var(--ink)}
+    .lvar.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}.lvar svg{width:100%;max-width:110px;height:auto;display:block;margin:0 auto 4px;color:var(--ink)}
+    .lvar em{display:block;font-style:normal;color:var(--mute);font-weight:500}
+    </style>
+    <div class="grow" style="margin-top:0"><label>Find a chord <input id="lQ" placeholder="e.g. F#m, Cmaj7, Bb" style="width:170px" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
+    <div class="lpick" id="lRoots" aria-label="Root note"></div>
+    <div class="lpick" id="lTypes" aria-label="Chord type"></div>
+    <div class="lhead"><div class="lname" id="lName">C<small id="lSub">major</small></div>
+      <div class="grow" style="margin:0"><button class="gbtn pri" id="lStrum">Hear it</button><button class="gbtn" id="lArp">Note by note</button><button class="gbtn" id="lPrac">Practise it</button></div></div>
+    <div class="lnotes" id="lNotes"></div>
+    <div class="lgrid"><div class="lbox" id="lBox"></div><div class="ltips" id="lTips"></div></div>
+    <div class="grow" style="margin:12px 0 0"><b style="flex:1">On the fretboard</b><label><input type="checkbox" id="lAll" style="min-height:0;width:20px;height:20px"> Show every chord note</label></div>
+    <div class="lneck" id="lNeck"></div>
+    <h4 style="margin:16px 0 8px;font-size:18px">Variations</h4>
+    <div class="lvars" id="lVars"></div>
+    <p class="ghelp">Numbers in the dots are the fingers: 1 index, 2 middle, 3 ring, 4 little finger. O means play the open string, × means don't play it. A bar across several strings is a barre with one finger. On the fretboard the thickest string is at the bottom.</p>
+  </div>
+
   <div class="gpane" id="p-cnt">
     <datalist id="chlist"><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>A</option><option>B7</option><option>Am</option><option>Dm</option><option>Em</option><option>Bm</option><option>F#m</option><option>A7</option><option>D7</option><option>E7</option><option>G7</option><option>C7</option><option>Cmaj7</option><option>Fmaj7</option></datalist>
     <div class="grow" style="margin-top:0"><label>From <input id="kFrom" list="chlist" style="width:92px" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>To <input id="kTo" list="chlist" style="width:92px" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Length <select id="kLen"><option value="0">Free</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></label><label>Count by <select id="kBy"><option value="tap">Tapping the button</option><option value="strum">Each strum (microphone)</option></select></label></div>
@@ -363,7 +398,7 @@ addEventListener('hashchange',route);
 
 /* sub-tabs */
 const tabs=[...document.querySelectorAll('.gtab')];
-function showTab(p){tabs.forEach(b=>{b.classList.toggle('on',b.dataset.p===p);b.setAttribute('aria-selected',b.dataset.p===p)});document.querySelectorAll('.gpane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='chd')drawChroma(1);if(p==='prg')renderProg()}
+function showTab(p){tabs.forEach(b=>{b.classList.toggle('on',b.dataset.p===p);b.setAttribute('aria-selected',b.dataset.p===p)});document.querySelectorAll('.gpane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='chd')drawChroma(1);if(p==='prg')renderProg();if(p==='lib')libDraw()}
 tabs.forEach(b=>b.onclick=()=>showTab(b.dataset.p));
 
 /* sound helpers */
@@ -702,6 +737,100 @@ function renderProg(){renderCount();renderTempo();
   $('pMins').innerHTML=ml.length?bars(ml.map(m=>({k:new Date(m.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),p:m.c/mm*100,v:`<b>${m.c}</b> · ${escH(m.set)}`}))):'<p class="pempty">No challenge yet. Start one from the Chord trainer.</p>'}
 $('pReset').onclick=()=>{if(!$('pReset').dataset.sure){$('pReset').dataset.sure=1;$('pReset').textContent='Tap again to erase all progress';setTimeout(()=>{delete $('pReset').dataset.sure;$('pReset').textContent='Reset progress'},4000);return}
   LOG.length=0;MINS.length=0;TEMPO.length=0;CNT.length=0;ls.set('gp.cnt',CNT);ls.set('gp.log',LOG);ls.set('gp.min',MINS);ls.set('gp.tempo',TEMPO);delete $('pReset').dataset.sure;$('pReset').textContent='Reset progress';renderProg();speedUi()}
+
+/* chord library: pick a chord, see it as a box and on the neck, with variations and finger tips */
+const LT=[['','major'],['m','minor'],['7','7'],['m7','m7'],['maj7','maj7'],['sus2','sus2'],['sus4','sus4'],['5','5 (power)'],['dim','dim'],['aug','aug']];
+const TYPE_INFO={'':'Major: bright and happy.','m':'Minor: darker and sadder.','7':'Dominant 7: bluesy, wants to move on.','m7':'Minor 7: soft, smooth minor.','maj7':'Major 7: dreamy, jazzy.','sus2':'Sus2: open and floating, neither major nor minor.','sus4':'Sus4: tense, usually resolves back to the major.','5':'Power chord: just root and fifth, the core of rock and metal with distortion.','dim':'Diminished: tense and dark.','aug':'Augmented: eerie, unresolved.'};
+const IV={0:'R',2:'2',3:'♭3',4:'3',5:'4',6:'♭5',7:'5',8:'♯5',10:'♭7',11:'7'};
+/* open shapes: frets low E to high E (-1 = don't play), fingers (0 = open) */
+const OF={C:['x32010','x32010'],Cmaj7:['x32000','x32000'],C7:['x32310','x32410'],Cadd9:['x32033','x21034'],Csus2:['x30013','x30014'],Csus4:['x33011','x34011'],
+ D:['xx0232','xx0132'],Dm:['xx0231','xx0231'],D7:['xx0212','xx0213'],Dm7:['xx0211','xx0211'],Dmaj7:['xx0222','xx0123'],Dsus2:['xx0230','xx0130'],Dsus4:['xx0233','xx0134'],D5:['xx023x','xx013x'],
+ E:['022100','023100'],Em:['022000','023000'],E7:['020100','020100'],Em7:['022030','012030'],Emaj7:['021100','031200'],Esus4:['022200','023400'],E5:['022xxx','012xxx'],
+ F:['133211','134211'],Fmaj7:['xx3210','xx3210'],
+ G:['320003','210003'],G7:['320001','320001'],Gmaj7:['320002','320001'],Gsus4:['330013','230014'],G5:['355xxx','134xxx'],
+ A:['x02220','x01230'],Am:['x02210','x02310'],A7:['x02020','x02030'],Am7:['x02010','x02010'],Amaj7:['x02120','x02130'],Asus2:['x02200','x01200'],Asus4:['x02230','x01240'],A5:['x022xx','x012xx'],
+ B7:['x21202','x21304'],Bm:['x24432','x13421'],Bm7:['x20202','x20304']};
+/* extra easy or alternative shapes */
+const ALT={F:[['xx3211','xx3211','Small F']],Bm:[['xx4432','xx3421','Small Bm']],G:[['320033','210034','Rock G'],['xx0003','xx0003','Easy G']],C:[['x32013','x32014','C with G on top']],Fm:[['xx3111','xx3111','Small Fm']]};
+const SHP={E:{'':[[0,2,2,1,0,0],[1,3,4,2,1,1]],m:[[0,2,2,0,0,0],[1,3,4,1,1,1]],'7':[[0,2,0,1,0,0],[1,3,1,2,1,1]],m7:[[0,2,0,0,0,0],[1,3,1,1,1,1]],maj7:[[0,-1,1,1,0,-1],[1,0,3,4,2,0]],sus4:[[0,2,2,2,0,0],[1,2,3,4,1,1]],'5':[[0,2,2,-1,-1,-1],[1,3,4,0,0,0]]},
+ A:{'':[[-1,0,2,2,2,0],[0,1,2,3,4,1]],m:[[-1,0,2,2,1,0],[0,1,3,4,2,1]],'7':[[-1,0,2,0,2,0],[0,1,3,1,4,1]],m7:[[-1,0,2,0,1,0],[0,1,3,1,2,1]],maj7:[[-1,0,2,1,2,0],[0,1,3,2,4,1]],sus2:[[-1,0,2,2,0,0],[0,1,3,4,1,1]],sus4:[[-1,0,2,2,3,0],[0,1,2,3,4,1]],'5':[[-1,0,2,2,-1,-1],[0,1,3,4,0,0]],dim:[[-1,0,1,2,1,-1],[0,1,2,4,3,0]],aug:[[-1,0,3,2,2,-1],[0,1,4,2,3,0]]}};
+const OPENS=[40,45,50,55,59,64];
+const fx=s=>[...s].map(c=>c==='x'?-1:+c);
+function libName(r,q){return NN[r]+q}
+function libVoicings(r,q){const out=[],seen=new Set(),nm=libName(r,q),add=v=>{const k=v.f.join(',');if(!seen.has(k)){seen.add(k);out.push(v)}};
+  if(OF[nm])add({f:fx(OF[nm][0]),g:fx(OF[nm][1]),kind:'open',label:'Open chord'});
+  (ALT[nm]||[]).forEach(a=>add({f:fx(a[0]),g:fx(a[1]),kind:'easy',label:a[2]}));
+  for(const sh of ['E','A']){const d=SHP[sh][q];if(!d)continue;let b=(r-(sh==='E'?4:9)+12)%12;if(b===0)b=12;if(b>11&&q!=='5')continue;
+    add({f:d[0].map(v=>v<0?-1:v+b),g:d[1],kind:q==='5'?'power':'barre',shape:sh,label:q==='5'?`Power chord, root on ${sh==='E'?'6th':'5th'} string`:`Barre, ${sh} shape, fret ${b}`})}
+  if(q===''||q==='m')for(const sh of ['E','A']){let b=(r-(sh==='E'?4:9)+12)%12;if(b===0)b=12;const d=SHP[sh]['5'];add({f:d[0].map(v=>v<0?-1:v+b),g:d[1],kind:'power',shape:sh,label:`Power chord (${NN[r]}5), simpler`})}
+  return out}
+function noteAt(si,fr){return (OPENS[si]+fr)%12}
+/* chord box with finger numbers and barres */
+function libBox(v,big){const fr=v.f,pos=fr.filter(f=>f>0),mx=Math.max(0,...pos),base=mx<=5?1:Math.min(...pos),N=5,W=big?200:110,sx=big?30:16,sy=big?34:20,dx=(W-2*sx)/5,dy=big?34:18,H=sy+N*dy+(big?28:8),r=big?12:6.5;
+  const X=i=>sx+i*dx,Y=j=>sy+j*dy;let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  for(let j=0;j<=N;j++)s+=`<line x1="${X(0)}" x2="${X(5)}" y1="${Y(j)}" y2="${Y(j)}" stroke="currentColor" stroke-opacity=".45" stroke-width="${j===0&&base===1?(big?5:3):1}"/>`;
+  for(let i=0;i<6;i++)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(0)}" y2="${Y(N)}" stroke="currentColor" stroke-opacity=".6" stroke-width="${big?1.4:1}"/>`;
+  if(base>1)s+=`<text x="${X(0)-(big?8:5)}" y="${Y(0)+dy/2+4}" text-anchor="end" font-size="${big?13:9}" fill="currentColor">${base}fr</text>`;
+  const bars={};fr.forEach((f,i)=>{const g=v.g[i];if(f>0&&g>0){const k=g+'|'+f;(bars[k]=bars[k]||[]).push(i)}});
+  for(const k in bars){const a=bars[k];if(a.length>1){const f=+k.split('|')[1],y=Y(f-base)+dy/2;s+=`<rect x="${X(a[0])-r}" y="${y-r}" width="${X(a[a.length-1])-X(a[0])+2*r}" height="${2*r}" rx="${r}" fill="var(--acc)" opacity=".85"/>`}}
+  fr.forEach((f,i)=>{const yT=sy-(big?12:7);if(f<0)s+=`<text x="${X(i)}" y="${yT+4}" text-anchor="middle" font-size="${big?15:10}" fill="currentColor">×</text>`;
+    else if(f===0)s+=`<circle cx="${X(i)}" cy="${yT}" r="${big?6:3.5}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
+    else{const y=Y(f-base)+dy/2;s+=`<circle cx="${X(i)}" cy="${y}" r="${r}" fill="var(--acc)"/>`;if(big&&v.g[i]>0)s+=`<text x="${X(i)}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${v.g[i]}</text>`}});
+  if(big)fr.forEach((f,i)=>{if(f>=0)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${NN[noteAt(i,f)]}</text>`});
+  return s+'</svg>'}
+/* horizontal neck, frets 0-15, thickest string at the bottom */
+function libNeck(v,r,q,all){const F=15,W=900,L=34,T=16,sp=24,H=T+5*sp+30,fw=(W-L-10)/F,x=f=>f===0?L-14:L+(f-.5)*fw,y=si=>T+(5-si)*sp;
+  const tones=new Set(QI[q].map(i=>(r+i)%12));let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chord on the fretboard">`;
+  for(let f=0;f<=F;f++)s+=`<line x1="${L+f*fw}" x2="${L+f*fw}" y1="${T}" y2="${y(0)}" stroke="currentColor" stroke-opacity="${f===0?.9:.3}" stroke-width="${f===0?5:1.5}"/>`;
+  [3,5,7,9,15].forEach(f=>s+=`<circle cx="${L+(f-.5)*fw}" cy="${T+2.5*sp}" r="5" fill="currentColor" opacity=".12"/>`);s+=`<circle cx="${L+11.5*fw}" cy="${T+1.5*sp}" r="5" fill="currentColor" opacity=".12"/><circle cx="${L+11.5*fw}" cy="${T+3.5*sp}" r="5" fill="currentColor" opacity=".12"/>`;
+  for(let si=0;si<6;si++)s+=`<line x1="${L}" x2="${W-10}" y1="${y(si)}" y2="${y(si)}" stroke="currentColor" stroke-opacity=".55" stroke-width="${1+(5-si)*.35}"/><text x="6" y="${y(si)+4}" font-size="11" fill="currentColor" opacity=".7">${NN[noteAt(si,0)]}</text>`;
+  for(let f=1;f<=F;f++)if([1,3,5,7,9,12,15].includes(f))s+=`<text x="${L+(f-.5)*fw}" y="${H-6}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${f}</text>`;
+  if(all)for(let si=0;si<6;si++)for(let f=0;f<=F;f++){const n=noteAt(si,f);if(!tones.has(n))continue;const root=n===r;s+=`<circle cx="${x(f)}" cy="${y(si)}" r="9" fill="${root?'var(--acc)':'var(--bg)'}" stroke="var(--acc)" stroke-width="2" opacity=".9"/><text x="${x(f)}" y="${y(si)+3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="${root?'#fff':'currentColor'}">${NN[n]}</text>`}
+  v.f.forEach((f,i)=>{if(f<0){s+=`<text x="${L-14}" y="${y(i)+5}" text-anchor="middle" font-size="14" fill="currentColor">×</text>`;return}
+    const cx=x(f),cy=y(i),root=noteAt(i,f)===r;s+=`<circle cx="${cx}" cy="${cy}" r="11" fill="${f===0?'var(--bg)':root?'#c2410c':'var(--acc)'}" stroke="${f===0?'currentColor':'none'}" stroke-width="1.5"/>`;
+    s+=`<text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${f===0?'currentColor':'#fff'}">${f===0?'O':(v.g[i]||'')}</text>`});
+  return s+'</svg>'}
+function libTips(r,q,v){const nm=libName(r,q),t=[];const S={
+  C:'The hardest open chord for most beginners: keep your thumb low behind the neck so the fingers can stretch, and arch the ring finger so it doesn\'t touch the D string.',
+  'C!':'From Am to C only the ring finger moves, from the G string to the A string, 3rd fret. Fingers 1 and 2 stay where they are.',
+  G:'Fingering 2-1-3 is shown here. Many players use 3-2-4 instead: then going to C, fingers 3 and 2 simply move down one string each.',
+  D:'A small triangle on the top three strings. Strum from the open D string only, not the two thick strings.',
+  A:'Three fingers squeezed into the 2nd fret. Angle them slightly so they fit, or barre them with one finger later on. Don\'t play the low E.',
+  E:'Exactly the same shape as Am, moved up one string. Learning one gives you the other.',
+  Am:'Same shape as E, one string lower. All but the low E string ring.',
+  Em:'The easiest chord: two fingers on the 2nd fret and all six strings ring.',
+  Dm:'Index finger on the high E, 1st fret. Strum from the D string.',
+  F:'The full barre is hard at first. Start with the small F (xx3211, see the variations), where the index presses only the two thinnest strings, then add the bass notes later.',
+  Bm:'A barre from the A string at the 2nd fret. The small Bm in the variations is a good way in.',
+  B7:'Four fingers: keep the little finger arched on the high E so the B string still rings. Very common in songs in E.',
+  Cadd9:'From Rock G (in the G variations), fingers 1 and 2 move down one string and fingers 3 and 4 stay put. A favourite in pop and rock.',
+  E7:'Like E with the ring finger lifted off: simple and bluesy.',A7:'Like A with the middle string left open.',D7:'An upside-down D shape. Strum from the D string.',G7:'Index on the high E 1st fret: G7 often leads to C.',Fmaj7:'Like the small F with the high E left open. A gentle substitute for F.'};
+  if(S[nm])t.push(S[nm]);if(nm==='C')t.push(S['C!']);
+  if(v.kind==='open'||v.kind==='easy')t.push('Press just behind the fret wire with your fingertips, nails short, knuckles arched. Then pick each string one at a time to find any that buzz or are muted.');
+  if(v.kind==='barre'){t.push('Roll the index finger slightly onto its bony edge and keep it right behind the fret. Thumb behind the middle of the neck, not over the top.');
+    t.push(v.shape==='E'?'This is the E shape: the root is the note under your index on the thickest string, so you can slide it to any chord.':'This is the A shape: the root is on the A string under your index. The tip of your index can touch the low E string to keep it quiet.');
+    t.push('Use a little backward pull from your arm instead of squeezing harder with the thumb. Learn it as a power chord first, then add the other fingers.')}
+  if(v.kind==='power')t.push('Index finger on the root, ring and little finger two frets higher on the next strings. Let the index lie lightly on the other strings to mute them, and palm-mute at the bridge for a heavy metal sound.');
+  t.push(TYPE_INFO[q]);return `<h4>How to place your fingers</h4><ul>${t.map(x=>`<li>${escH(x)}</li>`).join('')}</ul>`}
+let lib={r:0,q:'',vi:0};{const sv=ls.get('gl.chord',null);if(sv)lib={r:sv.r,q:sv.q,vi:0}}
+$('lRoots').innerHTML=NN.map((n,i)=>`<button data-r="${i}">${n}</button>`).join('');
+$('lTypes').innerHTML=LT.map(([q,l])=>`<button data-q="${q}">${l}</button>`).join('');
+$('lRoots').onclick=e=>{const b=e.target.closest('button');if(b){lib.r=+b.dataset.r;lib.vi=0;libDraw()}};
+$('lTypes').onclick=e=>{const b=e.target.closest('button');if(b){lib.q=b.dataset.q;lib.vi=0;libDraw()}};
+$('lVars').onclick=e=>{const b=e.target.closest('.lvar');if(b){lib.vi=+b.dataset.i;libDraw()}};
+$('lAll').onchange=()=>libDraw();
+$('lQ').onchange=e=>{const c=parseChord(e.target.value);if(!c){e.target.value='';return}const raw=e.target.value.trim(),m=raw.match(/(maj7|m7|sus2|sus4|dim|aug|5|7|m)?$/i);
+  let q=c.q;if(/sus2/i.test(raw))q='sus2';if(/(^|[^a-z])aug|\+/i.test(raw))q='aug';if(/dim|°/i.test(raw))q='dim';lib={r:c.r,q,vi:0};e.target.value='';libDraw()};
+function libCur(){const vs=libVoicings(lib.r,lib.q);return{vs,v:vs[Math.min(lib.vi,vs.length-1)]}}
+function libDraw(){const {vs,v}=libCur();ls.set('gl.chord',{r:lib.r,q:lib.q});
+  [...$('lRoots').children].forEach(b=>b.classList.toggle('on',+b.dataset.r===lib.r));[...$('lTypes').children].forEach(b=>b.classList.toggle('on',b.dataset.q===lib.q));
+  $('lName').firstChild.textContent=libName(lib.r,lib.q);$('lSub').textContent=(LT.find(x=>x[0]===lib.q)||[0,''])[1]+' · '+v.label;
+  $('lNotes').innerHTML=QI[lib.q].map(i=>`<span><b>${NN[(lib.r+i)%12]}</b>${IV[i]}</span>`).join('');
+  $('lBox').innerHTML=libBox(v,true);$('lTips').innerHTML=libTips(lib.r,lib.q,v);$('lNeck').innerHTML=libNeck(v,lib.r,lib.q,$('lAll').checked);
+  $('lVars').innerHTML=vs.map((x,i)=>`<button class="lvar${x===v?' on':''}" data-i="${i}">${libBox(x,false)}${escH(x.label)}<em>${x.f.map(f=>f<0?'x':f).join('')}</em></button>`).join('')}
+function libPlay(gap){const {v}=libCur(),ac=getAC();sess();let k=0;v.f.forEach((f,i)=>{if(f>=0)pluckNote(440*Math.pow(2,(OPENS[i]+f-69)/12),ac.currentTime+.03+(k++)*gap,.13)});tr.mute=performance.now()+2000+k*gap*1000}
+$('lStrum').onclick=()=>libPlay(.04);$('lArp').onclick=()=>libPlay(.32);
+$('lPrac').onclick=()=>{$('cSet').value=libName(lib.r,lib.q);if(tr.free)$('cFree').click();setList();showTab('chd');scrollTo(0,0)};
 
 /* init */
 setBpm(met.bpm);dots();mUi();
