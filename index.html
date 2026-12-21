@@ -762,11 +762,11 @@ function libVoicings(r,q){const out=[],seen=new Set(),nm=libName(r,q),add=v=>{co
   (ALT[nm]||[]).forEach(a=>add({f:fx(a[0]),g:fx(a[1]),kind:'easy',label:a[2]}));
   for(const sh of ['E','A']){const d=SHP[sh][q];if(!d)continue;let b=(r-(sh==='E'?4:9)+12)%12;if(b===0)b=12;if(b>11&&q!=='5')continue;
     add({f:d[0].map(v=>v<0?-1:v+b),g:d[1],kind:q==='5'?'power':'barre',shape:sh,label:q==='5'?`Power chord, root on ${sh==='E'?'6th':'5th'} string`:`Barre, ${sh} shape, fret ${b}`})}
-  if(q===''||q==='m')for(const sh of ['E','A']){let b=(r-(sh==='E'?4:9)+12)%12;if(b===0)b=12;const d=SHP[sh]['5'];add({f:d[0].map(v=>v<0?-1:v+b),g:d[1],kind:'power',shape:sh,label:`Power chord (${NN[r]}5), simpler`})}
+  if(q===''||q==='m')for(const sh of ['E','A']){let b=(r-(sh==='E'?4:9)+12)%12;if(b===0)b=12;const d=SHP[sh]['5'];add({f:d[0].map(v=>v<0?-1:v+b),g:d[1],kind:'power',shape:sh,label:`Power chord (${NN[r]}5), root on ${sh==='E'?'6th':'5th'} string`})}
   return out}
 function noteAt(si,fr){return (OPENS[si]+fr)%12}
 /* chord box with finger numbers and barres */
-function libBox(v,big){const fr=v.f,pos=fr.filter(f=>f>0),mx=Math.max(0,...pos),base=mx<=5?1:Math.min(...pos),N=5,W=big?200:110,sx=big?30:16,sy=big?34:20,dx=(W-2*sx)/5,dy=big?34:18,H=sy+N*dy+(big?28:8),r=big?12:6.5;
+function libBox(v,big){const fr=v.f,pos=fr.filter(f=>f>0),mx=Math.max(0,...pos),base=mx<=5?1:Math.min(...pos),N=5,W=big?200:110,sx=big?30:24,sy=big?34:20,dx=(W-2*sx)/5,dy=big?34:18,H=sy+N*dy+(big?28:8),r=big?12:6.5;
   const X=i=>sx+i*dx,Y=j=>sy+j*dy;let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
   for(let j=0;j<=N;j++)s+=`<line x1="${X(0)}" x2="${X(5)}" y1="${Y(j)}" y2="${Y(j)}" stroke="currentColor" stroke-opacity=".45" stroke-width="${j===0&&base===1?(big?5:3):1}"/>`;
   for(let i=0;i<6;i++)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(0)}" y2="${Y(N)}" stroke="currentColor" stroke-opacity=".6" stroke-width="${big?1.4:1}"/>`;
@@ -827,7 +827,7 @@ function libDraw(){const {vs,v}=libCur();ls.set('gl.chord',{r:lib.r,q:lib.q});
   $('lName').firstChild.textContent=libName(lib.r,lib.q);$('lSub').textContent=(LT.find(x=>x[0]===lib.q)||[0,''])[1]+' · '+v.label;
   $('lNotes').innerHTML=QI[lib.q].map(i=>`<span><b>${NN[(lib.r+i)%12]}</b>${IV[i]}</span>`).join('');
   $('lBox').innerHTML=libBox(v,true);$('lTips').innerHTML=libTips(lib.r,lib.q,v);$('lNeck').innerHTML=libNeck(v,lib.r,lib.q,$('lAll').checked);
-  $('lVars').innerHTML=vs.map((x,i)=>`<button class="lvar${x===v?' on':''}" data-i="${i}">${libBox(x,false)}${escH(x.label)}<em>${x.f.map(f=>f<0?'x':f).join('')}</em></button>`).join('')}
+  $('lVars').innerHTML=vs.map((x,i)=>`<button class="lvar${x===v?' on':''}" data-i="${i}">${libBox(x,false)}${escH(x.label)}<em>${x.f.map(f=>f<0?'x':f).join(x.f.some(f=>f>9)?'-':'')}</em></button>`).join('')}
 function libPlay(gap){const {v}=libCur(),ac=getAC();sess();let k=0;v.f.forEach((f,i)=>{if(f>=0)pluckNote(440*Math.pow(2,(OPENS[i]+f-69)/12),ac.currentTime+.03+(k++)*gap,.13)});tr.mute=performance.now()+2000+k*gap*1000}
 $('lStrum').onclick=()=>libPlay(.04);$('lArp').onclick=()=>libPlay(.32);
 $('lPrac').onclick=()=>{$('cSet').value=libName(lib.r,lib.q);if(tr.free)$('cFree').click();setList();showTab('chd');scrollTo(0,0)};
