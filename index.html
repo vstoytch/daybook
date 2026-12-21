@@ -193,12 +193,23 @@ button,input{font:inherit;color:inherit}
 .tbig{text-align:center;flex:none}.tbig span{display:block;font:800 44px/1 Fraunces,serif}.tbig small{font-weight:700;font-size:12px;color:var(--mute)}
 .tdots{display:flex;gap:8px;flex-wrap:wrap}.tdots i{width:22px;height:22px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#fff}
 .tdots i.hit{background:#2ea44f}.tdots i.miss{background:#c0392b}
-#pChart{width:100%;height:220px;display:block}
+#pChart,#pCChart{width:100%;height:220px;display:block}
+.kpair{text-align:center;font:800 40px/1.1 Fraunces,serif;margin:8px 0 4px}
+.kwrap{display:grid;place-items:center;margin:10px 0}
+.kbig{width:min(220px,60vw);aspect-ratio:1;border-radius:50%;border:0;background:var(--acc);color:#fff;font:800 26px/1.15 Fraunces,serif;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 8px 0 color-mix(in srgb,var(--acc) 60%,#000)}
+.kbig:active{transform:translateY(4px);box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 60%,#000)}
+.kbig span{display:block;font:600 14px "Public Sans",sans-serif;opacity:.85;margin-top:4px}
+.kbig.go{background:#2ea44f;box-shadow:0 8px 0 #1c6b33}
+.ktrend{text-align:center;font-weight:600;min-height:1.5em;margin:4px 0}
+.ktrend.up{color:#2ea44f}.ktrend.down{color:#c0392b}
+#kSpark{width:100%;height:70px;display:block}
+.speed b small{font:600 13px "Public Sans",sans-serif;margin-left:4px}
+.speed b small.up{color:#2ea44f}.speed b small.down{color:#c0392b}
 .pfil{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.pfil button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}.pfil button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <section class="wrap" id="guitar" hidden>
   <div class="sec-h"><h2>Guitar practice</h2><p>A metronome, and a chord trainer that listens to you play</p></div>
-  <div class="gtabs" role="tablist"><button class="gtab on" data-p="met" role="tab">Metronome</button><button class="gtab" data-p="chd" role="tab">Chord trainer</button><button class="gtab" data-p="prg" role="tab">Progress</button></div>
+  <div class="gtabs" role="tablist"><button class="gtab on" data-p="met" role="tab">Metronome</button><button class="gtab" data-p="chd" role="tab">Chord trainer</button><button class="gtab" data-p="cnt" role="tab">Change counter</button><button class="gtab" data-p="prg" role="tab">Progress</button></div>
 
   <div class="gpane on" id="p-met">
     <div class="met-top"><button class="rnd" id="mDown" aria-label="Slower">−</button><div class="bpmbox"><input id="mBpm" type="number" min="30" max="300" inputmode="numeric" aria-label="Beats per minute"><small>BPM · <span id="mName"></span></small></div><button class="rnd" id="mUp" aria-label="Faster">+</button></div>
@@ -230,8 +241,21 @@ button,input{font:inherit;color:inherit}
     <div class="grow"><button class="gbtn" id="cSkip">Skip</button><button class="gbtn" id="cFree">Free play</button><label>Mic sensitivity <input type="range" id="cSens" min="1" max="10"></label></div>
     <p class="ghelp">A change is timed from the moment a new chord appears until I hear it ringing correctly. If I clearly hear a different chord first, that change counts as not clean. Strum the chord and let it ring: the bar fills while I hear the right notes, and after about half a second you move on. Works best in a quiet room, with the phone 30–50 cm from the guitar and the guitar in tune. If nothing registers, raise the sensitivity. Nothing is recorded or sent anywhere: the sound is analysed on your device only.</p>
   </div>
+  <div class="gpane" id="p-cnt">
+    <datalist id="chlist"><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>A</option><option>B7</option><option>Am</option><option>Dm</option><option>Em</option><option>Bm</option><option>F#m</option><option>A7</option><option>D7</option><option>E7</option><option>G7</option><option>C7</option><option>Cmaj7</option><option>Fmaj7</option></datalist>
+    <div class="grow" style="margin-top:0"><label>From <input id="kFrom" list="chlist" style="width:92px" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>To <input id="kTo" list="chlist" style="width:92px" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Length <select id="kLen"><option value="0">Free</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></label><label>Count by <select id="kBy"><option value="tap">Tapping the button</option><option value="strum">Each strum (microphone)</option></select></label></div>
+    <div class="kpair" id="kPair">C ↔ D</div>
+    <div class="kwrap"><button class="kbig go" id="kTap">Start<span id="kTapSub">then tap at each change</span></button></div>
+    <div class="ktrend" id="kTrend" aria-live="polite"></div>
+    <div class="speed"><div><small>Changes</small><b id="kN">0</b></div><div><small>Time</small><b id="kT">0:00</b></div><div><small>Per minute</small><b id="kCpm">–</b></div><div><small>Last change</small><b id="kLast">–</b></div></div>
+    <svg id="kSpark" role="img" aria-label="Time of each change in this session"></svg>
+    <div class="grow"><button class="gbtn pri" id="kSave" disabled>Finish and save</button><button class="gbtn" id="kUndo" disabled>Undo last</button><button class="gbtn" id="kDrop" disabled>Discard</button></div>
+    <p class="ghelp">Pick two chords, press Start, and switch back and forth between them. Count each switch by tapping the big button, or choose "Each strum" and every strum is counted through the microphone, even if the chord isn't perfect. The bars above show how long each change took: if they get shorter, you're getting faster. Every saved session goes into the Progress tab, by session and by week.</p>
+  </div>
+
   <div class="gpane" id="p-prg">
     <div class="ptiles" id="pTiles"></div>
+    <div class="pgrp"><h3>Change counter</h3><p>Changes per minute for each pair of chords. Higher is faster.</p><div class="pfil" id="pCPair"></div><div class="pfil" id="pCView"></div><div class="ptiles" id="pCTiles" style="margin-bottom:8px"></div><svg id="pCChart" role="img" aria-label="Changes per minute over time"></svg><div id="pCList"></div></div>
     <div class="pgrp"><h3>Tempo you can change at</h3><p>Highest tempo at which you kept 7 of 8 chord changes in time, for each tempo test.</p><div class="pfil" id="pFil"></div><svg id="pChart" role="img" aria-label="Tempo test results over time"></svg><div id="pRuns"></div></div>
     <div class="pgrp"><h3>Change time per day</h3><p>Average seconds per chord change. Shorter bars mean faster changes.</p><div id="pDays"></div></div>
     <div class="pgrp"><h3>Your slowest changes</h3><p>Average and best time for each pair of chords. Practise the ones at the top.</p><div id="pPairs"></div></div>
@@ -251,7 +275,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* view switch: daily pages vs guitar practice */
 function route(){const g=location.hash==='#guitar';$('guitar').hidden=!g;$('daily').hidden=g;document.querySelector('.when').style.display=g?'none':'';
-  $('navg').style.color=g?'var(--ink)':'';if(g){scrollTo(0,0);drawChroma(1)}else{if(test.on)testEnd(false);if(micOn)micStop();const el=location.hash&&document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}}
+  $('navg').style.color=g?'var(--ink)':'';if(g){scrollTo(0,0);drawChroma(1)}else{if(test.on)testEnd(false);if(cnt.on)cntStop(true);if(micOn)micStop();const el=location.hash&&document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}}
 addEventListener('hashchange',route);
 
 /* sub-tabs */
@@ -385,6 +409,7 @@ $('cMic').onclick=()=>micOn?micStop():micStart();
 function listen(now){if(!micOn||!an)return;requestAnimationFrame(listen);const dt=Math.min(.1,(now-lastT)/1000);lastT=now;
 an.getFloatTimeDomainData(tb);let e=0;const n0=tb.length-4096;for(let i=n0;i<tb.length;i++)e+=tb[i]*tb[i];const rms=Math.sqrt(e/4096);
 const gate=.03*Math.pow(.62,+$('cSens').value-1),on=rms>gate;
+if(cnt.on){strum(now,rms,gate);$('cLvl').style.width=cl(Math.sqrt(rms/(gate*4)),0,1)*100+'%';return}
 $('cLvl').style.width=cl(Math.sqrt(rms/(gate*4)),0,1)*100+'%';
 if(on){an.getFloatFrequencyData(fb);const bw=getAC().sampleRate/an.fftSize,k0=Math.max(2,Math.ceil(70/bw)),k1=Math.min(fb.length-2,Math.floor(1400/bw));
 let mx=-1e9;for(let k=k0;k<=k1;k++)if(fb[k]>mx)mx=fb[k];
@@ -498,7 +523,87 @@ function renderTempo(){const Ks=[4,2,1],names={4:'Every bar',2:'Every 2 beats',1
   tempoChart();
   const rl=TEMPO.filter(r=>r.K===pK).slice(-8).reverse(),mx=Math.max(1,...rl.map(r=>r.best));
   $('pRuns').innerHTML=rl.length?bars(rl.map(r=>({k:new Date(r.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),p:r.best/mx*100,v:`<b>${r.best||'–'}</b> BPM · ${escH(r.set)}`}))):'<p class="pempty">Run a tempo test from the Chord trainer to start your graph.</p>'}
-function renderProg(){renderTempo();
+/* change counter: count switches between two chords by tap or by strum, no chord detection needed */
+const CNT=ls.get('gp.cnt',[]);
+const cnt={on:false,t0:0,taps:[],timer:0,len:0,by:'tap',rms:[],last:0};
+const kv=(id,k,d)=>{$(id).value=ls.get(k,d);$(id).onchange=e=>{ls.set(k,e.target.value);kHead()}};
+kv('kFrom','gk.from','C');kv('kTo','gk.to','D');kv('kLen','gk.len','0');kv('kBy','gk.by','tap');
+const pairName=()=>($('kFrom').value.trim()||'?')+' ↔ '+($('kTo').value.trim()||'?');
+function kHead(){$('kPair').textContent=pairName();if(!cnt.on){$('kTapSub').textContent=$('kBy').value==='strum'?'then strum at each change':'then tap at each change'}}
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function gaps(){const a=[];let p=cnt.t0;for(const t of cnt.taps){a.push(t-p);p=t}return a}
+function kUi(){const now=performance.now(),el=cnt.on?(now-cnt.t0)/1000:0,n=cnt.taps.length,g=gaps();
+  $('kN').textContent=n;$('kT').textContent=fmtT(cnt.len&&cnt.on?Math.max(0,cnt.len-el):el);
+  $('kCpm').textContent=n&&el>2?(n/(el/60)).toFixed(n/(el/60)<10?1:0):'–';
+  if(g.length){const last=g[g.length-1],avg=g.reduce((a,b)=>a+b,0)/g.length,d=g.length>2?(last<avg*.9?'up':last>avg*1.1?'down':''):'';
+    $('kLast').innerHTML=sec(last)+(d?`<small class="${d}">${d==='up'?'faster':'slower'}</small>`:'')}else $('kLast').textContent='–';
+  let tr='',cls='';if(g.length>=6){const k=Math.max(2,Math.floor(g.length/3)),a0=g.slice(0,k).reduce((a,b)=>a+b,0)/k,a1=g.slice(-k).reduce((a,b)=>a+b,0)/k,pc=Math.round((a0-a1)/a0*100);
+    if(pc>=5){tr=`Getting faster: your last ${k} changes took ${sec(a1)} on average, ${sec(a0)} at the start (${pc}% quicker)`;cls='up'}
+    else if(pc<=-5){tr=`Slowing down: your last ${k} changes took ${sec(a1)} on average, ${sec(a0)} at the start. Shake out your hand and keep going`;cls='down'}
+    else tr=`Steady pace: about ${sec((a0+a1)/2)} per change`}
+  else if(cnt.on)tr=n?`${6-g.length} more change${6-g.length===1?'':'s'} and I'll tell you if you're speeding up`:'Go!';
+  $('kTrend').textContent=tr;$('kTrend').className='ktrend '+cls;
+  spark(g);$('kSave').disabled=!cnt.on||!n;$('kUndo').disabled=!cnt.on||!n;$('kDrop').disabled=!cnt.on;
+  if(cnt.on&&cnt.len&&el>=cnt.len)cntStop(false)}
+function spark(g){const sv=$('kSpark'),W=sv.clientWidth||600,H=70;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);if(!g.length){sv.innerHTML='';return}
+  const v=g.slice(-60),mx=Math.max(...v),bw=W/Math.max(v.length,20),avg=v.reduce((a,b)=>a+b,0)/v.length;
+  sv.innerHTML=v.map((x,i)=>{const h=Math.max(3,x/mx*(H-6));return `<rect x="${i*bw+1}" y="${H-h}" width="${Math.max(2,bw-2)}" height="${h}" rx="2" fill="${x<=avg?'#1d3fbb':'#8a90a6'}"><title>${sec(x)}</title></rect>`}).join('')+`<line x1="0" x2="${W}" y1="${H-avg/mx*(H-6)}" y2="${H-avg/mx*(H-6)}" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="4 4"/>`}
+function count(t){if(!cnt.on)return;const now=t||performance.now();if(now-(cnt.taps[cnt.taps.length-1]||cnt.t0)<150)return;cnt.taps.push(now);
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}kUi()}
+function strum(now,rms,gate){cnt.rms.push(rms);if(cnt.rms.length>12)cnt.rms.shift();const lo=Math.min(...cnt.rms);
+  if(rms>gate*1.2&&rms>lo*1.8&&now-cnt.last>300){cnt.last=now;count(now)}}
+async function cntStart(){cnt.by=$('kBy').value;cnt.len=+$('kLen').value;
+  if(test.on)testEnd(false);if(drill.on)drillEnd(false);
+  if(cnt.by==='strum'&&!micOn){await micStart();if(!micOn){$('kTrend').textContent='The microphone is needed to count strums. Choose "Tapping the button" to count without it.';return}}
+  Object.assign(cnt,{on:true,t0:performance.now(),taps:[],rms:[],last:performance.now()});
+  $('kTap').classList.remove('go');$('kTap').firstChild.textContent=cnt.by==='strum'?'Listening':'Changed!';$('kTapSub').textContent=cnt.by==='strum'?'strum each change':'tap each change';
+  clearInterval(cnt.timer);cnt.timer=setInterval(kUi,200);kUi()}
+function cntStop(discard){clearInterval(cnt.timer);const el=(performance.now()-cnt.t0)/1000,n=cnt.taps.length,g=gaps();cnt.on=false;
+  $('kTap').classList.add('go');$('kTap').firstChild.textContent='Start';kHead();
+  if(!discard&&n){const s={t:Date.now(),pair:pairName(),n,sec:Math.round(el),cpm:+(n/(el/60)).toFixed(1),avg:Math.round(g.reduce((a,b)=>a+b,0)/g.length),by:cnt.by};
+    const prev=CNT.filter(x=>x.pair===s.pair);CNT.push(s);if(CNT.length>2000)CNT.shift();ls.set('gp.cnt',CNT);
+    const pb=prev.reduce((a,x)=>Math.max(a,x.cpm),0),pl=prev[prev.length-1];
+    $('kTrend').className='ktrend '+(pl?(s.cpm>pl.cpm?'up':s.cpm<pl.cpm?'down':''):'');
+    $('kTrend').textContent=`Saved: ${n} changes in ${fmtT(el)}, ${s.cpm} per minute.`+(pl?` Last time: ${pl.cpm} per minute.`:'')+(s.cpm>pb&&prev.length?' New best for '+s.pair+'!':'')}
+  else $('kTrend').textContent=discard?'Session discarded.':'Nothing to save.';
+  $('kSave').disabled=$('kUndo').disabled=$('kDrop').disabled=true}
+$('kTap').addEventListener('pointerdown',e=>{e.preventDefault();if(!cnt.on)cntStart();else if(cnt.by==='tap')count()});
+$('kTap').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!cnt.on)cntStart();else if(cnt.by==='tap')count()}});
+$('kSave').onclick=()=>cntStop(false);$('kDrop').onclick=()=>cntStop(true);
+$('kUndo').onclick=()=>{cnt.taps.pop();kUi()};
+kHead();
+
+/* generic line chart for the progress tab */
+function lineChart(svg,pts,unit){const W=svg.clientWidth||600,H=220,L=40,Rp=14,T=18,B=28;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  if(!pts.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".6">Nothing saved yet</text>`;return}
+  const ys=pts.map(p=>p.y),span=Math.max(...ys)-Math.min(...ys),st=span>40?10:span>12?5:span>4?2:1,lo=Math.max(0,Math.floor((Math.min(...ys)-st)/st)*st),hi=Math.ceil((Math.max(...ys)+st)/st)*st,
+    x=i=>pts.length===1?(L+W-Rp)/2:L+i*(W-L-Rp)/(pts.length-1),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  let g='';const gs=(hi-lo)/st>6?st*2:st;for(let v=lo;v<=hi+1e-9;v+=gs)g+=`<line x1="${L}" x2="${W-Rp}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${+v.toFixed(1)}</text>`;
+  g+=`<polyline points="${pts.map((p,i)=>x(i)+','+y(p.y)).join(' ')}" fill="none" stroke="#1d3fbb" stroke-width="3" stroke-linejoin="round"/>`+pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.y)}" r="5" fill="#1d3fbb"><title>${escH(p.title)}</title></circle>`).join('');
+  const l=pts[pts.length-1];g+=`<text x="${Math.min(x(pts.length-1),W-Rp)}" y="${y(l.y)-10}" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">${+l.y.toFixed(1)} ${unit}</text>`;
+  g+=`<text x="${L}" y="${H-8}" font-size="11" fill="currentColor" opacity=".6">${escH(pts[0].label)}</text>`+(pts.length>1?`<text x="${W-Rp}" y="${H-8}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${escH(l.label)}</text>`:'');
+  svg.innerHTML=g}
+let cPair=null,cView='week';
+const wkStart=t=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return +d};
+function renderCount(){const pairs=[...new Set(CNT.map(x=>x.pair))].reverse();
+  if(!pairs.length){$('pCPair').innerHTML='';$('pCView').innerHTML='';$('pCTiles').innerHTML='';lineChart($('pCChart'),[],'');$('pCList').innerHTML='<p class="pempty">Use the Change counter tab: every session you save shows up here, by session and by week.</p>';return}
+  if(!pairs.includes(cPair))cPair=pairs[0];
+  $('pCPair').innerHTML=pairs.map(p=>`<button data-p="${escH(p)}" class="${p===cPair?'on':''}">${escH(p)}</button>`).join('');
+  $('pCView').innerHTML=[['week','By week'],['sess','By session']].map(([k,l])=>`<button data-v="${k}" class="${k===cView?'on':''}">${l}</button>`).join('');
+  $('pCPair').onclick=e=>{const b=e.target.closest('button');if(b){cPair=b.dataset.p;renderCount()}};
+  $('pCView').onclick=e=>{const b=e.target.closest('button');if(b){cView=b.dataset.v;renderCount()}};
+  const ss=CNT.filter(x=>x.pair===cPair),wk={};ss.forEach(x=>{const k=wkStart(x.t);(wk[k]=wk[k]||[]).push(x)});
+  const wl=Object.keys(wk).map(Number).sort((a,b)=>a-b).map(k=>{const a=wk[k],n=a.reduce((s,x)=>s+x.n,0),m=a.reduce((s,x)=>s+x.sec,0)/60;return{k,n,cpm:m?n/m:0,ses:a.length}});
+  const fd=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),tw=wl[wl.length-1],lw=wl.length>1?wl[wl.length-2]:null,thisWk=tw&&tw.k===wkStart(Date.now());
+  const ch=lw&&tw?Math.round((tw.cpm-lw.cpm)/lw.cpm*100):null;
+  $('pCTiles').innerHTML=[[thisWk?'This week':'Latest week',tw?tw.cpm.toFixed(1)+'/min':'–',tw?`${tw.n} changes · ${tw.ses} session${tw.ses===1?'':'s'}`:''],['Week before',lw?lw.cpm.toFixed(1)+'/min':'–',ch==null?'':(ch>0?ch+'% faster':ch<0?(-ch)+'% slower':'same pace')],['Best session',Math.max(...ss.map(x=>x.cpm)).toFixed(1)+'/min',''],['Total changes',ss.reduce((s,x)=>s+x.n,0),'']]
+    .map(([l,v,e])=>`<div class="ptile"><small>${l}</small><b>${v}</b>${e?`<em>${escH(e)}</em>`:''}</div>`).join('');
+  const pts=cView==='week'?wl.map(w=>({y:w.cpm,label:'w/c '+fd(w.k),title:`Week of ${fd(w.k)}: ${w.cpm.toFixed(1)} per minute, ${w.n} changes`})):ss.slice(-40).map(x=>({y:x.cpm,label:fd(x.t),title:`${fd(x.t)}: ${x.cpm} per minute, ${x.n} changes in ${fmtT(x.sec)}`}));
+  lineChart($('pCChart'),pts,'/min');
+  const rl=ss.slice(-8).reverse(),mx=Math.max(1,...rl.map(x=>x.cpm));
+  $('pCList').innerHTML=bars(rl.map(x=>({k:new Date(x.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),p:x.cpm/mx*100,v:`<b>${x.cpm}</b>/min · ${x.n} in ${fmtT(x.sec)}`})))}
+new ResizeObserver(()=>{if($('p-prg').classList.contains('on'))renderCount();if(cnt.on)spark(gaps())}).observe($('pCChart'));
+function renderProg(){renderCount();renderTempo();
   const now=Date.now(),D=864e5,wk=LOG.filter(e=>now-e.t<7*D),pw=LOG.filter(e=>now-e.t>=7*D&&now-e.t<14*D),avg=a=>a.length?a.reduce((x,e)=>x+e.ms,0)/a.length:0;
   const bestMin=MINS.reduce((a,m)=>Math.max(a,m.c),0),bestT=TEMPO.reduce((a,r)=>Math.max(a,r.best),0),a1=avg(wk),a0=avg(pw);
   let trend='';if(a1&&a0){const d=(a0-a1)/1000;trend=d>0?(d.toFixed(1)+' s faster than the week before'):d<0?((-d).toFixed(1)+' s slower than the week before'):'Same as the week before'}
@@ -513,7 +618,7 @@ function renderProg(){renderTempo();
   const ml=MINS.slice(-10).reverse(),mm=Math.max(1,...ml.map(m=>m.c));
   $('pMins').innerHTML=ml.length?bars(ml.map(m=>({k:new Date(m.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),p:m.c/mm*100,v:`<b>${m.c}</b> · ${escH(m.set)}`}))):'<p class="pempty">No challenge yet. Start one from the Chord trainer.</p>'}
 $('pReset').onclick=()=>{if(!$('pReset').dataset.sure){$('pReset').dataset.sure=1;$('pReset').textContent='Tap again to erase all progress';setTimeout(()=>{delete $('pReset').dataset.sure;$('pReset').textContent='Reset progress'},4000);return}
-  LOG.length=0;MINS.length=0;TEMPO.length=0;ls.set('gp.log',LOG);ls.set('gp.min',MINS);ls.set('gp.tempo',TEMPO);delete $('pReset').dataset.sure;$('pReset').textContent='Reset progress';renderProg();speedUi()}
+  LOG.length=0;MINS.length=0;TEMPO.length=0;CNT.length=0;ls.set('gp.cnt',CNT);ls.set('gp.log',LOG);ls.set('gp.min',MINS);ls.set('gp.tempo',TEMPO);delete $('pReset').dataset.sure;$('pReset').textContent='Reset progress';renderProg();speedUi()}
 
 /* init */
 setBpm(met.bpm);dots();mUi();
