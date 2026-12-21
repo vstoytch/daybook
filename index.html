@@ -209,7 +209,7 @@ async function wake(){try{if((met.running||micOn)&&!wl&&navigator.wakeLock){wl=a
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
 
 /* view switch: daily pages vs guitar practice */
-function route(){const g=location.hash==='#guitar';$('guitar').hidden=!g;$('daily').hidden=g;document.querySelector('.when').style.visibility=g?'hidden':'';
+function route(){const g=location.hash==='#guitar';$('guitar').hidden=!g;$('daily').hidden=g;document.querySelector('.when').style.display=g?'none':'';
   $('navg').style.color=g?'var(--ink)':'';if(g){scrollTo(0,0);drawChroma(1)}else{if(micOn)micStop();const el=location.hash&&document.getElementById(location.hash.slice(1));if(el)el.scrollIntoView()}}
 addEventListener('hashchange',route);
 
