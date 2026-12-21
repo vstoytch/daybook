@@ -209,7 +209,7 @@ button,input{font:inherit;color:inherit}
 </style>
 <section class="wrap" id="guitar" hidden>
   <div class="sec-h"><h2>Guitar practice</h2><p>A metronome, and a chord trainer that listens to you play</p></div>
-  <div class="gtabs" role="tablist"><button class="gtab on" data-p="met" role="tab">Metronome</button><button class="gtab" data-p="chd" role="tab">Chord trainer</button><button class="gtab" data-p="cnt" role="tab">Change counter</button><button class="gtab" data-p="prg" role="tab">Progress</button></div>
+  <div class="gtabs" role="tablist"><button class="gtab on" data-p="met" role="tab">Metronome</button><button class="gtab" data-p="chd" role="tab">Chord trainer</button><button class="gtab" data-p="cnt" role="tab">Change counter</button><button class="gtab" data-p="prg" role="tab">Progress</button><button class="gtab" data-p="crs" role="tab">Course</button></div>
 
   <div class="gpane on" id="p-met">
     <div class="met-top"><button class="rnd" id="mDown" aria-label="Slower">−</button><div class="bpmbox"><input id="mBpm" type="number" min="30" max="300" inputmode="numeric" aria-label="Beats per minute"><small>BPM · <span id="mName"></span></small></div><button class="rnd" id="mUp" aria-label="Faster">+</button></div>
@@ -253,6 +253,29 @@ button,input{font:inherit;color:inherit}
     <p class="ghelp">Pick two chords, press Start, and switch back and forth between them. Count each switch by tapping the big button, or choose "Each strum" and every strum is counted through the microphone, even if the chord isn't perfect. The bars above show how long each change took: if they get shorter, you're getting faster. Every saved session goes into the Progress tab, by session and by week.</p>
   </div>
 
+  <div class="gpane" id="p-crs">
+    <style>
+    #p-crs h3{font-size:24px;margin:26px 0 2px}#p-crs h3:first-of-type{margin-top:10px}
+    #p-crs h4{font-size:16px;margin:16px 0 8px;font-family:"Public Sans",sans-serif}
+    .cprog{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0 4px}.cprog i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+    .croutine{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.croutine ol{margin:6px 0 0;padding-left:20px}
+    .cmonth{color:var(--mute);font-size:15px}
+    .clist{list-style:none;margin:0;padding:0;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+    .clist li{border-top:1px solid var(--line)}.clist li:first-child{border-top:0}
+    .clist label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 14px;cursor:pointer}
+    .clist input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--acc);min-height:0!important}
+    .clist .t{font-weight:700}.clist .n{color:var(--mute);font-size:15px;margin:2px 0 0}
+    .clist .l{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px}.clist .l a{color:var(--acc);font-weight:600}
+    :root[data-theme=dark] .clist .l a{color:#9fb3ff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .clist .l a{color:#9fb3ff}}
+    .clist li.done .t{text-decoration:line-through;color:var(--mute)}.clist li.goal .t::before{content:"Goal · ";color:#c2410c}
+    </style>
+    <p class="ghelp" style="margin:0">From the open chords G, A, D, E, Am and Dm to clean C changes, power chords, palm-muted riffs, your first scale and a proper metal tone. About 30 minutes a day, 5–6 days a week. Tick each item when you can play it cleanly at the target speed.</p>
+    <div class="cprog"><i id="cBar"></i></div><b id="cCount" style="font-size:15px"></b>
+    <div class="croutine"><b>Daily 30 minutes</b><ol><li>5 min: warm-up, slow chromatic exercise (fingers 1-2-3-4 on each string)</li><li>5 min: one-minute changes on this week's pair, in the Change counter tab</li><li>10 min: this week's technique, with the metronome</li><li>10 min: this week's song, slowly first, then faster</li></ol></div>
+    <div id="cCourse"></div>
+    <div class="grow"><button class="gbtn" id="cUntick">Untick all</button><span class="ghelp" style="margin:0">Lessons: JustinGuitar (free). Tabs: Songsterr. Ticks are saved on this device.</span></div>
+  </div>
+
   <div class="gpane" id="p-prg">
     <div class="ptiles" id="pTiles"></div>
     <div class="pgrp"><h3>Change counter</h3><p>Changes per minute for each pair of chords. Higher is faster.</p><div class="pfil" id="pCPair"></div><div class="pfil" id="pCView"></div><div class="ptiles" id="pCTiles" style="margin-bottom:8px"></div><svg id="pCChart" role="img" aria-label="Changes per minute over time"></svg><div id="pCList"></div></div>
@@ -263,6 +286,66 @@ button,input{font:inherit;color:inherit}
     <div class="grow"><button class="gbtn" id="pReset">Reset progress</button><span class="ghelp" style="margin:0">Progress is saved in this browser on this device only.</span></div>
   </div>
 </section>
+<script>
+{
+const J='https://www.justinguitar.com/guitar-lessons/',S=(s,a)=>`https://www.songsterr.com/a/wa/bestMatchForQueryString?s=${encodeURIComponent(s)}&a=${encodeURIComponent(a)}`,D='#guitar-tools';
+const months=[
+{h:'Month 1: clean changes and power chords',p:'Fix the C chord, then get the two power-chord shapes that most rock and metal is built on.',weeks:[
+ {h:'Week 1: the C chord',items:[
+  {id:'w1a',t:'Play a clean C chord',n:'Every string rings, no buzz. Put the fingers down from the bottom string up and check each string one by one.',l:[['The C Chord',J+'the-c-chord-bc-132']]},
+  {id:'w1b',t:'One-minute changes: C ↔ G, C ↔ Am, C ↔ D',n:'Count each pair for one minute a day. Aim for 20 changes per minute by the end of the week.',l:[['One Minute Changes',J+'one-minute-changes-exercise-b1-110'],['Daybook change counter',D]]}]},
+ {h:'Week 2: power chords',items:[
+  {id:'w2a',t:'Power chords with the root on the 6th and 5th strings',n:'Two or three strings, other strings muted. Move the shape up and down the neck.',l:[['Power Chords',J+'power-chords-bg-1201']]},
+  {id:'w2b',t:'Smells Like Teen Spirit verse and chorus with power chords',n:'You already know the solo: now play the rhythm part along with the song.',l:[['Tab',S('Smells Like Teen Spirit','Nirvana')]]}]},
+ {h:'Week 3: palm muting',items:[
+  {id:'w3a',t:'Palm-muted power chords',n:'Edge of the picking hand on the strings right at the bridge. All downstrokes, steady eighth notes at 80 BPM.',l:[['Palm Muting',J+'palm-muting-bg-1203']]},
+  {id:'w3b',t:'Paranoid by Black Sabbath, main riff',n:'A classic palm-muting riff. Start at 120 BPM and work up to the song tempo.',l:[['Tab',S('Paranoid','Black Sabbath')]]}]},
+ {h:'Week 4: first full song',items:[
+  {id:'w4a',t:'Highway to Hell, whole song',n:'Riff, verse, chorus and ending, at 80% speed or faster without stopping.',l:[['Tab',S('Highway to Hell','AC/DC')]]},
+  {id:'w4b',t:'Goal: 30 changes per minute on C ↔ G',goal:1,n:'Check it in your change counter. Also run a Daybook tempo test on G and C, changing every bar.',l:[['Daybook',D]]}]}]},
+{h:'Month 2: riffs and picking',p:'Move between power chords quickly, pick single-note riffs, and learn your first scale.',weeks:[
+ {h:'Week 5: moving power chords',items:[
+  {id:'w5a',t:'Power chord shifts with palm mutes',n:'Jump between frets without stopping the rhythm. Keep the hand shape locked.',l:[['Power Chord Shifts & Palm Mutes',J+'power-chord-shifts-palm-mutes-bc-192']]},
+  {id:'w5b',t:'Enter Sandman, intro and main riff',n:'Slowly with the metronome at 90 BPM, then up towards 123 BPM.',l:[['Tab',S('Enter Sandman','Metallica')]]}]},
+ {h:'Week 6: alternate picking',items:[
+  {id:'w6a',t:'Alternate picking: down-up on single notes',n:'Strictly down on the beat, up off the beat. Practise on one string at 70 BPM in eighth notes.',l:[['Beginner Alternate Picking module','https://www.justinguitar.com/modules/6-8-time-fast-changes-alternate-picking']]},
+  {id:'w6b',t:'Iron Man by Black Sabbath, main riff',n:'A slow, heavy single-note riff. Perfect for clean picking.',l:[['Tab',S('Iron Man','Black Sabbath')]]}]},
+ {h:'Week 7: first scale',items:[
+  {id:'w7a',t:'Open E minor pentatonic scale',n:'Up and down with alternate picking at 60 BPM, then 80. This is the scale behind most rock and metal riffs and solos.',l:[['Open E Minor Pentatonic',J+'open-e-minor-pentatonic-scale-b2-803']]},
+  {id:'w7b',t:'Smells Like Teen Spirit solo at full speed',n:'You can play it slowly already: raise the metronome 5 BPM at a time until you reach the record.',l:[['Tab',S('Smells Like Teen Spirit','Nirvana')]]}]},
+ {h:'Week 8: check-up',items:[
+  {id:'w8a',t:"Don't Cry intro at full speed",n:'Use the metronome, starting at 70% of the song tempo.',l:[['Tab',S("Don't Cry",'Guns N\u2019 Roses')]]},
+  {id:'w8b',t:'Goal: two full songs from memory',goal:1,n:'Highway to Hell plus Paranoid or Enter Sandman, start to finish. Record yourself on your phone and listen back.',l:[]}]}]},
+{h:'Month 3: lead playing and metal tone',p:'The moveable minor pentatonic, a proper heavy sound, and clean playing with high gain.',weeks:[
+ {h:'Week 9: minor pentatonic pattern 1',items:[
+  {id:'w9a',t:'A minor pentatonic, pattern 1 at the 5th fret',n:'The most used lead pattern in rock. Learn it at the 5th fret (A minor) and at the 12th fret (E minor).',l:[['Minor Pentatonic: The 5 Patterns',J+'minor-pentatonic-the-5-patterns-sc-304']]},
+  {id:'w9b',t:'Make up short licks over an E minor backing track',n:'Three or four notes at a time, ending on the root. Search "E minor rock backing track" on YouTube.',l:[]}]},
+ {h:'Week 10: metal tone',items:[
+  {id:'w10a',t:'Learn what each amp control does',n:'Gain, bass, middle, treble, volume. Try each one alone so you can hear it.',l:[['Learn Your Guitar Amp & Settings',J+'learn-your-guitar-amp-settings-bg-1607']]},
+  {id:'w10b',t:'Dial in a metal sound',n:'Start with high gain and low middle, then add middle back until the riffs sound tight and not muddy.',l:[['Metal amp settings guide','https://www.guitarcommand.com/?p=11277']]},
+  {id:'w10c',t:'Seek & Destroy by Metallica, main riff',n:'Palm muting plus power chords with gain: listen for clarity, not just volume.',l:[['Tab',S('Seek & Destroy','Metallica')]]}]},
+ {h:'Week 11: clean playing with high gain',items:[
+  {id:'w11a',t:'Muting the strings you are not playing',n:'With high gain, every open string rings. Use both hands to keep the noise down.',l:[['Muting Strings Deliberately',J+'muting-strings-deliberately-b2-804']]},
+  {id:'w11b',t:'Enter Sandman, whole song (rhythm part)',n:'Section by section, then the full song along with the recording.',l:[['Tab',S('Enter Sandman','Metallica')]]}]},
+ {h:'Week 12: final test',items:[
+  {id:'w12a',t:'Play three songs end to end',goal:1,n:'For example Highway to Hell, Paranoid and Enter Sandman. Record a video so you can hear your progress since week 1.',l:[]},
+  {id:'w12b',t:'Final speed check',goal:1,n:'Look at your weekly graph in the Daybook Progress tab, and run one more tempo test to compare with month 1.',l:[['Daybook Progress',D]]},
+  {id:'w12c',t:'Choose the next goal',n:'More rock power-chord songs, more scale patterns, or barre chords (F) next.',l:[['Master Rock Power Chords','https://www.justinguitar.com/modules/master-rock-power-chords']]}]}]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem('guitar3m')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('guitar3m',JSON.stringify(done))}catch(e){}};
+const link=([a,u])=>u===D?`<a href="#guitar" data-tab="${/Progress/.test(a)?'prg':'cnt'}">${esc(a.replace(/^Daybook ?/,'')||'Change counter')}</a>`:`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`;
+const item=x=>`<li id="cli-${x.id}" class="${x.goal?'goal':''}"><label><input type="checkbox" id="cx-${x.id}"><span><span class="t">${esc(x.t)}</span><p class="n">${esc(x.n)}</p>${x.l.length?`<span class="l">${x.l.map(link).join('')}</span>`:''}</span></label></li>`;
+document.getElementById('cCourse').innerHTML=months.map(m=>`<h3>${esc(m.h)}</h3><p class="cmonth">${esc(m.p)}</p>`+m.weeks.map(w=>`<h4>${esc(w.h)}</h4><ul class="clist">${w.items.map(item).join('')}</ul>`).join('')).join('');
+const all=months.flatMap(m=>m.weeks.flatMap(w=>w.items));
+function draw(){let n=0;for(const x of all){const c=!!done[x.id];document.getElementById('cx-'+x.id).checked=c;document.getElementById('cli-'+x.id).classList.toggle('done',c);if(c)n++}
+ document.getElementById('cBar').style.width=(n/all.length*100)+'%';document.getElementById('cCount').textContent=`${n} of ${all.length} done`}
+document.getElementById('cCourse').addEventListener('change',e=>{if(e.target.id.startsWith('cx-')){done[e.target.id.slice(3)]=e.target.checked;save();draw()}});
+document.getElementById('cCourse').addEventListener('click',e=>{const a=e.target.closest('a[data-tab]');if(!a)return;e.preventDefault();const b=document.querySelector(`.gtab[data-p="${a.dataset.tab}"]`);if(b){b.click();scrollTo(0,0)}});
+document.getElementById('cUntick').onclick=()=>{done={};save();draw()};
+draw();
+}
+</script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
