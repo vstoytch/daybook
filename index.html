@@ -560,7 +560,7 @@ async function cntStart(){cnt.by=$('kBy').value;cnt.len=+$('kLen').value;
   clearInterval(cnt.timer);cnt.timer=setInterval(kUi,200);kUi()}
 function cntStop(discard){clearInterval(cnt.timer);const el=(performance.now()-cnt.t0)/1000,n=cnt.taps.length,g=gaps();cnt.on=false;
   $('kTap').classList.add('go');$('kTap').firstChild.textContent='Start';kHead();
-  if(!discard&&n){const s={t:Date.now(),pair:pairName(),n,sec:Math.round(el),cpm:+(n/(el/60)).toFixed(1),avg:Math.round(g.reduce((a,b)=>a+b,0)/g.length),by:cnt.by};
+  if(!discard&&n){const s={t:Date.now(),pair:pairName(),n,sec:Math.round(el*10)/10,cpm:+(n/(el/60)).toFixed(1),avg:Math.round(g.reduce((a,b)=>a+b,0)/g.length),by:cnt.by};
     const prev=CNT.filter(x=>x.pair===s.pair);CNT.push(s);if(CNT.length>2000)CNT.shift();ls.set('gp.cnt',CNT);
     const pb=prev.reduce((a,x)=>Math.max(a,x.cpm),0),pl=prev[prev.length-1];
     $('kTrend').className='ktrend '+(pl?(s.cpm>pl.cpm?'up':s.cpm<pl.cpm?'down':''):'');
