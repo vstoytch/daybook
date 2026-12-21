@@ -208,7 +208,7 @@ button,input{font:inherit;color:inherit}
 .pfil{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.pfil button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}.pfil button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <section class="wrap" id="guitar" hidden>
-  <div class="sec-h"><h2>Guitar practice</h2><p>A metronome, and a chord trainer that listens to you play</p></div>
+  <div class="sec-h"><h2>Guitar practice</h2><p>Metronome, chord trainer, change counter, progress graphs and a 3-month course</p></div>
   <div class="gtabs" role="tablist"><button class="gtab on" data-p="met" role="tab">Metronome</button><button class="gtab" data-p="chd" role="tab">Chord trainer</button><button class="gtab" data-p="cnt" role="tab">Change counter</button><button class="gtab" data-p="prg" role="tab">Progress</button><button class="gtab" data-p="crs" role="tab">Course</button></div>
 
   <div class="gpane on" id="p-met">
@@ -267,7 +267,7 @@ button,input{font:inherit;color:inherit}
     .clist .t{font-weight:700}.clist .n{color:var(--mute);font-size:15px;margin:2px 0 0}
     .clist .l{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px}.clist .l a{color:var(--acc);font-weight:600}
     :root[data-theme=dark] .clist .l a{color:#9fb3ff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .clist .l a{color:#9fb3ff}}
-    .clist li.done .t{text-decoration:line-through;color:var(--mute)}.clist li.goal .t::before{content:"Goal · ";color:#c2410c}
+    .clist li.done .t{text-decoration:line-through;color:var(--mute)}.clist li.goal .t{color:#c2410c}
     </style>
     <p class="ghelp" style="margin:0">From the open chords G, A, D, E, Am and Dm to clean C changes, power chords, palm-muted riffs, your first scale and a proper metal tone. About 30 minutes a day, 5–6 days a week. Tick each item when you can play it cleanly at the target speed.</p>
     <div class="cprog"><i id="cBar"></i></div><b id="cCount" style="font-size:15px"></b>
