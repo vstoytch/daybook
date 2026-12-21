@@ -169,10 +169,28 @@ button,input{font:inherit;color:inherit}
 #cChroma{width:100%;height:90px;display:block;color:var(--ink);margin-top:8px}
 .gscore{font-weight:600;text-align:center}
 .ghelp{font-size:14px;color:var(--mute);margin:12px 0 0}
+.speed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:640px){.speed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.speed div,.ptile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.speed small,.ptile small{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.speed b,.ptile b{font:800 26px/1.2 Fraunces,serif}
+.speed b.bad{color:#c0392b}
+.drill{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
+.drill.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+#dClock{font:800 30px/1 Fraunces,serif;min-width:64px}
+.tbox.wrong{border-color:#c0392b;background:color-mix(in srgb,#c0392b 14%,var(--bg))}
+.ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin-bottom:22px}
+.ptile em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+.pgrp{margin:0 0 26px}.pgrp h3{font-size:22px;margin:0 0 4px}.pgrp>p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.prow{display:grid;grid-template-columns:110px minmax(0,1fr) 130px;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.prow .pb{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.prow .pb i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.prow .pv{text-align:right;color:var(--mute);font-size:14px}.prow b{font-weight:700}
+@media(max-width:520px){.prow{grid-template-columns:86px minmax(0,1fr) 96px;font-size:14px}}
+.pempty{color:var(--mute);font-size:15px;padding:10px 0}
 </style>
 <section class="wrap" id="guitar" hidden>
   <div class="sec-h"><h2>Guitar practice</h2><p>A metronome, and a chord trainer that listens to you play</p></div>
-  <div class="gtabs" role="tablist"><button class="gtab on" data-p="met" role="tab">Metronome</button><button class="gtab" data-p="chd" role="tab">Chord trainer</button></div>
+  <div class="gtabs" role="tablist"><button class="gtab on" data-p="met" role="tab">Metronome</button><button class="gtab" data-p="chd" role="tab">Chord trainer</button><button class="gtab" data-p="prg" role="tab">Progress</button></div>
 
   <div class="gpane on" id="p-met">
     <div class="met-top"><button class="rnd" id="mDown" aria-label="Slower">−</button><div class="bpmbox"><input id="mBpm" type="number" min="30" max="300" inputmode="numeric" aria-label="Beats per minute"><small>BPM · <span id="mName"></span></small></div><button class="rnd" id="mUp" aria-label="Faster">+</button></div>
@@ -192,10 +210,19 @@ button,input{font:inherit;color:inherit}
       <div class="tbox"><small>I hear</small><div class="big-ch" id="cHeard">–</div><div class="meter" title="Match confidence"><b id="cConf"></b></div><canvas id="cChroma"></canvas><small style="margin-top:4px">Notes detected</small></div>
     </div>
     <div class="gscore">✓ <b id="cOk">0</b> correct · streak <b id="cStreak">0</b> · best <b id="cBest">0</b></div>
+    <div class="speed" aria-live="polite"><div><small>Last change</small><b id="sLast">–</b></div><div><small>Average today</small><b id="sAvg">–</b></div><div><small>Clean changes today</small><b id="sClean">–</b></div><div><small>Wrong chords today</small><b id="sWrong">0</b></div></div>
+    <div class="drill" id="drill"><span id="dClock">1:00</span><div style="flex:1 1 200px"><b id="dHead">1-minute changes</b><div class="ghelp" style="margin:2px 0 0" id="dSt">Change between the chords above as many times as you can in 60 seconds. Only clean changes count.</div></div><button class="gbtn pri" id="dGo">Start the minute</button></div>
     <div class="grow"><label style="flex:1 1 240px">Chords <input id="cSet" style="flex:1" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>Order <select id="cOrder"><option value="seq">In order</option><option value="rnd">Random</option></select></label></div>
     <div class="gchips"><button class="gchip" data-set="G C D Em">G C D Em</button><button class="gchip" data-set="Am F C G">Am F C G</button><button class="gchip" data-set="E A D B7">E A D B7</button><button class="gchip" data-set="C Am Dm G7">C Am Dm G7</button><button class="gchip" data-set="A D E Bm F#m">A D E Bm F#m</button></div>
     <div class="grow"><button class="gbtn" id="cSkip">Skip</button><button class="gbtn" id="cFree">Free play</button><label>Mic sensitivity <input type="range" id="cSens" min="1" max="10"></label></div>
-    <p class="ghelp">Strum the chord and let it ring: the bar fills while I hear the right notes, and after about half a second you move on. Works best in a quiet room, with the phone 30–50 cm from the guitar and the guitar in tune. If nothing registers, raise the sensitivity. Nothing is recorded or sent anywhere: the sound is analysed on your device only.</p>
+    <p class="ghelp">A change is timed from the moment a new chord appears until I hear it ringing correctly. If I clearly hear a different chord first, that change counts as not clean. Strum the chord and let it ring: the bar fills while I hear the right notes, and after about half a second you move on. Works best in a quiet room, with the phone 30–50 cm from the guitar and the guitar in tune. If nothing registers, raise the sensitivity. Nothing is recorded or sent anywhere: the sound is analysed on your device only.</p>
+  </div>
+  <div class="gpane" id="p-prg">
+    <div class="ptiles" id="pTiles"></div>
+    <div class="pgrp"><h3>Change time per day</h3><p>Average seconds per chord change. Shorter bars mean faster changes.</p><div id="pDays"></div></div>
+    <div class="pgrp"><h3>Your slowest changes</h3><p>Average and best time for each pair of chords. Practise the ones at the top.</p><div id="pPairs"></div></div>
+    <div class="pgrp"><h3>1-minute challenge</h3><p>Clean changes in 60 seconds, most recent first.</p><div id="pMins"></div></div>
+    <div class="grow"><button class="gbtn" id="pReset">Reset progress</button><span class="ghelp" style="margin:0">Progress is saved in this browser on this device only.</span></div>
   </div>
 </section>
 <script>
@@ -215,7 +242,7 @@ addEventListener('hashchange',route);
 
 /* sub-tabs */
 const tabs=[...document.querySelectorAll('.gtab')];
-function showTab(p){tabs.forEach(b=>{b.classList.toggle('on',b.dataset.p===p);b.setAttribute('aria-selected',b.dataset.p===p)});document.querySelectorAll('.gpane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='chd')drawChroma(1)}
+function showTab(p){tabs.forEach(b=>{b.classList.toggle('on',b.dataset.p===p);b.setAttribute('aria-selected',b.dataset.p===p)});document.querySelectorAll('.gpane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p==='chd')drawChroma(1);if(p==='prg')renderProg()}
 tabs.forEach(b=>b.onclick=()=>showTab(b.dataset.p));
 
 /* sound helpers */
@@ -283,26 +310,41 @@ for(let i=0;i<6;i++)s+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(0)}" y2="${Y(5)}
 fr.forEach((f,i)=>{if(f<0)s+=`<text x="${X(i)}" y="15" text-anchor="middle" font-size="12" fill="currentColor">×</text>`;else if(f===0)s+=`<circle cx="${X(i)}" cy="11" r="4" fill="none" stroke="currentColor"/>`;else s+=`<circle cx="${X(i)}" cy="${Y(f-base)+8.5}" r="5.5" fill="var(--acc)"/>`});
 if(base>1)s+=`<text x="${X(5)+7}" y="${Y(0)+12}" font-size="10" fill="currentColor">${base}fr</text>`;return s+'</svg>'}
 
-const tr={list:[],idx:-1,target:null,hold:0,lock:false,ok:0,streak:0,best:ls.get('gc.best',0),free:false,mute:0};
+const tr={list:[],idx:-1,target:null,hold:0,lock:false,ok:0,streak:0,best:ls.get('gc.best',0),free:false,mute:0,prev:null,shownAt:0,firstHit:0,wrongT:0,wrongs:0,wrongKey:''};
+/* progress log: one entry per timed chord change, kept in this browser */
+const LOG=ls.get('gp.log',[]),MINS=ls.get('gp.min',[]);
+const sec=ms=>(ms/1000).toFixed(ms<10000?1:0)+' s';
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const escH=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function speedUi(last){const tk=dayKey(Date.now()),td=LOG.filter(e=>dayKey(e.t)===tk);
+  if(last!=null)$('sLast').textContent=sec(last);
+  $('sAvg').textContent=td.length?sec(td.reduce((a,e)=>a+e.ms,0)/td.length):'–';
+  $('sClean').textContent=td.length?Math.round(td.filter(e=>!e.w).length/td.length*100)+'%':'–';
+  const w=td.reduce((a,e)=>a+(e.w||0),0);$('sWrong').textContent=w;$('sWrong').classList.toggle('bad',w>0)}
+const drill={on:false,end:0,n:0,c:0,timer:0,ms:[]};
 const C=new Float32Array(12);
 function score(){$('cOk').textContent=tr.ok;$('cStreak').textContent=tr.streak;$('cBest').textContent=tr.best}
-function setList(){tr.list=$('cSet').value.split(/[\s,|]+/).filter(Boolean).map(parseChord).filter(Boolean);ls.set('gc.set',$('cSet').value);tr.idx=-1;nextChord()}
-function nextChord(){tr.hold=0;tr.lock=false;C.fill(0);$('cT').classList.remove('ok');
+function setList(){tr.list=$('cSet').value.split(/[\s,|]+/).filter(Boolean).map(parseChord).filter(Boolean);ls.set('gc.set',$('cSet').value);tr.idx=-1;tr.target=null;nextChord()}
+function nextChord(){tr.prev=tr.target&&!tr.free?tr.target.label:null;tr.hold=0;tr.lock=false;tr.firstHit=0;tr.wrongT=0;tr.wrongs=0;tr.wrongKey='';C.fill(0);$('cT').classList.remove('ok','wrong');
 if(tr.free||!tr.list.length){tr.target=null;renderT();return}
 if($('cOrder').value==='rnd'&&tr.list.length>1){let j;do j=Math.floor(Math.random()*tr.list.length);while(j===tr.idx);tr.idx=j}else tr.idx=(tr.idx+1)%tr.list.length;
-tr.target=tr.list[tr.idx];renderT()}
+tr.target=tr.list[tr.idx];tr.shownAt=Math.max(performance.now(),tr.mute);renderT()}
 function renderT(){const t=tr.target;$('cTgt').textContent=t?t.label:(tr.free?'Anything':'—');$('cTsub').textContent=t?'Play this':(tr.free?'Free play':'Add some chords below');
 $('cDiag').innerHTML=t?diagram(shape(t)):'';$('cHear').disabled=!t;$('cHoldB').style.width='0';drawChroma(1)}
-function success(){tr.lock=true;tr.ok++;tr.streak++;if(tr.streak>tr.best){tr.best=tr.streak;ls.set('gc.best',tr.best)}score();$('cT').classList.add('ok');$('cHoldB').style.width='100%';
+function success(now){
+  const ms=Math.max(0,(tr.firstHit||now)-tr.shownAt),clean=!tr.wrongs;
+  if(tr.prev&&tr.target&&ms<20000){LOG.push({t:Date.now(),f:tr.prev,to:tr.target.label,ms:Math.round(ms),w:tr.wrongs});if(LOG.length>5000)LOG.splice(0,LOG.length-5000);ls.set('gp.log',LOG);speedUi(ms);
+    if(drill.on){drill.n++;if(clean){drill.c++;drill.ms.push(ms)}}}
+  tr.lock=true;tr.ok++;tr.streak++;if(tr.streak>tr.best){tr.best=tr.streak;ls.set('gc.best',tr.best)}score();$('cT').classList.add('ok');$('cHoldB').style.width='100%';
 const ac=getAC(),t=ac.currentTime;blip(t,880,.25,.12);blip(t+.1,1320,.25,.18);tr.mute=performance.now()+1000;setTimeout(nextChord,900)}
-$('cSkip').onclick=()=>{tr.streak=0;score();nextChord()};
+$('cSkip').onclick=()=>{tr.streak=0;score();nextChord();tr.prev=null};
 $('cFree').onclick=()=>{tr.free=!tr.free;$('cFree').textContent=tr.free?'Practice mode':'Free play';nextChord()};
 $('cSet').onchange=setList;
 $('cOrder').onchange=e=>ls.set('gc.order',e.target.value);
 $('cSens').oninput=e=>ls.set('gc.sens',+e.target.value);
 document.querySelectorAll('.gchip[data-set]').forEach(b=>b.onclick=()=>{$('cSet').value=b.dataset.set;setList()});
 $('cHear').onclick=()=>{if(!tr.target)return;const ac=getAC();sess();const O=[40,45,50,55,59,64];let k=0;
-shape(tr.target).forEach((f,i)=>{if(f>=0)pluckNote(440*Math.pow(2,(O[i]+f-69)/12),ac.currentTime+.03+(k++)*.045,.12)});tr.mute=performance.now()+2800};
+shape(tr.target).forEach((f,i)=>{if(f>=0)pluckNote(440*Math.pow(2,(O[i]+f-69)/12),ac.currentTime+.03+(k++)*.045,.12)});tr.mute=performance.now()+2800;tr.shownAt=tr.mute;tr.firstHit=0};
 
 let fgc='';
 function drawChroma(a){const cv=$('cChroma'),d=devicePixelRatio||1,w=cv.clientWidth,h=90;if(!w)return;
@@ -349,13 +391,54 @@ const sim=(r,q)=>{const t=tmpl(r,q);let d=0;for(let i=0;i<12;i++)d+=t[i]*C[i];re
 let best=null,bs=-1;for(const q of qs)for(let r=0;r<12;r++){const d=sim(r,q);if(d>bs){bs=d;best={r,q}}}
 heardT=now;const bk=best.r+'|'+best.q;
 $('cHeard').textContent=bs>.72?(tr.target&&tr.target.key===bk?tr.target.label:NN[best.r]+best.q):'?';$('cConf').style.width=cl((bs-.6)/.35,0,1)*100+'%';
-if(tr.target&&!tr.lock){if(now>tr.mute){const d=sim(tr.target.r,tr.target.q);if(d>=bs-.015&&d>.8)tr.hold+=dt;else tr.hold=Math.max(0,tr.hold-dt*1.5)}
-$('cHoldB').style.width=cl(tr.hold/.45,0,1)*100+'%';if(tr.hold>=.45)success()}}
+if(tr.target&&!tr.lock){if(now>tr.mute){const d=sim(tr.target.r,tr.target.q);
+  if(d>=bs-.015&&d>.8){if(!tr.hold)tr.firstHit=now;tr.hold+=dt;tr.wrongT=0}
+  else{tr.hold=Math.max(0,tr.hold-dt*1.5);if(!tr.hold)tr.firstHit=0;
+    /* a different chord heard clearly for a moment = a wrong chord on this change */
+    if(bs>.82&&bk!==tr.target.key){tr.wrongT+=dt;if(tr.wrongT>.35&&tr.wrongKey!==bk){tr.wrongs++;tr.wrongKey=bk;$('cT').classList.add('wrong');setTimeout(()=>$('cT').classList.remove('wrong'),600)}}
+    else tr.wrongT=Math.max(0,tr.wrongT-dt)}}
+$('cHoldB').style.width=cl(tr.hold/.45,0,1)*100+'%';if(tr.hold>=.45)success(now)}}
+
+/* 1-minute changes challenge */
+function drillTick(){const left=Math.max(0,drill.end-performance.now());const s=Math.ceil(left/1000);$('dClock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  $('dSt').textContent=drill.c+' clean change'+(drill.c===1?'':'s')+(drill.n>drill.c?' · '+(drill.n-drill.c)+' not clean':'')+' so far';
+  if(left<=0)drillEnd()}
+function drillEnd(save=true){clearInterval(drill.timer);drill.on=false;$('drill').classList.remove('on');$('dGo').textContent='Start the minute';$('dClock').textContent='1:00';
+  if(!save){$('dSt').textContent='Stopped. Nothing was saved.';return}
+  const prevBest=MINS.reduce((a,m)=>Math.max(a,m.c),0);
+  MINS.push({t:Date.now(),set:$('cSet').value.trim(),c:drill.c,n:drill.n,avg:drill.ms.length?Math.round(drill.ms.reduce((a,b)=>a+b,0)/drill.ms.length):0});if(MINS.length>500)MINS.shift();ls.set('gp.min',MINS);
+  $('dHead').textContent='Time! '+drill.c+' clean change'+(drill.c===1?'':'s');
+  $('dSt').textContent=drill.c>prevBest&&MINS.length>1?'New personal best (previous: '+prevBest+').':'Your best so far: '+Math.max(prevBest,drill.c)+'. Try again to beat it.';
+  const ac=getAC(),t=ac.currentTime;blip(t,660,.3,.15);blip(t+.15,990,.3,.25)}
+$('dGo').onclick=async()=>{if(drill.on)return drillEnd(false);
+  if(tr.free)$('cFree').click();if(tr.list.length<2){$('dSt').textContent='Put at least two chords in the Chords box first.';return}
+  if(!micOn){await micStart();if(!micOn)return}
+  drill.on=true;drill.n=drill.c=0;drill.ms=[];drill.end=performance.now()+60000;tr.idx=-1;tr.target=null;nextChord();
+  $('drill').classList.add('on');$('dGo').textContent='Stop';$('dHead').textContent='Go!';drill.timer=setInterval(drillTick,200);drillTick()};
+
+/* progress view */
+function bars(rows){return rows.map(r=>`<div class="prow"><span>${escH(r.k)}</span><span class="pb"><i style="width:${Math.max(3,Math.min(100,r.p))}%"></i></span><span class="pv">${r.v}</span></div>`).join('')}
+function renderProg(){
+  const now=Date.now(),D=864e5,wk=LOG.filter(e=>now-e.t<7*D),pw=LOG.filter(e=>now-e.t>=7*D&&now-e.t<14*D),avg=a=>a.length?a.reduce((x,e)=>x+e.ms,0)/a.length:0;
+  const bestMin=MINS.reduce((a,m)=>Math.max(a,m.c),0),a1=avg(wk),a0=avg(pw);
+  let trend='';if(a1&&a0){const d=(a0-a1)/1000;trend=d>0?(d.toFixed(1)+' s faster than the week before'):d<0?((-d).toFixed(1)+' s slower than the week before'):'Same as the week before'}
+  $('pTiles').innerHTML=[['Changes timed',LOG.length,''],['Average, last 7 days',a1?sec(a1):'–',trend],['Clean, last 7 days',wk.length?Math.round(wk.filter(e=>!e.w).length/wk.length*100)+'%':'–',''],['Best minute',bestMin?bestMin+' changes':'–','']]
+    .map(([l,v,e])=>`<div class="ptile"><small>${l}</small><b>${v}</b>${e?`<em>${escH(e)}</em>`:''}</div>`).join('');
+  const days={};LOG.forEach(e=>{const k=dayKey(e.t);(days[k]=days[k]||{t:e.t,a:[]}).a.push(e)});
+  const dl=Object.values(days).sort((a,b)=>b.t-a.t).slice(0,14),mx=Math.max(1,...dl.map(d=>avg(d.a)));
+  $('pDays').innerHTML=dl.length?bars(dl.map(d=>({k:new Date(d.t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),p:avg(d.a)/mx*100,v:`<b>${sec(avg(d.a))}</b> · ${d.a.length}`}))):'<p class="pempty">Turn on the microphone in the Chord trainer and play a few chords: each change you make is timed and shows up here.</p>';
+  const pr={};LOG.forEach(e=>{const k=e.f+' → '+e.to;(pr[k]=pr[k]||[]).push(e)});
+  const pl=Object.entries(pr).map(([k,a])=>({k,a:avg(a),b:Math.min(...a.map(e=>e.ms)),n:a.length,c:a.filter(e=>!e.w).length})).sort((x,y)=>y.a-x.a).slice(0,12),pm=Math.max(1,...pl.map(x=>x.a));
+  $('pPairs').innerHTML=pl.length?bars(pl.map(x=>({k:x.k,p:x.a/pm*100,v:`<b>${sec(x.a)}</b> · best ${sec(x.b)}`}))):'<p class="pempty">No chord changes timed yet.</p>';
+  const ml=MINS.slice(-10).reverse(),mm=Math.max(1,...ml.map(m=>m.c));
+  $('pMins').innerHTML=ml.length?bars(ml.map(m=>({k:new Date(m.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),p:m.c/mm*100,v:`<b>${m.c}</b> · ${escH(m.set)}`}))):'<p class="pempty">No challenge yet. Start one from the Chord trainer.</p>'}
+$('pReset').onclick=()=>{if(!$('pReset').dataset.sure){$('pReset').dataset.sure=1;$('pReset').textContent='Tap again to erase all progress';setTimeout(()=>{delete $('pReset').dataset.sure;$('pReset').textContent='Reset progress'},4000);return}
+  LOG.length=0;MINS.length=0;ls.set('gp.log',LOG);ls.set('gp.min',MINS);delete $('pReset').dataset.sure;$('pReset').textContent='Reset progress';renderProg();speedUi()}
 
 /* init */
 setBpm(met.bpm);dots();mUi();
 $('cSet').value=ls.get('gc.set','G C D Em Am');$('cOrder').value=ls.get('gc.order','seq');$('cSens').value=ls.get('gc.sens',6);
-setList();score();route();
+setList();score();speedUi();route();
 })();
 </script>
 
