@@ -312,6 +312,7 @@ button,input{font:inherit;color:inherit}
     .clist label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 14px;cursor:pointer}
     .clist input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--acc);min-height:0!important}
     .clist .t{font-weight:700}.clist .n{color:var(--mute);font-size:15px;margin:2px 0 0}
+    .ytbox{padding:0 14px 14px;scroll-margin:90px 0 20px}.ytbox iframe{display:block;width:100%;max-width:720px;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}.ytrow{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:10px;font-size:15px}.ytrow a{color:inherit;font-weight:600}.clist .l a[aria-expanded=true]{text-decoration-thickness:3px}
     .clist .l{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:15px}.clist .l a{color:var(--acc);font-weight:600}
     :root[data-theme=dark] .clist .l a{color:#9fb3ff}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .clist .l a{color:#9fb3ff}}
     .gd{border-top:1px dashed var(--line);margin:0 14px}.gd summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:15px;list-style:none}.gd summary::-webkit-details-marker{display:none}
@@ -325,7 +326,7 @@ button,input{font:inherit;color:inherit}
     <p class="ghelp" style="margin:0">16 weeks in four blocks: chords and strumming, rock rhythm, picking and first solos, lead and tone. Every fourth week is a review. Move on when you pass the green check, not because the week is over. About 30 minutes a day, 5–6 days a week.</p>
     <div class="cprog"><i id="cBar"></i></div><b id="cCount" style="font-size:15px"></b>
     <div class="croutine"><b>Daily 30 minutes</b><ol><li>2 min: tune and warm up</li><li>6 min: chord changes. Switch pairs every minute, slowest pair twice</li><li>8 min: this week's technique, with the metronome</li><li>10 min: this week's song, slowly first</li><li>4 min: an older song or lesson, from memory</li></ol></div>
-    <div class="grow"><button class="gbtn" id="cFold">Open all lessons</button><span class="ghelp" style="margin:0">Every item has a fold-out lesson. Tabs and strumming patterns have a "Hear it" button. If a Songsterr tab opens in the middle of a song, tap "Start from the beginning" or scroll up: it remembers where you were last time.</span></div>
+    <div class="grow"><button class="gbtn" id="cFold">Open all lessons</button><span class="ghelp" style="margin:0">Every item has a fold-out lesson. Tabs and strumming patterns have a "Hear it" button, and links with ▶ play the video right here. If a Songsterr tab opens in the middle of a song, tap "Start from the beginning" or scroll up: it remembers where you were last time.</span></div>
     <div id="cCourse"></div>
     <div class="grow"><button class="gbtn" id="cUntick">Untick all</button><span class="ghelp" style="margin:0">Lessons: JustinGuitar (free) and YouTube. Tabs: Songsterr. Ticks are saved on this device.</span></div>
   </div>
@@ -547,7 +548,7 @@ const months=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let done={};try{done=JSON.parse(localStorage.getItem('guitar3m')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('guitar3m',JSON.stringify(done))}catch(e){}};
-const link=([a,u])=>u===TU?`<a href="#guitar" data-tab="tun">${esc(a)}</a>`:u===D?`<a href="#guitar" data-tab="${/Progress/.test(a)?'prg':'cnt'}">${esc(a.replace(/^Daybook ?/,'')||'Change counter')}</a>`:`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`;
+const link=([a,u])=>u===TU?`<a href="#guitar" data-tab="tun">${esc(a)}</a>`:u===D?`<a href="#guitar" data-tab="${/Progress/.test(a)?'prg':'cnt'}">${esc(a.replace(/^Daybook ?/,'')||'Change counter')}</a>`:u.startsWith(Y)?`<a href="${esc(u)}" target="_blank" rel="noopener" data-yt="${esc(u.slice(Y.length))}" aria-expanded="false">▶ ${esc(a)}</a>`:`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`;
 const item=x=>`<li id="cli-${x.id}" class="${x.goal?'goal':''}"><label><input type="checkbox" id="cx-${x.id}"><span><span class="t">${esc(x.t)}</span><p class="n">${esc(x.n)}</p>${x.l.length?`<span class="l">${x.l.map(link).join('')}</span>`:''}</span></label>${GUIDE[x.id]?`<details class="gd"><summary>Lesson with pictures</summary><div class="gdb"></div></details>`:''}</li>`;
 const wk=w=>`<h4>${esc(w.h)}</h4>${w.c?`<p class="cchk"><b>Move on when</b> ${esc(w.c)}</p>`:''}<ul class="clist">${w.items.map(item).join('')}</ul>`;
 document.getElementById('cCourse').innerHTML=months.map(m=>`<h3>${esc(m.h)}</h3><p class="cmonth">${esc(m.p)}</p>`+m.weeks.map(wk).join('')).join('');
@@ -555,6 +556,14 @@ const all=months.flatMap(m=>m.weeks.flatMap(w=>w.items));
 function draw(){let n=0;for(const x of all){const c=!!done[x.id];document.getElementById('cx-'+x.id).checked=c;document.getElementById('cli-'+x.id).classList.toggle('done',c);if(c)n++}
  document.getElementById('cBar').style.width=(n/all.length*100)+'%';document.getElementById('cCount').textContent=`${n} of ${all.length} done`}
 document.getElementById('cCourse').addEventListener('change',e=>{if(e.target.id.startsWith('cx-')){done[e.target.id.slice(3)]=e.target.checked;save();draw()}});
+/* YouTube lessons play inside the page, one at a time; YouTube is only contacted after a tap */
+function ytClose(){const v=document.querySelector('.ytbox');if(v)v.remove();document.querySelectorAll('a[data-yt][aria-expanded=true]').forEach(a=>a.setAttribute('aria-expanded','false'))}
+document.getElementById('cCourse').addEventListener('click',e=>{if(e.target.closest('.ytx')){ytClose();return}
+ const a=e.target.closest('a[data-yt]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const was=a.getAttribute('aria-expanded')==='true';ytClose();if(was)return;a.setAttribute('aria-expanded','true');
+ const li=a.closest('li'),v=document.createElement('div'),t=li.querySelector('.t').textContent+': '+a.textContent.replace('▶ ','');v.className='ytbox';
+ v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&playsinline=1&rel=0" title="${esc(t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="ytrow"><button class="gbtn ytx">Close video</button><a href="${a.href}" target="_blank" rel="noopener">Open on YouTube</a></div>`;
+ li.querySelector('label').after(v);v.scrollIntoView({block:'nearest',behavior:'smooth'})});
+document.querySelector('.gtabs').addEventListener('click',ytClose);addEventListener('hashchange',ytClose);
 document.getElementById('cCourse').addEventListener('click',e=>{const a=e.target.closest('a[data-tab]');if(!a)return;e.preventDefault();const b=document.querySelector(`.gtab[data-p="${a.dataset.tab}"]`);if(b){b.click();scrollTo(0,0)}});
 /* lessons are drawn the first time they are opened */
 const fill=d=>{const b=d.querySelector('.gdb');if(!b.firstChild)b.innerHTML=GUIDE[d.parentElement.id.slice(4)]()};
