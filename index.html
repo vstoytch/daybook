@@ -308,7 +308,7 @@ button,input{font:inherit;color:inherit}
     <div class="cprog"><i id="cBar"></i></div><b id="cCount" style="font-size:15px"></b>
     <div class="croutine"><b>Daily 30 minutes</b><ol><li>5 min: warm-up, slow chromatic exercise (fingers 1-2-3-4 on each string)</li><li>5 min: one-minute changes on this week's pair, in the Change counter tab</li><li>10 min: this week's technique, with the metronome</li><li>10 min: this week's song, slowly first, then faster</li></ol></div>
     <div id="cCourse"></div>
-    <div class="grow"><button class="gbtn" id="cUntick">Untick all</button><span class="ghelp" style="margin:0">Lessons: JustinGuitar (free). Tabs: Songsterr. Ticks are saved on this device.</span></div>
+    <div class="grow"><button class="gbtn" id="cUntick">Untick all</button><span class="ghelp" style="margin:0">Lessons: JustinGuitar (free) and YouTube. Tabs: Songsterr. Ticks are saved on this device.</span></div>
   </div>
 
   <div class="gpane" id="p-prg">
@@ -366,14 +366,26 @@ const months=[
   {id:'w12a',t:'Play three songs end to end',goal:1,n:'For example Highway to Hell, Paranoid and Enter Sandman. Record a video so you can hear your progress since week 1.',l:[]},
   {id:'w12b',t:'Final speed check',goal:1,n:'Look at your weekly graph in the Daybook Progress tab, and run one more tempo test to compare with month 1.',l:[['Daybook Progress',D]]},
   {id:'w12c',t:'Choose the next goal',n:'More rock power-chord songs, more scale patterns, or barre chords (F) next.',l:[['Master Rock Power Chords','https://www.justinguitar.com/modules/master-rock-power-chords']]}]}]}];
+/* songs for the slow chord changes (D-C, C-G); ticks are saved with the course but not counted in its progress */
+const T='https://www.songsterr.com/a/wsa/',Y='https://www.youtube.com/watch?v=';
+const songs=[
+{h:'Start with these',items:[
+ {id:'s1',t:"Knockin' on Heaven's Door (Bob Dylan)",n:'G, D, Am7, C at 68 BPM. Am7 is Am with the ring finger lifted. Loop bars 3 to 5 for D → C → G, one strum per beat at first.',l:[['Tab',T+'bob-dylan-knockin-on-heavens-door-acoustic-tab-s67'],['Video lesson',Y+'UBunp911N-A'],['Play-along',Y+'OfeHCXCwDhE']]},
+ {id:'s2',t:'Sweet Home Alabama (Lynyrd Skynyrd)',n:'D, C, G all the way through, about 100 BPM. Strum the chords first and leave the riff for later.',l:[['Chords',T+'lynyrd-skynyrd-sweet-home-alabama-chords-s58984'],['Video lesson',Y+'BK9TRDNPS7g'],['Play-along',Y+'bQC7W0JBGNc']]}]},
+{h:'Later',items:[
+ {id:'s3',t:"Sweet Child O' Mine (Guns N' Roses)",n:'D, C, Cadd9, G, about 125 BPM, plus A in the chorus. Start with bars 9 to 16: one strum every two bars. Tuned a half step down.',l:[['Tab',T+'guns-n-roses-sweet-child-o-mine-tab-s23t2'],['Video lesson',Y+'r6zzli1DXWA']]},
+ {id:'s4',t:'You Shook Me All Night Long (AC/DC)',n:'G, C, D at 120 to 130 BPM. Play D where the page says D7.',l:[['Chords',T+'ac-dc-you-shook-me-all-night-long-chords-s63275'],['Video lesson',Y+'xQKxY-n6ehE']]},
+ {id:'s5',t:"Patience (Guns N' Roses)",n:'C, G, A, D, Em. Learn A and Em first. Tuned a half step down.',l:[['Chords',T+'guns-n-roses-patience-chords-s172'],['Video lesson',Y+'NveJZFhgYbw']]}]}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let done={};try{done=JSON.parse(localStorage.getItem('guitar3m')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('guitar3m',JSON.stringify(done))}catch(e){}};
 const link=([a,u])=>u===D?`<a href="#guitar" data-tab="${/Progress/.test(a)?'prg':'cnt'}">${esc(a.replace(/^Daybook ?/,'')||'Change counter')}</a>`:`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`;
 const item=x=>`<li id="cli-${x.id}" class="${x.goal?'goal':''}"><label><input type="checkbox" id="cx-${x.id}"><span><span class="t">${esc(x.t)}</span><p class="n">${esc(x.n)}</p>${x.l.length?`<span class="l">${x.l.map(link).join('')}</span>`:''}</span></label></li>`;
-document.getElementById('cCourse').innerHTML=months.map(m=>`<h3>${esc(m.h)}</h3><p class="cmonth">${esc(m.p)}</p>`+m.weeks.map(w=>`<h4>${esc(w.h)}</h4><ul class="clist">${w.items.map(item).join('')}</ul>`).join('')).join('');
+const wk=w=>`<h4>${esc(w.h)}</h4><ul class="clist">${w.items.map(item).join('')}</ul>`;
+document.getElementById('cCourse').innerHTML=`<h3>Songs for your chord changes</h3><p class="cmonth">Picked for the slow changes, D → C and C → G. Tick a song when you can play it through without stopping.</p>`+songs.map(wk).join('')+months.map(m=>`<h3>${esc(m.h)}</h3><p class="cmonth">${esc(m.p)}</p>`+m.weeks.map(wk).join('')).join('');
 const all=months.flatMap(m=>m.weeks.flatMap(w=>w.items));
-function draw(){let n=0;for(const x of all){const c=!!done[x.id];document.getElementById('cx-'+x.id).checked=c;document.getElementById('cli-'+x.id).classList.toggle('done',c);if(c)n++}
+const extra=songs.flatMap(g=>g.items);
+function draw(){let n=0;for(const x of [...all,...extra]){const c=!!done[x.id];document.getElementById('cx-'+x.id).checked=c;document.getElementById('cli-'+x.id).classList.toggle('done',c);if(c&&!extra.includes(x))n++}
  document.getElementById('cBar').style.width=(n/all.length*100)+'%';document.getElementById('cCount').textContent=`${n} of ${all.length} done`}
 document.getElementById('cCourse').addEventListener('change',e=>{if(e.target.id.startsWith('cx-')){done[e.target.id.slice(3)]=e.target.checked;save();draw()}});
 document.getElementById('cCourse').addEventListener('click',e=>{const a=e.target.closest('a[data-tab]');if(!a)return;e.preventDefault();const b=document.querySelector(`.gtab[data-p="${a.dataset.tab}"]`);if(b){b.click();scrollTo(0,0)}});
