@@ -638,7 +638,7 @@ addEventListener('hashchange',route);
 const tabs=[...document.querySelectorAll('.gtab')];
 function showTab(p){tabs.forEach(b=>{b.classList.toggle('on',b.dataset.p===p);b.setAttribute('aria-selected',b.dataset.p===p)});document.querySelectorAll('.gpane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));if(p!=='tun'&&tun.on)tunStop();if(p==='tun'&&micOn)micStop();if(p==='chd')drawChroma(1);if(p==='prg')renderProg();if(p==='lib')libDraw();if(p==='rif'){if(micOn)micStop();if(met.running)mStop()}riff(p==='rif')}
 /* riff stage: loaded the first time its tab is opened */
-let rif=null,rifOn=false;function riff(on){rifOn=on;if(rif)rif.then(r=>r&&(rifOn?r.start():r.stop()));else if(on){rif=import('./riff/riff.js').then(m=>m.mount($('p-rif'))).catch(()=>{$('p-rif').textContent='The riff stage could not be loaded. Check your connection and reload the page.';return null});rif.then(r=>r&&rifOn&&r.start())}}
+let rif=null,rifOn=false;function riff(on){rifOn=on;if(rif)rif.then(r=>r&&(rifOn?r.start():r.stop()));else if(on){rif=import('./riff/riff.js?v=3').then(m=>m.mount($('p-rif'))).catch(()=>{$('p-rif').textContent='The riff stage could not be loaded. Check your connection and reload the page.';return null});rif.then(r=>r&&rifOn&&r.start())}}
 tabs.forEach(b=>b.onclick=()=>showTab(b.dataset.p));document.querySelector('[data-riff]').onclick=()=>showTab('rif');
 
 /* sound helpers */
