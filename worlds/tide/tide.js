@@ -114,7 +114,7 @@ void main(){vec2 u=(gl_FragCoord.xy*2.-R)/min(R.y,R.x*1.35);float cr=cos(Roll),s
     vec3 hz=skyMap(normalize(vec3(r.x,.004,r.z)),2.).rgb;float ms=.55+.9*n3(vec3(q.xz*.004+T*vec2(.004,.008),T*.004));c=mix(c,hz,1.-exp(-t*mix(.00034,.0040*ms,Storm)));
   }else{r.y=max(r.y,0.);vec4 sk=skyMap(r,0.);c=sk.rgb;float cl=sk.a;
     if(Night>.01){vec3 g=r*190.;vec3 i=floor(g);float k=h1(i.xy+i.z*17.3);if(k>.985){vec3 o3=vec3(h1(i.yz),h1(i.zx),h1(i.xy+4.))*.6+.2;float d=length(cross(r,normalize(i+o3)))/max(Pix*.62,.0006);float mg=pow(h1(i.zx+k),7.)*1.0+.035;c+=mix(vec3(1.,.82,.66),vec3(.72,.84,1.),h1(i.xz+9.))*mg*.20*exp(-d*d*.55)*(.85+.15*sin(T*3.+k*4000.))*Night*cl*cl*ss(.015,.22,r.y)*(1.-moon(r,.03).a);}
-      vec3 mk=normalize(vec3(.62,.50,.60));float bd=exp(-pow(dot(r,mk)*3.6,2.));c+=Night*cl*bd*vec3(.0042,.0050,.0068)*(.25+1.6*pow(n3(r*.55),2.)+.8*n3(r*1.9)*n3(r*.9))*ss(.02,.3,r.y);}
+      vec3 mk=normalize(vec3(.62,.50,.60));float bx=dot(r,mk)*3.6,bd=exp(-bx*bx);c+=Night*cl*bd*vec3(.0042,.0050,.0068)*(.25+1.6*pow(n3(r*.55),2.)+.8*n3(r*1.9)*n3(r*.9))*ss(.02,.3,r.y);}
     vec4 mo=moon(r,0.);float fd=ss(-.01,.12,r.y);c=mix(c,c*.97+mo.rgb*mo.rgb*vec3(.80,1.,.86)*MoonC*.62*(.35+.65*fd)*cl,mo.a);
     float d1=acos(clamp(dot(r,S1),-1.,1.)),d2=acos(clamp(dot(r,S2),-1.,1.));c+=SunC*cl*(3.2*ss(.0175,.0158,d1)*(1.-.45*pow(clamp(d1/.017,0.,1.),4.)))+Sun2C*cl*(26.*ss(.0052,.0040,d2)*(1.-Storm));t=1e5;}
   /* glare in the lens */
