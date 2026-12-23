@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daybook · Guitar simulator</title>
+<meta name="description" content="A 3D guitar that plays along with your real one: it listens, lights up the note on the neck and answers back.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff3e2;--dark:#2a0d12;--sun:#ffc857;--pill:#2a0d12d9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100dvh;overflow:hidden;background:#3a0f16;color:var(--ink);font:600 16px/1.35 "Public Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+header{position:absolute;left:0;top:0;right:0;padding:calc(14px + env(safe-area-inset-top)) 18px 40px;background:linear-gradient(#24060ae0,#24060a00);display:flex;justify-content:space-between;gap:12px;pointer-events:none;text-shadow:0 1px 12px #1a0508}
+h1{margin:0;font:800 clamp(22px,4.4vw,34px)/1.05 Fraunces,Georgia,serif}
+header a{display:inline-block;pointer-events:auto;color:inherit;text-decoration:none;padding:11px 14px;margin:0 0 10px -4px;border-radius:23px;background:var(--pill)}
+header a:focus-visible{outline:3px solid var(--sun)}
+#say{margin:5px 0 0;max-width:34ch;font-weight:400}
+#now{text-align:right;flex:none}
+#note{font:800 clamp(60px,15vw,104px)/.9 Fraunces,Georgia,serif;min-height:.9em}#note sub{font-size:.36em;vertical-align:baseline;margin-left:.08em;opacity:.8}
+#where{margin-top:6px;min-height:1.35em}
+#cent{position:relative;width:132px;height:6px;border-radius:3px;background:#fff3e233;margin:8px 0 0 auto;opacity:0;transition:opacity .3s}#cent i{position:absolute;left:50%;top:-4px;width:4px;height:14px;margin-left:-2px;border-radius:2px;background:var(--sun)}#cent::after{content:"";position:absolute;left:50%;top:-2px;width:2px;height:10px;margin-left:-1px;background:#fff3e2aa}
+footer{position:absolute;left:0;right:0;bottom:0;padding:36px 12px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(#24060a00,#24060ae6 45%);pointer-events:none}
+#tab{display:block;width:100%;height:98px;margin-bottom:10px}
+#bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+button,select{pointer-events:auto;font:inherit;height:46px;border-radius:23px;border:0;padding:0 18px;background:var(--pill);color:var(--ink);cursor:pointer}
+select{padding:0 14px}
+#mic{background:var(--sun);color:var(--dark);font-weight:700}#mic[aria-pressed=true]{background:var(--ink)}
+#ans[aria-pressed=true],#fol[aria-pressed=true]{background:var(--ink);color:var(--dark)}
+:is(button,select):focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(max-width:560px){button,select{padding:0 13px;font-size:15px}#say{max-width:21ch;font-size:15px}}
+@media(max-height:480px){#tab{height:66px;margin-bottom:6px}#note{font-size:52px}#say{display:none}}
+</style></head><body>
+<canvas id="c" role="img" aria-label="A 3D electric guitar. Tap a string to play it; drag to turn the guitar."></canvas>
+<header><div><a href="./#guitar">← Daybook</a><h1>Guitar simulator</h1><p id="say" aria-live="polite">Loading…</p></div>
+<div id="now"><div id="note"></div><div id="where"></div><div id="cent"><i></i></div></div></header>
+<footer><canvas id="tab" role="img" aria-label="The last notes written as guitar tablature"></canvas>
+<div id="bar"><button id="mic" aria-pressed="false">Listen to my guitar</button><button id="ans" aria-pressed="false">Answer me</button><button id="demo">Demo</button><button id="fol" aria-pressed="true">Follow the hand</button><select id="pos" aria-label="Where on the neck you are playing"><option value="-1">Neck: automatic</option><option value="0">Open position</option><option value="4">Around fret 5</option><option value="7">Around fret 8</option><option value="11">Around fret 12</option></select></div></footer>
+<script type="module" src="guitar/sim.js?r=1"></script>
+</body></html>

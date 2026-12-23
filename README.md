@@ -7,6 +7,7 @@ No server, no build step: GitHub Pages serves the files as they are.
 - `index.html`: the daily page (live from Wikipedia, CC BY-SA 4.0) and guitar practice.
 - `globe.html`, `globe/`: Time Machine and Live Earth (`globe.html#live`). Add a history event with one line in `globe/data.js`. Data sources and licences are in `globe/README.md`.
 - `guess.html`, `guess/`: Where & when, the daily puzzle. 24 scenes in `guess/scenes.js`, shown in the order of `ORDER`, then again from the start. Add a scene there and its id to the end of `ORDER`.
+- `guitar.html`, `guitar/`: the Guitar simulator. `ear.js` finds notes and chords in the sound, `sim.js` draws the guitar and answers.
 - `riff/riff.js`: the Riff stage tab in guitar practice, with the amp simulator.
 - `worlds.html`, `worlds/`: 3D worlds, behind a password. `worlds.html` is the door and the list; `worlds/washroom/` holds the Moonlit Washroom, `worlds/tide/` the Long Tide, `worlds/meadow/` the Quiet Green (each one script, no downloads). To add a world, add a card in `worlds.html`.
 - `lib/three.min.js`: three.js r188 (MIT), with the sky and effects add-ons.
