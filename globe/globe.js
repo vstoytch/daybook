@@ -7,7 +7,13 @@ const vec=(la,lo,r=1)=>new T.Vector3(Math.cos(la*D)*Math.cos(lo*D)*r,Math.sin(la
 const geo=v=>{const n=v.clone().normalize();return[Math.asin(n.y)/D,Math.atan2(-n.z,n.x)/D]};
 const NOW=new Date().getFullYear(),yl=y=>y<0?`${-y} BC`:y<1000?`${y} AD`:String(y);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let R;try{R=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'})}catch(e){$('msg').textContent='This page needs a browser with 3D graphics (WebGL 2) turned on.';throw e}
+let R;try{R=new T.WebGLRenderer({canvas:$('c'),antialias:true,powerPreference:'high-performance'})}catch(e){noGL();throw e}
+/* no 3D on this device: say so, and still give the live numbers as text */
+async function noGL(){const m=$('msg'),t=[],show=()=>m.innerText=['This page needs a browser with 3D graphics (WebGL 2) turned on.',...t].join('\n');show();const get=async(n,u,f)=>{try{const r=await fetch(u);if(!r.ok)throw r.status;t.push(f(await r.json()))}catch(e){t.push(n+' can’t be reached ('+(typeof e==='number'?e:'blocked')+').')}show()};
+ await get('Earthquake data','https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson',j=>`${j.features.length} earthquakes of magnitude 2.5 or more in the last 24 hours`);
+ await get('Space station data','https://api.wheretheiss.at/v1/satellites/25544/positions?timestamps='+[0,60].map(k=>Math.floor(Date.now()/1000)-k).join()+'&units=kilometers',j=>`Space station: ${j[0].latitude.toFixed(1)}°, ${j[0].longitude.toFixed(1)}°, ${Math.round(j[0].altitude)} km up`);
+ await get('airplanes.live','https://api.airplanes.live/v2/point/47/8/250',j=>`${(j.ac||[]).length} planes around Switzerland (airplanes.live)`);await get('adsb.lol','https://api.adsb.lol/v2/point/47/8/250',j=>`${(j.ac||[]).length} planes around Switzerland (adsb.lol)`);
+ const d=new Date();await get('Wikipedia',`https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`,j=>{const l=j.selected||[];return`On this day: ${l.length} events, ${l.filter(e=>(e.pages||[]).some(p=>p.coordinates)).length} with a place on the map`})}
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputColorSpace=T.SRGBColorSpace;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(38,1,.01,100),world=new T.Group();S.add(world);
 const big=R.capabilities.maxTextureSize>=4096,phone=matchMedia('(pointer:coarse)').matches;
