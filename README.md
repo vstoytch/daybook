@@ -2,4 +2,11 @@
 
 Something new every day: a story from history and culture, fun facts, and what happened on this day in past years.
 
-All content loads live from Wikipedia (CC BY-SA 4.0). No server, no build step: GitHub Pages serves `index.html` as it is.
+No server, no build step: GitHub Pages serves the files as they are.
+
+- `index.html`: the daily page (live from Wikipedia, CC BY-SA 4.0) and guitar practice.
+- `globe.html`, `globe/`: Time Machine and Live Earth (`globe.html#live`). Add a history event with one line in `globe/data.js`. Data sources and licences are in `globe/README.md`.
+- `guess.html`, `guess/`: Where & when, the daily puzzle. 24 scenes in `guess/scenes.js`, shown in the order of `ORDER`, then again from the start. Add a scene there and its id to the end of `ORDER`.
+- `riff/riff.js`: the Riff stage tab in guitar practice, with the amp simulator.
+- `worlds.html`, `worlds/`: 3D worlds.
+- `lib/three.min.js`: three.js r188 (MIT), with the sky and effects add-ons.

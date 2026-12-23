@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daybook · Time Machine and Live Earth</title>
+<meta name="description" content="Spin a 3D Earth through 5,000 years of history, or watch planes, earthquakes and the space station live.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sun:#ffd23f;--blue:#1d3fbb;--pan:#0d1222e8;--line:#33405f;--mute:#aab4cf}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#03050c;color:#eef0f7;font:16px/1.5 "Public Sans",system-ui,sans-serif}
+[hidden]{display:none!important}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#labels span{position:absolute;left:0;top:0;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 8px #000a;font-weight:700;line-height:1.1;will-change:transform}
+#labels .ev{font:600 13px "Public Sans",sans-serif;color:var(--sun)}
+#labels .city{font:600 11px "Public Sans",sans-serif;color:#fff;opacity:.85}
+.top{position:fixed;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 14px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.top>*{pointer-events:auto}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--pan);text-decoration:none;font-weight:600;cursor:pointer}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;background:var(--pan);padding:3px}
+.seg button{border:0;background:none;min-height:38px;padding:0 15px;border-radius:999px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--sun);color:#14161f}
+#full{margin-left:auto}
+.year{position:fixed;left:18px;top:calc(66px + env(safe-area-inset-top));pointer-events:none;text-shadow:0 2px 12px #000}
+.year b{display:block;font:800 clamp(44px,9vw,84px)/1 Fraunces,Georgia,serif}
+.year span{color:var(--mute);font-weight:600}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:0 14px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+.dock>*{pointer-events:auto;max-width:900px;margin-inline:auto}
+.ctl{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:10px 14px}
+.r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.r .pill{background:#1a2238;min-height:44px;padding:0 14px}
+.r .pill[aria-pressed=true]{background:var(--sun);color:#14161f;border-color:var(--sun)}
+#play{width:48px;justify-content:center;padding:0;background:var(--blue);border-color:var(--blue)}
+#t{flex:1 1 120px;accent-color:var(--sun);height:44px;touch-action:pan-x}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:-6px 0 8px 56px}
+.note{font-size:12px;color:var(--mute);margin:8px 0 0}
+.card{position:relative;background:#f7f5ee;color:#14161f;border-radius:18px;margin-bottom:10px;padding:16px 18px;max-width:440px;margin-left:0;box-shadow:0 12px 40px #000a;max-height:min(52vh,460px);overflow:auto}
+@media(min-width:960px){.dock>.card{margin-left:max(0px,calc((100% - 900px)/2))}}
+.card h2{font:800 25px/1.1 Fraunces,Georgia,serif;margin:2px 44px 8px 0}
+.card .k{font-weight:700;font-size:14px;color:#1d3fbb;margin:0 44px 0 0}
+.card p{margin:0 0 10px}.card img{float:right;width:112px;height:112px;object-fit:cover;border-radius:12px;margin:0 0 8px 12px;background:#ddd}
+.card a{font-weight:700;color:#1d3fbb}
+.card .x{position:sticky;float:right;top:0;margin:-6px -8px 0 0;width:44px;height:44px;border:0;background:#f7f5ee;border-radius:50%;font-size:22px;cursor:pointer;color:#14161f}
+.card ul{list-style:none;margin:0;padding:0}.card li{border-top:1px solid #d9d6ca}
+.card li button{display:grid;grid-template-columns:74px 1fr;gap:10px;width:100%;text-align:left;border:0;background:none;color:#14161f;padding:9px 0;cursor:pointer}
+.card li b{font:800 17px/1.3 Fraunces,serif}.card h3{font:700 15px "Public Sans",sans-serif;margin:14px 0 4px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 8px}.card dt{color:#5a5f70}.card dd{margin:0;font-weight:600}
+.nextev{background:#1d3fbb;color:#fff;border:0;min-height:44px;border-radius:999px;padding:0 18px;font-weight:700;cursor:pointer;margin-top:4px}
+#msg{position:fixed;inset:0;display:grid;place-content:center;text-align:center;font:600 20px Fraunces,Georgia,serif;pointer-events:none;padding:24px}
+.sw{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px;flex:none;box-shadow:0 0 0 2px #0d1222}
+#ctlL .r .pill[aria-pressed=true]{background:#1a2238;color:#fff;border-color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun)}#ctlL .r .pill[aria-pressed=false]{opacity:.55}
+body.clean .top>:not(#full),body.clean .ctl,body.clean .card{display:none}
+body.clean .top{justify-content:end}body.clean #full{opacity:.35}
+@media(max-width:560px){.top .pill{padding:0 13px}.seg button{padding:0 11px}.card{max-width:none}.card h2{font-size:22px}.year{top:calc(64px + env(safe-area-inset-top))}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D globe. Drag to turn, pinch or scroll to zoom."></canvas>
+<div id="labels" aria-hidden="true"></div>
+<header class="top">
+  <a class="pill" href="./">← Daybook</a>
+  <div class="seg" role="group" aria-label="View"><button data-m="time" aria-pressed="true">Time Machine</button><button data-m="live" aria-pressed="false">Live Earth</button></div>
+  <button class="pill" id="full" aria-label="Show only the globe">⤢</button>
+</header>
+<div class="year" id="yr" aria-live="polite"><b></b><span></span></div>
+<div class="dock">
+  <section class="card" id="card" hidden></section>
+  <div class="ctl" id="ctlT">
+    <div class="r"><button class="pill" id="play" aria-label="Play history">▶</button><input id="t" type="range" min="0" max="1000" step="1" aria-label="Year"></div>
+    <div class="ticks" aria-hidden="true"><span>3000 BC</span><span>1 AD</span><span>1000</span><span>1500</span><span>1800</span><span>Today</span></div>
+    <div class="r"><button class="pill" id="mean">Meanwhile…</button><button class="pill" id="today">On this day</button><button class="pill" id="bord" aria-pressed="true">Borders</button><button class="pill" id="rout" aria-pressed="true">Trade routes</button></div>
+  </div>
+  <div class="ctl" id="ctlL" hidden>
+    <div class="r"><button class="pill" data-l="planes" aria-pressed="true"><i class="sw" style="background:#ffd23f"></i>Planes&nbsp;<span id="nP"></span></button><button class="pill" data-l="quakes" aria-pressed="true"><i class="sw" style="background:#ff5a3c"></i>Earthquakes&nbsp;<span id="nQ"></span></button><button class="pill" data-l="iss" aria-pressed="true"><i class="sw" style="background:#7fe0ff"></i>Space station</button><button class="pill" id="fIss">Follow it</button></div>
+    <p class="note" id="lnote"></p>
+  </div>
+</div>
+<div id="msg" role="status">Turning the Earth…</div>
+<script type="module" src="globe/globe.js"></script>
+<noscript>This page needs JavaScript.</noscript>
+</body>
+</html>
