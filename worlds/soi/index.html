@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Daybook · Soi Buakhao</title>
+<script>/* same password as the other worlds: without it, go back to the door */try{if(sessionStorage.getItem("worlds")!=="1")location.replace("../../worlds.html")}catch(_){location.replace("../../worlds.html")}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden;background:#0c0b14;color:#fbf1e4;font:500 16px/1.4 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+header{position:absolute;left:20px;right:20px;top:calc(18px + env(safe-area-inset-top));pointer-events:none;text-shadow:0 1px 12px #000,0 0 3px #000}
+h1{margin:0;font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:600;letter-spacing:-.02em}
+p{margin:6px 0 0}
+header a{display:inline-block;pointer-events:auto;color:inherit;text-decoration:none;padding:10px 14px;margin-bottom:12px;border-radius:22px;background:#17131fd0;text-shadow:none}
+.calm header a{pointer-events:none}
+#btns{position:absolute;right:20px;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+button{font:inherit;height:44px;padding:0 18px;border:0;border-radius:22px;background:#17131fd0;color:inherit;cursor:pointer}
+#snd[aria-pressed=true]{background:#fbf1e4;color:#17131f}
+button:focus-visible,a:focus-visible{outline:3px solid #ffb45e;outline-offset:2px}
+#stick{position:absolute;left:22px;bottom:calc(24px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:#17131f70;border:2px solid #fbf1e440;touch-action:none;display:none}
+#stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#fbf1e4b0}
+@media(pointer:coarse){#stick{display:block}}
+header,#btns,#stick{transition:opacity .8s}.calm header,.calm #btns{opacity:0}.calm #stick{opacity:.35}
+</style></head><body>
+<canvas id="c" role="img" aria-label="Soi Buakhao in Pattaya at night: bars, shophouses, food carts and baht buses. Drag to look around, walk with WASD or the arrow keys."></canvas>
+<header><a href="../../worlds.html">← Worlds</a><h1>Soi Buakhao</h1><p id="msg" role="status">Switching on the neon…</p></header>
+<div id="stick" aria-hidden="true"><i id="knob"></i></div>
+<div id="btns"><button id="mood" aria-label="Change the weather and time">Night</button><button id="snd" aria-pressed="false">Sound</button></div>
+<script type="module" src="./soi.js?r=2"></script>
+</body></html>
