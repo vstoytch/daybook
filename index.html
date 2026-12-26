@@ -6,7 +6,7 @@
 <title>Daybook</title>
 <meta name="description" content="Something new every day: a story from history and culture, fun facts, and what happened on this day in past years.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Noto+Sans+Thai+Looped:wght@600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10121c);--ink:light-dark(#14161f,#eef0f7);--mute:light-dark(#555a6b,#a7adc0);--line:light-dark(#e3e5ec,#262a3a);--blue:#1d3fbb;--blueink:#fff;--sun:#ffd23f;--card:light-dark(#f4f5f9,#181b28)}
 *{box-sizing:border-box;min-width:0}
@@ -38,7 +38,7 @@ button,input{font:inherit;color:inherit}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#story"><i></i>Daybook</a>
-    <nav class="nav"><a href="#story">Today's story</a><a href="#facts">Fun facts</a><a href="#otd">On this day</a><a href="globe.html">Time Machine</a><a href="globe.html#live">Live Earth</a><a href="guess.html">Where &amp; when</a><a href="#guitar" id="navg">Guitar practice</a><a href="guitar.html">Guitar simulator</a><a href="worlds.html">Worlds 🔒</a></nav>
+    <nav class="nav"><a href="#story">Today's story</a><a href="#thai">Thai</a><a href="#facts">Fun facts</a><a href="#otd">On this day</a><a href="globe.html">Time Machine</a><a href="globe.html#live">Live Earth</a><a href="guess.html">Where &amp; when</a><a href="#guitar" id="navg">Guitar practice</a><a href="guitar.html">Guitar simulator</a><a href="worlds.html">Worlds 🔒</a></nav>
     <div class="when">
       <button id="prev" aria-label="Previous day">‹</button>
       <input id="date" type="date" aria-label="Choose a date">
@@ -79,6 +79,36 @@ button,input{font:inherit;color:inherit}
       <div class="notes" id="notes" hidden></div>
       <a class="go" id="read" href="#" target="_blank" rel="noopener" hidden>Read the full article</a>
     </div>
+  </div>
+</section>
+
+<style>
+.thai{padding-block:56px 0;scroll-margin-top:110px}
+.thbox{background:var(--card);border-radius:18px;padding:clamp(20px,4vw,34px)}
+.thbox [lang=th]{font-family:"Noto Sans Thai Looped","Thonburi","Leelawadee UI",sans-serif;font-weight:600}
+.thbig{font-size:clamp(32px,6vw,54px);line-height:1.5;margin:0}
+.thsay{font-size:20px;margin:4px 0 0}.then{font:600 26px/1.25 Fraunces,Georgia,serif;margin:12px 0 0}
+.thbtn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
+.thbtn button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+.thbtn #thplay{background:var(--blue);border-color:var(--blue);color:#fff}
+.thbtn span{color:var(--mute);font-size:15px}
+.thw{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.thw li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.thw b{display:block;font-size:22px;line-height:1.5}.thw span{display:block;font-size:15px}.thw small{display:block;font-size:14px;color:var(--mute)}
+.thtip{margin:18px 0 0}.threv{margin-top:16px;border-top:1px solid var(--line)}
+.threv summary{padding:10px 0;font-weight:600;cursor:pointer}
+.threv ul{list-style:none;margin:0;padding:0}.threv li{padding:10px 0;border-top:1px solid var(--line)}.threv li b{font-size:20px}.threv li span{display:block;font-size:15px;color:var(--mute)}
+</style>
+<section class="thai wrap" id="thai" hidden>
+  <div class="sec-h"><h2>Thai sentence of the day</h2><p id="thno"></p></div>
+  <div class="thbox">
+    <p class="thbig" lang="th" id="thth"></p>
+    <p class="thsay" id="thsay"></p>
+    <p class="then" id="then"></p>
+    <div class="thbtn"><button id="thplay">Listen</button><button id="thslow">Slowly</button><span id="thmsg" aria-live="polite"></span></div>
+    <ul class="thw" id="thw" aria-label="Word by word"></ul>
+    <p class="thtip" id="thtip"></p>
+    <details class="threv" id="threv"><summary>Review the last days</summary><ul id="throws"></ul></details>
   </div>
 </section>
 
@@ -1122,6 +1152,7 @@ footer .wrap{padding-block:24px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;ju
   </div>
 </footer>
 
+<script src="thai/sentences.js?v=1"></script>
 <script>
 {
 const W='https://en.wikipedia.org', ALT='https://api.wikimedia.org/feed/v1/wikipedia/en';
@@ -1200,8 +1231,29 @@ function addFacts(arr,front){if(front)facts.unshift(...arr);else facts.push(...a
 
 function seed(d){return d.getFullYear()*372+d.getMonth()*31+d.getDate()}
 
+/* Thai sentence of the day (thai/sentences.js) */
+let thNow=null;
+function drawThai(d){
+  const t=window.THAI&&THAI.on(d);$('thai').hidden=!t;if(window.speechSynthesis)speechSynthesis.cancel();if(!t)return;
+  thNow=t.th;$('thno').textContent=`Sentence ${t.no} of ${THAI.all.length}`;
+  $('thth').textContent=t.th;$('thsay').textContent=t.say;$('then').textContent=t.en;$('thtip').textContent=t.tip;$('thmsg').textContent='';
+  $('thw').innerHTML=t.words.map(w=>`<li><b lang="th">${esc(w.th)}</b><span>${esc(w.say)}</span><small>${esc(w.en)}</small></li>`).join('');
+  const past=[];for(let i=1;i<=7;i++){const p=new Date(d);p.setDate(p.getDate()-i);const x=THAI.on(p);if(x)past.push(x)}
+  $('threv').hidden=!past.length;
+  $('throws').innerHTML=past.map(x=>`<li><b lang="th">${esc(x.th)}</b><span>${esc(x.say)}</span>${esc(x.en)}</li>`).join('');
+}
+function sayThai(rate){
+  const S=window.speechSynthesis,none='No Thai voice on this device. Add one in its text-to-speech settings.';
+  if(!S||!thNow){$('thmsg').textContent=none;return}
+  const vs=S.getVoices(),v=vs.find(x=>/^th\b/i.test(x.lang.replace('_','-')));
+  $('thmsg').textContent=vs.length&&!v?none:'';if(vs.length&&!v)return;
+  S.cancel();const u=new SpeechSynthesisUtterance(thNow);u.lang='th-TH';if(v)u.voice=v;u.rate=rate;S.speak(u);
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+$('thplay').onclick=()=>sayThai(.9);$('thslow').onclick=()=>sayThai(.5);
+
 async function load(d){
-  const my=++token;day=d;facts.length=0;
+  const my=++token;day=d;facts.length=0;drawThai(d);
   const isToday=+d===+today();
   $('date').value=iso(d);$('date').max=iso(today());
   $('next').disabled=isToday;$('today').disabled=isToday;
