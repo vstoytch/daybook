@@ -1479,6 +1479,20 @@ function find(text,onlyVerbs){
   /* with a full English match, leave out words that only sound like it */
   const best=Math.min(...out.map(o=>o[0]));
   return out.filter(o=>best>2||o[0]<=(q.length<4?2:3)).sort((a,b)=>a[0]-b[0]||a[1].en.length-b[1].en.length).map(o=>o[1])}
+/* the exercise: is a typed answer right? English may be any listed meaning in any verb form. Thai may be script or sound,
+   without tones; another Thai word with the same meaning, or a synonym, is right too */
+const tidy=s=>plain(s).replace(/[’']/g,'').replace(/[^a-z0-9 ]/g,' ').trim().replace(/\s+/g,' ').replace(/^(to|the|a|an) /,'').replace(/ to$/,'');
+const sound=s=>plain(s).replace(/[^a-z]/g,'').replace(/bp/g,'p').replace(/dt/g,'t').replace(/([aeiou])\1+/g,'$1');
+const byTh=new Map(dict.map(d=>[d.th,d]));
+/* the meanings on the card itself: a word such as phan has another meaning elsewhere in the dictionary */
+const gloss=en=>en.replace(/\(.*?\)/g,'').split(',').map(tidy).filter(Boolean);
+const asks=c=>gloss(c.en).length>0; /* false for words like (softens), which have no English word to give */
+function check(c,text,toThai){
+  const d=byTh.get(c.th);
+  if(!toThai){const a=tidy(text.replace(/\(.*?\)/g,'')),g=gloss(c.en);return!!a&&(g.includes(a)||forms(a).some(x=>g.includes(x))||g.join(' ')===a)}
+  const raw=text.trim(),a=sound(raw),same=[d.th,...(syn[d.th]||[]).map(x=>x.th),...dict.filter(x=>gloss(x.en).some(m=>gloss(c.en).includes(m))).map(x=>x.th)];
+  if(/[\u0E00-\u0E7F]/.test(raw))return same.includes(raw.replace(/\s/g,''));
+  return!!a&&[d.say,...(syn[d.th]||[]).map(x=>x.say),...same.map(t=>byTh.get(t)).filter(Boolean).map(x=>x.say)].some(x=>sound(x)===a)}
 /* spaced repetition, kept on this device: id -> [step, day it is due] */
 const STEP=[1,3,7,16,35,80],NEW=7,KEY='thai.cards';
 const dayNo=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
@@ -1502,5 +1516,5 @@ const srs={
     save()},
   count:()=>all.filter(srs.known).length
 };
-return{topics,parts,all,more,basics,dict,syn,find,srs,missing};
+return{topics,parts,all,more,basics,dict,syn,find,check,asks,srs,missing};
 })();

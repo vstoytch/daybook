@@ -8,6 +8,7 @@ No server, no build step: GitHub Pages serves the files as they are.
 - `thai/sentences.js`: the Thai sentence of the day, 100 sentences from 26 December 2026, easiest first, then again from the start. Add one at the end of `LINES`.
 - `thai.html`, `thai/topics.js`: Thai for daily life, 26 topics with words and sentences, and a daily practice that repeats cards after 1, 3, 7, 16, 35 and 80 days. Progress stays on the device. Add a card with one line in `topics.js`.
 - `thai.html#words`: basic vocabulary in groups and a search over every word, with a verbs filter. Words are in `BASICS` in `topics.js`.
+- `thai.html#exercise-<section>`: a mixed Thai and English exercise, open once every word of that section or topic has been practised. Answers are said or typed; `check` in `topics.js` decides what is right.
 - `thai/synonyms.js`: the synonyms under each vocabulary word, with when to use them; the search finds them too. One line per word.
 - `thai/words.js`: the word by word under each Thai sentence; tapping a word lists the other sentences that use it, found automatically.
 - `globe.html`, `globe/`: Time Machine and Live Earth (`globe.html#live`). Add a history event with one line in `globe/data.js`. Data sources and licences are in `globe/README.md`.
