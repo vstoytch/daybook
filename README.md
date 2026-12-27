@@ -13,4 +13,5 @@ No server, no build step: GitHub Pages serves the files as they are.
 - `guitar.html`, `guitar/`: the Guitar simulator. `ear.js` finds notes and chords in the sound, `sim.js` draws the guitar and answers.
 - `riff/riff.js`: the Riff stage tab in guitar practice, with the amp simulator.
 - `worlds.html`, `worlds/`: 3D worlds, behind a password. `worlds.html` is the door and the list; `worlds/washroom/` holds the Moonlit Washroom, `worlds/tide/` the Long Tide, `worlds/meadow/` the Quiet Green, `worlds/soi/` Soi Buakhao (each one script, no downloads). To add a world, add a card in `worlds.html`.
+- `lib/fresh.js`: reloads a page once when a newer version is online, so phones do not keep showing an old copy.
 - `lib/three.min.js`: three.js r188 (MIT), with the sky and effects add-ons.
