@@ -13,9 +13,9 @@ const FEW=5;
 const html=(words,self)=>`<div class="wb" data-self="${esc(self)}"><div class="wbc" role="group" aria-label="Word by word">${words.map(w=>`<button type="button" aria-expanded="false" data-w="${esc(w.th)}" data-s="${esc(w.say)}" data-e="${esc(w.en)}"><b lang="th">${esc(w.th)}</b><span>${esc(w.say)}</span><small>${esc(w.en)}</small></button>`).join('')}</div><div class="wbp" hidden></div></div>`;
 function panel(b,all){
   const box=b.closest('.wb'),p=box.querySelector('.wbp'),{w,s,e}=b.dataset,list=others(w,box.dataset.self),shown=all?list:list.slice(0,FEW);
-  p.innerHTML=`<p class="wbh"><b lang="th">${esc(w)}</b> ${esc(s)}: ${esc(e)}</p>`+(list.length?`<p class="wbn">In other sentences. Tap one to hear it.</p><ul>${shown.map(x=>{
+  p.innerHTML=`<p class="wbh"><b lang="th">${esc(w)}</b> ${esc(s)}: ${esc(e)}</p>`+(list.length?`<p class="wbn">${box.dataset.self?'In other sentences':'In sentences'}. Tap one to hear it.</p><ul>${shown.map(x=>{
     const g=x.words.find(y=>y.th===w).en;
-    return`<li><button type="button" data-hear="${esc(x.th)}"><b lang="th">${x.words.map(y=>y.th===w?`<mark>${esc(y.th)}</mark>`:esc(y.th)).join('')}</b><span>${x.words.map(y=>y.th===w?`<mark>${esc(y.say)}</mark>`:esc(y.say)).join(' ')}</span><i>${esc(x.en)}</i>${g!==e?`<small>Here it means: ${esc(g)}</small>`:''}</button></li>`}).join('')}</ul>${shown.length<list.length?`<button type="button" class="wbm">Show all ${list.length}</button>`:''}`:'<p class="wbn">No other sentence uses this word yet.</p>');
+    return`<li><button type="button" data-hear="${esc(x.th)}"><b lang="th">${x.words.map(y=>y.th===w?`<mark>${esc(y.th)}</mark>`:esc(y.th)).join('')}</b><span>${x.words.map(y=>y.th===w?`<mark>${esc(y.say)}</mark>`:esc(y.say)).join(' ')}</span><i>${esc(x.en)}</i>${g.replace(/^to /,'')!==e.replace(/^to /,'')?`<small>Here it means: ${esc(g)}</small>`:''}</button></li>`}).join('')}</ul>${shown.length<list.length?`<button type="button" class="wbm">Show all ${list.length}</button>`:''}`:`<p class="wbn">No ${box.dataset.self?'other ':''}sentence uses this word yet.</p>`);
   p.hidden=false;
 }
 const api={html,others,say:()=>{}};

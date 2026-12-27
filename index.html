@@ -97,6 +97,7 @@ button,input{font:inherit;color:inherit}
 .threv summary{padding:10px 0;font-weight:600;cursor:pointer}
 .tht{margin-top:32px}.tht h3{font-size:28px}.tht>p{margin:8px 0 0;color:var(--mute)}
 .tht .go{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;margin-top:16px}
+.tht .alt{background:none;color:inherit;border:1px solid var(--line)}
 .tht h4{font-size:15px;font-weight:600;color:var(--mute);margin:20px 0 8px}
 .thc{display:flex;flex-wrap:wrap;gap:8px}.thc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-weight:600;text-decoration:none}
 .thc a:hover{background:var(--card)}.thc small{font-size:14px;color:var(--mute);font-weight:400}
@@ -117,7 +118,7 @@ button,input{font:inherit;color:inherit}
   <div class="tht" id="tht">
     <h3>Thai for daily life</h3>
     <p id="thplan"></p>
-    <a class="go" href="thai.html#practise">Practise today</a>
+    <a class="go" href="thai.html#practise">Practise today</a> <a class="go alt" href="thai.html#words">Vocabulary and search</a>
     <div id="thcats"></div>
   </div>
 </section>
@@ -1163,9 +1164,9 @@ footer .wrap{padding-block:24px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;ju
 </footer>
 
 <script src="lib/fresh.js?v=1" defer></script>
-<script src="thai/sentences.js?v=2"></script>
-<script src="thai/topics.js?v=2"></script>
-<script src="thai/words.js?v=1"></script>
+<script src="thai/sentences.js?v=3"></script>
+<script src="thai/topics.js?v=3"></script>
+<script src="thai/words.js?v=2"></script>
 <script>
 {
 const W='https://en.wikipedia.org', ALT='https://api.wikimedia.org/feed/v1/wikipedia/en';

@@ -601,9 +601,9 @@ const T=[
 ผู้ชาย|phûu-chaai|man
 ผู้หญิง|phûu-yǐng|woman
 แมว|maeo|cat
-~เขา|kháo|he, she
+~เขา|kháo|he, him, she, her
 ~ขวบ|khùap|years old (child)
-~เรา|rao|we
+~เรา|rao|we, us
 พี่ ครับ|Excuse me! (to someone a bit older)
 <มี พี่ น้อง กี่ คน ครับ|How many brothers and sisters do you have?
 ผม มี น้อง หนึ่ง คน ครับ|I have one younger sibling. (Swap in yours.)
@@ -1041,6 +1041,387 @@ const MORE=`
 สุดสัปดาห์ ผม ไป ตลาดนัด ครับ|At weekends I go to the market.
 เรา เรียน ด้วยกัน ครับ|We study together.
 ขอ ให้ โชคดี นะ ครับ|I wish you good luck.`;
+/* Basic vocabulary (thai.html#words). [id, name, note, lines, verbs?]. Same line format as the topics: the words make
+   the list and can be practised, the sentences are examples that show when a word is tapped */
+const BASICS=[
+['bpeople','I, you, he, they','These words never change: kháo is both “he” and “him”. Put khǎwng in front for “my, his”: khǎwng phǒm is “mine”.',`
+ผม
+ฉัน|chǎn|I, me (woman)
+คุณ
+เขา
+เธอ|thoe|she, her
+เรา
+พวกเขา|phûak-kháo|they, them
+มัน
+ทุกคน|thúk-khon|everyone
+ตัวเอง|dtua-eeng|oneself
+ของ
+~ดูแล|duu-lae|to take care of
+~เห็น|hěn|to see
+~คุย|khui|to talk, chat
+~อาบน้ำ|àap-náam|to shower
+ฉัน รัก คุณ ค่ะ|I love you. (a woman speaking)
+เธอ สวย มาก ครับ|She is very beautiful.
+ผม เห็น เขา ทุก วัน ครับ|I see him every day.
+พวกเขา มา จาก ยุโรป ครับ|They come from Europe.
+ผม เจอ พวกเขา เมื่อวาน ครับ|I met them yesterday.
+เขา โทร หา ผม ครับ|He called me.
+ทุกคน มา แล้ว ครับ|Everyone is here.
+ดูแล ตัวเอง นะ ครับ|Take care of yourself.
+รถ คัน นี้ ของ ผม ครับ|This car is mine.`],
+['bask','Question words','Most question words go at the end, where the answer would be: “you go where?”',`
+ใคร
+อะไร
+ที่ไหน
+เมื่อไร
+ทำไม
+ยังไง
+เท่าไร
+กี่
+อันไหน|an-nǎi|which one
+ไหม
+หรือเปล่า
+เอา อันไหน ครับ|Which one would you like?
+คุณ จะ มา เมื่อไร ครับ|When will you come?
+ทำไม ไม่ ไป ครับ|Why aren't you going?`],
+['bjoin','With, and, but, because','gàp joins people and things; láe is the “and” of writing and careful speech.',`
+กับ
+และ|láe|and
+แต่
+หรือ
+เพราะ
+ถ้า
+เพื่อ|phûea|in order to, for
+โดยไม่|dooi-mâi|without (doing)
+ด้วย
+เหมือน
+ผม ไป กับ เพื่อน ครับ|I'm going with a friend.
+มา กับ ผม ไหม ครับ|Are you coming with me?
+ผม ชอบ อาหารไทย และ มวยไทย ครับ|I like Thai food and Muay Thai.
+ผม เรียน ภาษาไทย เพื่อ คุย กับ คน ไทย ครับ|I'm learning Thai to talk with Thai people.
+เขา ไป โดยไม่ บอก ผม ครับ|He left without telling me.`],
+['bwhen','Before, after, when','Time words usually open the sentence. láeo at the end means it has already happened.',`
+ก่อน
+หลังจาก
+ตอน|dtawn|when, at the time of
+เมื่อ|mûea|when (in the past)
+แล้ว
+ยัง
+ตอนนี้
+วันนี้
+พรุ่งนี้
+เมื่อวาน
+เดี๋ยว|dǐao|in a moment
+ตั้งแต่|dtâng-dtàe|since, from
+จนถึง|jon-thǔeng|until
+เสมอ|sà-mǒe|always
+บ่อย|bàwy|often
+บางครั้ง|baang-khráng|sometimes
+เคย
+ผม กิน ข้าว ก่อน ไป ยิม ครับ|I eat before going to the gym.
+หลังจาก ซ้อม ผม อาบน้ำ ครับ|After training I take a shower.
+ตอน ผม มา ถึง _ ฝน ตก ครับ|It was raining when I arrived.
+เมื่อ ผม เป็น เด็ก _ ผม ชอบ ว่ายน้ำ ครับ|When I was a child, I liked swimming.
+เดี๋ยว มา ครับ|I'll be right back.
+เปิด ตั้งแต่ เก้า โมง จนถึง สอง ทุ่ม ครับ|Open from nine until eight in the evening.
+เขา มา สาย เสมอ ครับ|He always comes late.
+ผม มา ที่นี่ บ่อย ครับ|I come here often.
+บางครั้ง ผม กิน เผ็ด ครับ|Sometimes I eat spicy food.`],
+['bplace','Here, there, in, on','The place word goes before the noun, as in English: nai hâwng is “in the room”.',`
+ที่นี่
+ที่นั่น|thîi-nân|there
+นี้
+นั้น|nán|that
+ใน
+บน
+ใต้|dtâi|under
+ข้างใน|khâang-nai|inside
+ข้างนอก|khâang-nâwk|outside
+ข้างหน้า
+ข้างหลัง
+ข้างๆ
+ระหว่าง|rá-wàang|between
+จาก
+ถึง
+ใกล้
+ไกล
+ห้องน้ำ อยู่ ที่นั่น ครับ|The toilet is over there.
+เอา อัน นั้น ครับ|I'll take that one.
+โทรศัพท์ อยู่ บน โต๊ะ ครับ|The phone is on the table.
+กระเป๋า อยู่ ใต้ เตียง ครับ|The bag is under the bed.
+ข้างใน มี แอร์ ครับ|There's air conditioning inside.
+รอ ข้างนอก นะ ครับ|Wait outside, okay?
+ธนาคาร อยู่ ระหว่าง โรงแรม กับ ตลาด ครับ|The bank is between the hotel and the market.
+หมา อยู่ ข้างหลัง คุณ ครับ|The dog is behind you.`],
+['blittle','Yes, no, very, only','There is no single word for “yes”: repeat the verb of the question, or say châi when something is correct.',`
+ใช่
+ไม่
+ได้
+มาก
+น้อย
+เกินไป|goen-bpai|too much
+เท่านั้น|thâo-nán|only
+แค่
+อีก
+ทุก
+บ้าง
+อาจจะ
+จะ
+กำลัง
+อย่า
+นะ
+อัน นี้ แพง เกินไป ครับ|This one is too expensive.
+ผม มี ห้า ร้อย บาท เท่านั้น ครับ|I only have five hundred baht.`],
+['bwow','Wow, oops, oh','Small exclamations make you sound natural. Add khráp after them with people you do not know well.',`
+โอ้โห|ôo-hǒo|wow
+อุ๊ย|úi|oops, ouch
+อ๋อ|ǎaw|oh, I see
+เอ๊ะ|é|huh? (surprised)
+จริงเหรอ|jing-rǒe|really?
+โอเค
+โอ้โห _ อร่อย มาก ครับ|Wow, this is delicious!
+อุ๊ย _ ขอโทษ ครับ|Oops, sorry!
+อ๋อ _ เข้าใจ แล้ว ครับ|Oh, now I understand.
+เอ๊ะ _ กุญแจ อยู่ ไหน|Huh, where's the key?
+จริงเหรอ ครับ _ ดีใจ ด้วย นะ ครับ|Really? I'm happy for you!`],
+['vbe','Verbs: be, have, go, do','Thai verbs never change: bpai is go, goes, went and gone. Time words do the rest.',`
+เป็น
+อยู่
+มี
+ทำ
+ไป
+มา
+กลับ
+ให้
+เอา
+ใช้
+ต้อง
+อยาก
+ได้รับ|dâai-ráp|to get, receive
+ผม ได้รับ ข้อความ แล้ว ครับ|I got the message.
+ผม ต้อง ไป แล้ว ครับ|I have to go now.`,1],
+['vsee','Verbs: see, hear, say, think','duu is to look on purpose, hěn is to see. The same pair for ears: fang is listen, dâi-yin is hear.',`
+เห็น|hěn|to see
+ดู
+ฟัง
+ได้ยิน|dâi-yin|to hear
+อ่าน|àan|to read
+เขียน
+พูด
+คุย|khui|to talk, chat
+บอก
+ถาม
+ตอบ|dtàwp|to answer
+แปล|bplae|to translate
+รู้|rúu|to know (a fact)
+รู้จัก
+เข้าใจ
+คิด
+จำ|jam|to remember
+ลืม
+เชื่อ|chûea|to believe
+หวัง|wǎng|to hope
+ตัดสินใจ|dtàt-sǐn-jai|to decide
+ชอบ
+รัก
+คุณ เห็น กุญแจ ผม=my ไหม ครับ|Do you see my key?
+ผม ไม่ ได้ยิน ครับ|I can't hear.
+ผม ฟัง เพลง ตอนเย็น ครับ|I listen to music in the evening.
+ผม อ่าน ภาษาไทย ไม่ ได้ ครับ|I can't read Thai.
+เรา คุย กัน ทุก วัน ครับ|We talk every day.
+เขา ไม่ ตอบ ครับ|He doesn't answer.
+แปล ให้ หน่อย ได้ ไหม ครับ|Can you translate for me?
+ผม ไม่ รู้ ครับ|I don't know.
+ผม จำ ชื่อ เขา ไม่ ได้ ครับ|I can't remember his name.
+ผม เชื่อ คุณ ครับ|I believe you.
+ผม หวัง ว่า=that จะ เจอ คุณ อีก ครับ|I hope to see you again.
+ผม ยัง ไม่ ได้ ตัดสินใจ ครับ|I haven't decided yet.`,1],
+['vday','Verbs: eat, sleep, daily life','Verbs can stand in a row with nothing between them: bpai gin khâao, “go eat rice”.',`
+กิน
+ดื่ม
+ทำอาหาร|tham-aa-hǎan|to cook
+นอน|nawn|to sleep, lie down
+ตื่น|dtùuen|to wake up
+อาบน้ำ|àap-náam|to shower
+ล้าง|láang|to wash
+ใส่
+ถอด
+นั่ง
+ยืน|yuuen|to stand
+เดิน
+วิ่ง|wîng|to run
+ขับ
+เข้า
+ออก
+ขึ้น
+ลง
+เปิด
+ปิด
+ยิ้ม|yím|to smile
+หัวเราะ|hǔa-ráw|to laugh
+ร้องไห้|ráwng-hâi|to cry
+ร้องเพลง|ráwng-phleeng|to sing
+ผม ทำอาหาร เอง ครับ|I cook for myself.
+เมื่อวาน ผม นอน น้อย ครับ|I didn't sleep much yesterday.
+ผม ตื่น หก โมง เช้า ครับ|I wake up at six in the morning.
+ผม อาบน้ำ ก่อน นอน ครับ|I shower before going to bed.
+ล้าง มือ ก่อน กิน ข้าว ครับ|Wash your hands before eating.
+ยืน ตรงนี้ ครับ|Stand here.
+ผม วิ่ง ทุก เช้า ครับ|I run every morning.
+คน ไทย ยิ้ม บ่อย ครับ|Thai people smile a lot.
+เขา หัวเราะ เสมอ ครับ|He is always laughing.
+อย่า ร้องไห้ นะ ครับ|Don't cry.
+เธอ ร้องเพลง เพราะ=beautifully มาก ครับ|She sings very beautifully.`,1],
+['vdo','Verbs: meet, buy, help, start','To ask for any of these politely: chûai + verb + nàwy, “please …”.',`
+เจอ
+พบ|phóp|to meet (formal)
+หา
+รอ
+ช่วย
+ดูแล
+พา|phaa|to take (someone)
+ซื้อ
+ขาย|khǎai|to sell
+จ่าย
+ยืม
+ส่ง
+รับ
+เลือก|lûeak|to choose
+ถือ|thǔue|to hold, carry
+วาง|waang|to put down
+ตัด|dtàt|to cut
+เริ่ม
+หยุด
+เรียน
+สอน|sǎwn|to teach
+ฝึก|fùek|to practise
+ทำงาน
+เล่น
+ลอง
+เปลี่ยน
+วางแผน|waang-phǎen|to plan
+ชนะ|chá-ná|to win
+ตาย|dtaai|to die
+ยินดี ที่ ได้=got_to พบ คุณ ครับ|Pleased to meet you.
+พรุ่งนี้ เรา เจอ กัน ที่ไหน ครับ|Where shall we meet tomorrow?
+พา ผม ไป โรงพยาบาล หน่อย ครับ|Please take me to the hospital.
+เขา ขาย ผลไม้ ที่=at ตลาด ครับ|He sells fruit at the market.
+เลือก ได้ เลย ครับ|Go ahead and choose.
+ช่วย ถือ กระเป๋า หน่อย ครับ|Please hold the bag.
+วาง ตรงนี้ ครับ|Put it down here.
+ผม อยาก ตัด ผม=hair ครับ|I'd like a haircut.
+ครู สอน ดี มาก ครับ|The teacher teaches very well.
+ผม ฝึก พูด ทุก วัน ครับ|I practise speaking every day.
+เรา วางแผน ไป เที่ยว ครับ|We're planning a trip.
+วันนี้ เรา ชนะ ครับ|We won today.
+หมา ของ เขา ตาย แล้ว ครับ|His dog has died.`,1]
+];
+/* Course words that are verbs too, for the "Verbs" filter of the search */
+const MORE2=`
+~สู่|sùu|to, towards
+~ทั้ง|tháng|whole, all
+~ปวด|bpùat|to ache
+~ยาว|yaao|long
+~เสาร์|sǎo|Saturday (short)
+อรุณสวัสดิ์ ทุกคน ครับ|Good morning, everyone.
+ฝันดี นะ ครับ|Sweet dreams.
+ยินดีต้อนรับ สู่=to เมืองไทย ครับ|Welcome to Thailand.
+อาชีพ ของ คุณ คือ อะไร ครับ|What is your occupation?
+คุณ โสด หรือเปล่า ครับ|Are you single?
+อัน ละ ยี่สิบ บาท ครับ|Twenty baht each.
+ห้อง เจ็ด สี่ ศูนย์ ครับ|Room seven four zero.
+สิบเอ็ด โมง ครึ่ง ครับ|Half past eleven.
+รถ คัน นี้ สอง แสน บาท ครับ|This car is 200,000 baht.
+ร้านอาหาร นี้ อร่อย มาก ครับ|This restaurant is very good.
+ขอ ตะเกียบ หน่อย ครับ|Chopsticks, please.
+คุณ กิน เนื้อ หรือ ปลา ครับ|Do you eat beef or fish?
+ใส่ ไข่ ด้วย ครับ|With egg too, please.
+เปรี้ยว ไป=too_much ครับ|It's too sour.
+ไป ตุ๊กตุ๊ก สนุก ดี ครับ|Going by tuk-tuk is fun.
+เครื่องบิน ออก กี่ โมง ครับ|What time does the plane leave?
+สถานี รถไฟ อยู่ ที่ไหน ครับ|Where is the train station?
+ป้ายรถเมล์ อยู่ ใกล้ สะพาน ครับ|The bus stop is near the bridge.
+เลี้ยว ขวา ที่=at สี่แยก ครับ|Turn right at the crossroads.
+เจอ กัน ตอน เที่ยง ครับ|See you at noon.
+กลางคืน เงียบ มาก ครับ|It's very quiet at night.
+ผม ซ้อม วันอังคาร กับ วันพฤหัส ครับ|I train on Tuesday and Thursday.
+วันพุธ ผม ไม่ ว่าง ครับ|I'm not free on Wednesday.
+วันเสาร์ ไป ทะเล กัน ไหม ครับ|Shall we go to the sea on Saturday?
+ผม อยาก ซื้อ เสื้อ สีขาว ครับ|I want to buy a white shirt.
+ตัว=(counts_clothes) นี้ เล็ก ไป=too_much ครับ|This one is too small.
+ที่ ตลาด ถูก กว่า ครับ|It's cheaper at the market.
+ผม ซื้อ ของฝาก ให้=for แม่ ครับ|I bought a souvenir for my mother.
+ใกล้ นี้ มี ร้านสะดวกซื้อ ไหม ครับ|Is there a convenience store nearby?
+ผม มี แต่=only เหรียญ ครับ|I only have coins.
+คอนโด นี้ มี ลิฟต์ ไหม ครับ|Does this condo have a lift?
+มี ห้องนอน กี่ ห้อง ครับ|How many bedrooms are there?
+ห้องครัว เล็ก มาก ครับ|The kitchen is very small.
+รวม เฟอร์นิเจอร์ ไหม ครับ|Is furniture included?
+เจ้าของ ห้อง ใจดี ครับ|The owner of the room is kind.
+รีดผ้า ให้ หน่อย ได้ ไหม ครับ|Can you iron this for me?
+ขอ หมอน อีก อัน ครับ|Another pillow, please.
+น้ำรั่ว ใน ห้อง ครับ|Water is leaking in the room.
+ไฟดับ ทั้ง=whole ซอย ครับ|The power is out in the whole street.
+แบตหมด แล้ว ครับ|The battery is empty.
+ยืม สายชาร์จ ได้ ไหม ครับ|Can I borrow a charging cable?
+ผม เจ็บ หัว ครับ|I hurt my head.
+ผม ปวด ท้อง ครับ|I have a stomach ache.
+ผม ปวด ฟัน ครับ|I have a toothache.
+ผม เจ็บ แขน กับ ขา ครับ|My arm and leg hurt.
+ผม ไอ มา สาม วัน แล้ว ครับ|I've been coughing for three days.
+ผม ท้องเสีย ครับ|I have diarrhoea.
+คลินิก เปิด กี่ โมง ครับ|What time does the clinic open?
+มี อุบัติเหตุ ครับ|There's been an accident.
+ไฟไหม้ ครับ _ รีบ ออก ครับ|Fire! Get out quickly!
+เรื่อง นี้ ด่วน มาก ครับ|This is very urgent.
+ต่อย กระสอบ อีก สาม นาที ครับ|Punch the bag for three more minutes.
+ผม ลืม ผ้าพันมือ ครับ|I forgot my hand wraps.
+วันนี้ ลม แรง มาก ครับ|The wind is very strong today.
+เมฆ เยอะ _ ฝน จะ ตก ครับ|Lots of clouds, it's going to rain.
+พายุ กำลัง มา ครับ|A storm is coming.
+หน้าร้อน ร้อน กว่า หน้าฝน ครับ|The hot season is hotter than the rainy season.
+หน้าหนาว อากาศ ดี มาก ครับ|The weather is lovely in the cool season.
+ชายหาด นี้ สวย มาก ครับ|This beach is very beautiful.
+ผม ชอบ ภูเขา กับ น้ำตก ครับ|I like mountains and waterfalls.
+อย่า ลืม ครีมกันแดด นะ ครับ|Don't forget the sunscreen.
+ทัวร์ นี้ เท่าไร ครับ|How much is this tour?
+คุณ โกรธ ผม ไหม ครับ|Are you angry with me?
+ผม เบื่อ แล้ว ครับ|I'm bored.
+ผม ตื่นเต้น มาก ครับ|I'm very excited.
+อยู่ คน เดียว เหงา ไหม ครับ|Is it lonely living alone?
+เขา ใจร้อน มาก ครับ|He's very impatient.
+พ่อ ผม=my ทำงาน ที่=at บริษัท ใหญ่ ครับ|My father works at a big company.
+เขา เป็น สามี ภรรยา กัน ครับ|They are husband and wife.
+ผู้ชาย คน นั้น เป็น ใคร ครับ|Who is that man?
+ผู้หญิง คน นี้ เป็น เพื่อน ผม=my ครับ|This woman is my friend.
+ผม เต้น ไม่ เป็น=know_how ครับ|I can't dance.
+ผม เมา แล้ว ครับ|I'm drunk.
+ชนแก้ว ครับ ทุกคน|Cheers, everyone!
+ผม มี นัด บ่าย นี้ ครับ|I have an appointment this afternoon.
+เพื่อน ชวน ผม ไป คอนเสิร์ต ครับ|A friend invited me to a concert.
+เพื่อนร่วมงาน ผม=my ใจดี ครับ|My colleagues are kind.
+ลูกค้า ถาม เรื่อง คุณภาพ ครับ|The customer is asking about quality.
+เงินเดือน เท่าไร ครับ|How much is the salary?
+พรุ่งนี้ ผม ขอ ลา ครับ|I'd like to take tomorrow off.
+ลอยกระทง เป็น เทศกาล ที่ สวย มาก ครับ|Loy Krathong is a very beautiful festival.
+เสาร์=Saturday นี้ มี งานแต่ง เพื่อน ครับ|A friend's wedding is this Saturday.
+แม่ ไป ทำบุญ ที่=at วัด ครับ|Mother went to the temple to make merit.
+ตม. _ เปิด กี่ โมง ครับ|What time does immigration open?
+ถาม เจ้าหน้าที่ ได้ เลย ครับ|Just ask the officer.
+ขอ สำเนา พาสปอร์ต ด้วย ครับ|A copy of the passport too, please.
+ลายเซ็น อยู่ ตรงไหน ครับ|Where does the signature go?
+คิว ยาว มาก ครับ|The queue is very long.
+แน่นอน ครับ _ ไม่ มี ปัญหา|Of course, no problem.
+เรื่อง นี้ สำคัญ มาก ครับ|This is very important.
+คำ นี้ ง่าย ครับ|This word is easy.
+แปลก แต่ น่าสนใจ ครับ|Strange but interesting.
+เมื่อก่อน ผม ไม่ กิน เผ็ด ครับ|I didn't use to eat spicy food.
+ตอนนั้น ผม อยู่ ยุโรป ครับ|At that time I was in Europe.
+ฝน ตก _ เพราะฉะนั้น ผม ไม่ ไป ครับ|It's raining, so I'm not going.
+เขา มา ทันที ครับ|He came immediately.`;
+const VERBS='เชิญ แต่งงาน สั่ง แนะนำ กลับบ้าน กลับรถ โอน แลกเงิน สแกน ซักผ้า รีดผ้า ทำความสะอาด ซ่อม โทร เจ็บ ไอ ระวัง ขโมย หาย ซ้อม ต่อย เตะ พัก ว่ายน้ำ ดำน้ำ จอง กลัว คิดถึง เต้น ชวน สมัครงาน ไหว้ ทำบุญ ต่อวีซ่า หมดอายุ รายงานตัว คิดว่า เห็นด้วย เล่า เดินทาง ออกกำลังกาย รีบ เช่า รวม เข้าอยู่ ไหล เพิ่ม ทิ้ง ชาร์จ กัด เกิด ติดต่อ หายใจ พัน เช็คเอาท์ ฝาก รู้สึก ห่วง เลี้ยง ลา เลิก กรอก เซ็น ถ่าย ถ่ายรูป เที่ยว จอด เลี้ยว ลด เสีย ปวดหัว แพ้ แปลว่า เรียก เข้าใจ ขอ ตก แก้ ปวด'.split(' ');
+/* More English words that should find a Thai word in the search */
+const ALSO={'ดู':'see','เจอ':'see','เห็น':'look watch','พูด':'say talk tell','บอก':'say','คุย':'speak','เอา':'get bring','ได้':'get may could able','หา':'search find visit','อยู่':'live stay is am are located','เป็น':'is am are was were become','มี':'has own exist','ทำ':'make','กลับ':'come go','ซ้อม':'practise practice','ฝึก':'practice train','เรียน':'learn','โทร':'phone ring','นอน':'bed','ถึง':'reach until to','ใส่':'wear add','เที่ยว':'visit trip','เริ่ม':'begin','หยุด':'quit','ปิด':'shut','ส่ง':'mail','จ่าย':'spend','เลือก':'pick','ถือ':'carry','วาง':'place','แต่งงาน':'marry','พา':'bring lead','ขอ':'ask request','ต้อง':'have need should','อยาก':'would','ใช้':'need','ของ':'my mine your his her their our belong','กับ':'together','ด้วย':'also','แล้ว':'then','ก่อน':'until ago','ตอน':'while','มัน':'its','รับ':'get pick accept','กิน':'have','ออก':'exit out go','ขึ้น':'get on up','ลง':'get off down','พัก':'relax stay break','ช่วย':'please','จำ':'forget','เสีย':'break','แก้':'repair','ซ่อม':'fix','เจ็บ':'pain','ห่วง':'care','ดูแล':'care','ยังไง':'what way','ทุกคน':'everybody all','พวกเขา':'their','เธอ':'hers','เขา':'his hers'};
 const D={...window.THAI.WORDS},missing=[];
 const build=([id,name,note,src])=>{
   const words=[],lines=[];
@@ -1057,32 +1438,66 @@ const build=([id,name,note,src])=>{
   }
   return{id,name,note,words,lines,cards:[...words,...lines]}};
 const topics=T.map(build),more=build(['more','','',MORE]).lines;
+const basics=BASICS.map(b=>({...build(b),verbs:!!b[4]}));for(const b of basics)more.push(...b.lines);more.push(...build(['more','','',MORE2]).lines);
 /* parts of the plan */
 let at=0;const parts=PARTS.map(([name,n],i)=>({name,no:i+1,topics:topics.slice(at,at+=n)}));
 /* one card per Thai text, in course order; words and sentences of a topic are mixed so each day has both */
 const seen=new Set(),all=[];
 for(const t of topics){const w=[...t.words],l=[...t.lines],n=w.length+l.length;let i=0,j=0;
   while(i+j<n){const c=j>=l.length||(i<w.length&&i/w.length<=j/l.length)?w[i++]:l[j++];if(!seen.has(c.id)){seen.add(c.id);all.push(c)}}}
+/* everything that can be practised: the course, and basic words that are not in it. Those only come back for review once
+   practised, so the seven new cards a day stay with the course */
+const deck=[...all];for(const b of basics)for(const w of b.words)if(!seen.has(w.id)){seen.add(w.id);deck.push(w)}
+/* the dictionary for the search: every word on the Thai pages */
+const verbs=new Set([...VERBS,...basics.filter(b=>b.verbs).flatMap(b=>b.words.map(w=>w.th))]);
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const dict=Object.entries(D).map(([th,[say,en]])=>({th,say,en,verb:verbs.has(th),
+  g:en.split(',').map(x=>plain(x).replace(/\(.*?\)/g,'').replace(/[!?]/g,'').trim().replace(/^to /,'')).filter(Boolean),k:plain(en).split(/[^a-z0-9']+/).filter(x=>x&&x!=='to'),also:(ALSO[th]||'').split(' ').filter(Boolean),s:plain(say).replace(/[^a-z]/g,'')}));
+/* past forms and the like -> the plain verb, since Thai has only one form */
+const FORM={};for(const l of 'go went gone goes|eat ate eaten|see saw seen|meet met|hear heard|say said|tell told|speak spoke spoken|think thought|know knew known|buy bought|sell sold|sleep slept|wake woke woken|run ran|stand stood|sit sat|drink drank drunk|drive drove driven|take took taken|give gave given|get got gotten|come came|do did done does|have had has|be is am are was were been|make made|write wrote written|teach taught|choose chose chosen|hold held|cut cutting|put putting|begin began begun|forget forgot forgotten|find found|send sent|pay paid|sing sang sung|win won|leave left|wear wore worn|feel felt|understand understood|swim swam swum|break broke broken|lose lost|lie lying|die dying died|bite bit bitten|steal stole stolen'.split('|')){const[a,...r]=l.split(' ');for(const x of r)(FORM[x]=FORM[x]||[]).push(a)}
+const forms=q=>{const o=[q,...(FORM[q]||[])];
+  for(const[e,a]of[['ing',['','e']],['ied',['y']],['ed',['','e']],['ies',['y']],['es',['']],['s',['']]])if(q.length>e.length+1&&q.endsWith(e)){const b=q.slice(0,-e.length);for(const x of a)o.push(b+x);if(/(.)\1$/.test(b))o.push(b.slice(0,-1))}
+  return[...new Set(o)]};
+function find(text,onlyVerbs){
+  const raw=text.trim(),q=plain(raw).replace(/^to\s+/,'').trim();if(!q)return[];
+  const f=forms(q),many=q.split(/\s+/),r=q.replace(/[^a-z]/g,''),out=[];
+  for(const d of dict){if(onlyVerbs&&!d.verb)continue;
+    let s=9;
+    if(/[\u0E00-\u0E7F]/.test(raw)){if(d.th===raw)s=0;else if(d.th.startsWith(raw))s=2;else if(d.th.includes(raw))s=4}
+    else if(d.g.some(x=>f.includes(x)))s=0;
+    else if(d.also.some(x=>f.includes(x)))s=.7;
+    else if(d.k.some(x=>f.includes(x)))s=1;
+    else if(many.length>1&&many.every(m=>d.k.some(x=>x.startsWith(m))))s=1;
+    else if(r&&d.s===r)s=2;
+    else if(q.length>1&&d.k.some(x=>x.startsWith(q)))s=3;
+    else if(r.length>1&&d.s.startsWith(r))s=4;
+    else if(r.length>2&&d.s.includes(r))s=5;
+    if(s<9)out.push([s-(d.verb?.2:0),d])}
+  /* with a full English match, leave out words that only sound like it */
+  const best=Math.min(...out.map(o=>o[0]));
+  return out.filter(o=>best>2||o[0]<=(q.length<4?2:3)).sort((a,b)=>a[0]-b[0]||a[1].en.length-b[1].en.length).map(o=>o[1])}
 /* spaced repetition, kept on this device: id -> [step, day it is due] */
 const STEP=[1,3,7,16,35,80],NEW=7,KEY='thai.cards';
 const dayNo=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const read=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.c)return s}catch(e){}return{c:{},n:{}}};
 let S=read();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const inCourse=new Set(all.map(c=>c.id));
 const srs={
   NEW,reload(){S=read()},
   seen:c=>!!S.c[c.id],
   known:c=>!!S.c[c.id]&&S.c[c.id][0]>=2, /* remembered on at least two different days */
-  due(){const t=dayNo();return all.filter(c=>S.c[c.id]&&S.c[c.id][1]<=t).sort((a,b)=>S.c[a.id][1]-S.c[b.id][1])},
+  due(){const t=dayNo();return deck.filter(c=>S.c[c.id]&&S.c[c.id][1]<=t).sort((a,b)=>S.c[a.id][1]-S.c[b.id][1])},
   fresh(){const left=Math.max(0,NEW-(S.n[dayNo()]||0));return all.filter(c=>!S.c[c.id]).slice(0,left)},
   today(){return[...srs.due(),...srs.fresh()]},
   /* ok: remembered at first try. Early practice never moves a card further away */
   mark(c,ok){const t=dayNo(),o=S.c[c.id];
-    if(!o){S.n={[t]:(S.n[t]||0)+1};S.c[c.id]=[ok?1:0,t+1]}
+    if(!o&&!inCourse.has(c.id))S.c[c.id]=[ok?1:0,t+1];
+    else if(!o){S.n={[t]:(S.n[t]||0)+1};S.c[c.id]=[ok?1:0,t+1]}
     else if(!ok)S.c[c.id]=[0,t+1];
     else if(o[1]<=t){const s=Math.min(o[0]+1,STEP.length);S.c[c.id]=[s,t+STEP[s-1]]}
     save()},
   count:()=>all.filter(srs.known).length
 };
-return{topics,parts,all,more,srs,missing};
+return{topics,parts,all,more,basics,dict,find,srs,missing};
 })();
