@@ -1449,10 +1449,12 @@ for(const t of topics){const w=[...t.words],l=[...t.lines],n=w.length+l.length;l
    practised, so the seven new cards a day stay with the course */
 const deck=[...all];for(const b of basics)for(const w of b.words)if(!seen.has(w.id)){seen.add(w.id);deck.push(w)}
 /* the dictionary for the search: every word on the Thai pages */
+const syn=window.THAISYN||{};
 const verbs=new Set([...VERBS,...basics.filter(b=>b.verbs).flatMap(b=>b.words.map(w=>w.th))]);
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const dict=Object.entries(D).map(([th,[say,en]])=>({th,say,en,verb:verbs.has(th),
-  g:en.split(',').map(x=>plain(x).replace(/\(.*?\)/g,'').replace(/[!?]/g,'').trim().replace(/^to /,'')).filter(Boolean),k:plain(en).split(/[^a-z0-9']+/).filter(x=>x&&x!=='to'),also:(ALSO[th]||'').split(' ').filter(Boolean),s:plain(say).replace(/[^a-z]/g,'')}));
+  g:en.split(',').map(x=>plain(x).replace(/\(.*?\)/g,'').replace(/[!?]/g,'').trim().replace(/^to /,'')).filter(Boolean),k:plain(en).split(/[^a-z0-9']+/).filter(x=>x&&x!=='to'),also:(ALSO[th]||'').split(' ').filter(Boolean),s:plain(say).replace(/[^a-z]/g,''),
+  y:(syn[th]||[]).map(x=>({th:x.th,s:plain(x.say).replace(/[^a-z]/g,'')}))}));
 /* past forms and the like -> the plain verb, since Thai has only one form */
 const FORM={};for(const l of 'go went gone goes|eat ate eaten|see saw seen|meet met|hear heard|say said|tell told|speak spoke spoken|think thought|know knew known|buy bought|sell sold|sleep slept|wake woke woken|run ran|stand stood|sit sat|drink drank drunk|drive drove driven|take took taken|give gave given|get got gotten|come came|do did done does|have had has|be is am are was were been|make made|write wrote written|teach taught|choose chose chosen|hold held|cut cutting|put putting|begin began begun|forget forgot forgotten|find found|send sent|pay paid|sing sang sung|win won|leave left|wear wore worn|feel felt|understand understood|swim swam swum|break broke broken|lose lost|lie lying|die dying died|bite bit bitten|steal stole stolen'.split('|')){const[a,...r]=l.split(' ');for(const x of r)(FORM[x]=FORM[x]||[]).push(a)}
 const forms=q=>{const o=[q,...(FORM[q]||[])];
@@ -1463,12 +1465,13 @@ function find(text,onlyVerbs){
   const f=forms(q),many=q.split(/\s+/),r=q.replace(/[^a-z]/g,''),out=[];
   for(const d of dict){if(onlyVerbs&&!d.verb)continue;
     let s=9;
-    if(/[\u0E00-\u0E7F]/.test(raw)){if(d.th===raw)s=0;else if(d.th.startsWith(raw))s=2;else if(d.th.includes(raw))s=4}
+    if(/[\u0E00-\u0E7F]/.test(raw)){if(d.th===raw)s=0;else if(d.y.some(x=>x.th===raw))s=1;else if(d.th.startsWith(raw))s=2;else if(d.th.includes(raw))s=4}
     else if(d.g.some(x=>f.includes(x)))s=0;
     else if(d.also.some(x=>f.includes(x)))s=.7;
     else if(d.k.some(x=>f.includes(x)))s=1;
     else if(many.length>1&&many.every(m=>d.k.some(x=>x.startsWith(m))))s=1;
     else if(r&&d.s===r)s=2;
+    else if(r&&d.y.some(x=>x.s===r))s=2;
     else if(q.length>1&&d.k.some(x=>x.startsWith(q)))s=3;
     else if(r.length>1&&d.s.startsWith(r))s=4;
     else if(r.length>2&&d.s.includes(r))s=5;
@@ -1499,5 +1502,5 @@ const srs={
     save()},
   count:()=>all.filter(srs.known).length
 };
-return{topics,parts,all,more,basics,dict,find,srs,missing};
+return{topics,parts,all,more,basics,dict,syn,find,srs,missing};
 })();

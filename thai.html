@@ -56,6 +56,8 @@ main.wrap{padding-block:32px 72px}
 .voc .wb{padding:0!important}.voc .wbc button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;align-items:center;width:100%;border:0;border-radius:0;box-shadow:none;background:none;padding:10px 0}
 .voc .wbc small{grid-column:1;grid-row:1;font-size:18px;font-weight:600;color:var(--ink)}.voc .wbc b{grid-column:2;grid-row:1;font-size:21px;overflow-wrap:anywhere}.voc .wbc span{grid-column:2;font-size:15px;color:var(--mute)}
 .voc .wbc button[aria-expanded=true]{box-shadow:none}.voc .wbc button[aria-expanded=true] small{color:var(--link)}.voc .wbp{margin:0 0 14px}
+.syn{margin:0 0 10px;padding-left:12px;border-left:3px solid var(--line)}.syn button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;align-items:center;width:100%;min-height:44px;padding:4px 0;border:0;background:none;text-align:left}
+.syn small,.syn span{font-size:15px;line-height:1.4;color:var(--mute)}.syn b{display:block;font-size:18px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
 .find{position:sticky;top:61px;z-index:4;background:var(--bg);padding:12px 0;margin-top:14px}
 .find input{width:100%;min-height:52px;font:inherit;font-size:18px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px}
 .seg{display:flex;gap:8px;margin-top:10px;align-items:center}.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -88,7 +90,7 @@ main.wrap{padding-block:32px 72px}
   <section id="words" hidden>
     <a class="back" href="#">All topics</a>
     <h1 tabindex="-1">Vocabulary</h1>
-    <p class="sub">The basic words and verbs. Tap a word to hear it and see it in sentences.</p>
+    <p class="sub">The basic words and verbs. Tap a word to hear it and see it in sentences. The smaller lines under it are synonyms, with when to use them.</p>
     <div class="find">
       <input id="q" type="search" placeholder="Search: eat, with, him, went" aria-label="Search words in English, Thai or by sound" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
       <div class="seg" role="group" aria-label="Show"><button id="fa" aria-pressed="true">All words</button><button id="fv" aria-pressed="false">Verbs only</button></div>
@@ -102,11 +104,12 @@ main.wrap{padding-block:32px 72px}
 </main>
 <script src="lib/fresh.js?v=1" defer></script>
 <script src="thai/sentences.js?v=3"></script>
-<script src="thai/topics.js?v=3"></script>
+<script src="thai/synonyms.js?v=1"></script>
+<script src="thai/topics.js?v=4"></script>
 <script src="thai/words.js?v=2"></script>
 <script>
 {
-const {topics,parts,all,basics,dict,find,srs}=THAITOPICS,$=id=>document.getElementById(id);
+const {topics,parts,all,basics,dict,syn,find,srs}=THAITOPICS,$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
 const S=window.speechSynthesis;if(S)S.getVoices();
@@ -144,7 +147,8 @@ function drawTopic(t){
 $('topic').onclick=e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)};
 
 /* vocabulary: basic words in groups, and a search over every word */
-let only=false;const vrow=w=>`<li>${THAIWORDS.html([{...w,en:w.en.replace(/^to /,'')}],'')}</li>`;
+const syns=th=>syn[th]?`<div class="syn" role="group" aria-label="Synonyms">${syn[th].map(s=>`<button type="button" data-say="${esc(s.th)}"><small>${esc(s.note)}</small><span><b lang="th">${esc(s.th)}</b> ${esc(s.say)}</span></button>`).join('')}</div>`:'';
+let only=false;const vrow=w=>`<li>${THAIWORDS.html([{...w,en:w.en.replace(/^to /,'')}],'')}${syns(w.th)}</li>`;
 function drawWords(){
   const g=basics.filter(b=>!only||b.verbs),q=$('q').value,hit=q.trim()?find(q,only):null;
   $('fa').setAttribute('aria-pressed',!only);$('fv').setAttribute('aria-pressed',only);
@@ -153,6 +157,7 @@ function drawWords(){
   $('qn').textContent='';
   $('groups').innerHTML=`<div class="jump">${g.map(b=>`<button data-g="${b.id}">${esc(b.name)}</button>`).join('')}</div>`+g.map(b=>`<section class="grp" id="g-${b.id}"><h2>${esc(b.name)}</h2><p class="small">${esc(b.note)}</p><a class="back" href="#practise-${b.id}">Practise these (${b.words.filter(srs.known).length} of ${b.words.length} known)</a><ul class="list voc">${b.words.map(vrow).join('')}</ul></section>`).join('');
 }
+$('words').addEventListener('click',e=>{const b=e.target.closest('.syn [data-say]');if(b)say(b.dataset.say)});
 $('q').oninput=drawWords;$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('fa').onclick=()=>{only=false;drawWords()};$('fv').onclick=()=>{only=true;drawWords()};
 $('groups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)$('g-'+b.dataset.g).scrollIntoView()});
