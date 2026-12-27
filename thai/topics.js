@@ -789,8 +789,260 @@ const T=[
 สุดท้าย ทุก อย่าง โอเค ครับ|In the end everything was okay.
 ผม จะ กลับ มา อีก ครับ|I'll come back again.`]
 ];
+/* Example sentences, shown only when a word is tapped (words.js). Not cards. Same format as above */
+const MORE=`
+~เดียว|diao|alone, single
+~อย่า|yàa|don't
+~บน|bon|on
+~แป๊บ|bpáep|a moment
+~หมด|mòt|used up
+~แก้|gâe|fix, cure
+~ตัว|dtua|(counts animals)
+~คู่|khûu|(counts pairs)
+~ราคา|raa-khaa|price
+ใจเย็นๆ _ รถไฟ ยัง ไม่ มา ครับ|Easy, the train isn't here yet.
+ผม ซ้อม มวยไทย มา เรื่อยๆ ครับ|I've been training Muay Thai steadily.
+ผม ไม่ เข้าใจ เลย ครับ|I don't understand at all.
+เชิญ เข้า มา ครับ|Please come in.
+นั่ง ข้างๆ ผม ได้ ครับ|You can sit next to me.
+ผม ชอบ เดินทาง คน เดียว ครับ|I like travelling alone.
+ประเทศ นี้ สวย ที่สุด ครับ|This country is the most beautiful.
+อีก สามสิบ นาที เจอ กัน ครับ|See you in thirty minutes.
+หัวหน้า ผม=my เป็น วิศวกร ครับ|My boss is an engineer.
+โรงงาน เปิด เก้า โมง เช้า ครับ|The factory opens at nine in the morning.
+ผม เคย ไป เกาะ นี้ สอง ครั้ง ครับ|I've been to this island twice.
+วัน แรก ผม หลงทาง ครับ|On the first day I got lost.
+เล่น กีตาร์ เป็น งานอดิเรก ครับ|Playing guitar is a hobby.
+ผม ออกกำลังกาย ทุก เช้า ครับ|I exercise every morning.
+วิก อยู่ ไหน ครับ|Where is Vic?
+วิกเตอร์ เป็น เพื่อน ผม=my ครับ|Victor is my friend.
+พรุ่งนี้ ก็ได้ ครับ|Tomorrow is fine too.
+ตั๋ว ใบ ละ ห้าสิบ บาท ครับ|Tickets are fifty baht each.
+ค่าเช่า สอง หมื่น บาท ครับ|The rent is 20,000 baht.
+เอา ทั้งหมด ครับ|I'll take all of it.
+ขอ โต๊ะ ข้างหน้า ครับ|A table at the front, please.
+ผม ยัง ไม่ ได้ สั่ง ครับ|I haven't ordered yet.
+แนะนำ โรงแรม หน่อย ครับ|Please recommend a hotel.
+ไม่ มี ช้อน ครับ|There's no spoon.
+ขอ ส้อม อีก อัน ครับ|Another fork, please.
+ใส่ น้ำแข็ง ไหม ครับ|Would you like ice in it?
+ยัง ไม่ เช็คบิล ครับ|Not the bill yet.
+ข้าวผัด หมู หนึ่ง จาน ครับ|One pork fried rice, please.
+ผม แพ้ กุ้ง ครับ|I'm allergic to prawns.
+มะม่วง หวาน มาก ครับ|The mango is very sweet.
+ก๋วยเตี๋ยว เค็ม ไป=too_much ครับ|The noodle soup is too salty.
+ไข่ดาว สอง อัน ครับ|Two fried eggs, please.
+ผม ชอบ กิน ผัก ครับ|I like eating vegetables.
+กิน เยอะๆ นะ ครับ|Eat a lot!
+ใส่ ผงชูรส ไหม ครับ|Does it have MSG in it?
+ข้าวเหนียว กับ ไก่ อร่อย มาก ครับ|Sticky rice with chicken is delicious.
+เบียร์ ขวด ละ เท่าไร ครับ|How much is a bottle of beer?
+ขอ น้ำ เย็นๆ หน่อย ครับ|Some nice cold water, please.
+ลง ที่=at สยาม ครับ|I'm getting off at Siam.
+มิเตอร์ เสีย ครับ|The meter is broken.
+มา สาย เพราะ รถติด ครับ|I'm late because of traffic.
+รถ คัน นี้ สวย ครับ|This car is beautiful.
+อย่า บอก เขา นะ ครับ|Don't tell him.
+ผม ขับ มอเตอร์ไซค์ ไม่ เป็น=know_how ครับ|I can't ride a motorbike.
+ใส่=wear หมวกกันน็อก ด้วย นะ ครับ|Wear your helmet.
+ไฟแดง _ ต้อง หยุด ครับ|Red light, you must stop.
+ธนาคาร ปิด แล้ว ครับ|The bank is closed.
+ยิม อยู่ ตรงข้าม ตลาด ครับ|The gym is opposite the market.
+ถ้า รีบ _ ก็ ไป แท็กซี่ ครับ|If you're in a hurry, take a taxi.
+กลับรถ ที่นี่ ไม่ ได้ ครับ|You can't make a U-turn here.
+ซอย นี้ เงียบ มาก ครับ|This side street is very quiet.
+แผนที่ อยู่ ใน กระเป๋า ครับ|The map is in the bag.
+ทางออก อยู่ ข้างหลัง ครับ|The exit is behind you.
+บ่าย นี้ ฝน จะ ตก ครับ|It's going to rain this afternoon.
+ยิม ปิด สาม ทุ่ม ครับ|The gym closes at 9 pm.
+วันศุกร์ นี้ มี คอนเสิร์ต ครับ|There's a concert this Friday.
+ผม มา ที่นี่ ทุก อาทิตย์ ครับ|I come here every week.
+อยู่ เฉยๆ ครับ|I'm just doing nothing.
+ไซส์ นี้ พอดี ครับ|This size fits.
+โรงแรม นี้ ใหญ่ มาก ครับ|This hotel is very big.
+ชอบ สี อะไร ครับ|Which colour do you like?
+วัน อื่น ได้ ไหม ครับ|Could it be another day?
+ลอง กิน ดู=and_see ครับ|Try it and see.
+ผม ขอ เปลี่ยน ห้อง ครับ|I'd like to change rooms.
+อยู่ แค่ สอง วัน ครับ|I'm staying only two days.
+ถุง นี้ ฟรี ไหม ครับ|Is this bag free?
+สแกน ตรงนี้ ครับ|Scan here.
+ผม มี แต่=only แบงก์ พัน=thousand ครับ|I only have thousand-baht notes.
+ไม่ มี เงิน ย่อย ครับ|I have no small change.
+ใบเสร็จ หาย ครับ|The receipt is lost.
+นี่ เงินทอน ครับ|Here's your change.
+คน ครบ แล้ว ครับ|Everyone is here.
+แลกเงิน ที่=at ธนาคาร ได้ ไหม ครับ|Can I change money at the bank?
+เรท นี้ ดี ไหม ครับ|Is this rate good?
+ไม่ มี ค่าธรรมเนียม ครับ|There's no fee.
+โอน เข้า=into บัญชี นี้ ครับ|Transfer it to this account.
+มัดจำ แพง ไป=too_much ครับ|The deposit is too high.
+ค่าไฟ แพง กว่า ค่าน้ำ ครับ|Electricity costs more than water.
+หน่วย ละ แปด บาท ครับ|Eight baht per unit.
+ห้อง ผม=my อยู่ ชั้น สิบ ครับ|My room is on the tenth floor.
+แถว นี้ มี ร้านขายยา ไหม ครับ|Is there a pharmacy around here?
+รถไฟฟ้า เร็ว กว่า รถเมล์ ครับ|The skytrain is faster than the bus.
+เซ็น สัญญา แล้ว ครับ|I've signed the contract.
+เข้าอยู่ วันจันทร์ ได้ ไหม ครับ|Can I move in on Monday?
+ผม ซักผ้า ทุก วันอาทิตย์ ครับ|I do laundry every Sunday.
+มะม่วง สอง กิโล ครับ|Two kilos of mangoes, please.
+แม่บ้าน ทำความสะอาด วัน นี้ ครับ|The cleaner is cleaning today.
+ผ้าเช็ดตัว อยู่ บน เตียง ครับ|The towel is on the bed.
+เพิ่ม น้ำแข็ง หน่อย ครับ|A little more ice, please.
+เปิด=turn_on พัดลม ได้ ไหม ครับ|Can I turn on the fan?
+เหงื่อ ไหล เลย ครับ|I'm dripping with sweat.
+ช่าง จะ มา กี่ โมง ครับ|What time will the repair person come?
+ซ่อม แอร์ เท่าไร ครับ|How much to repair the air conditioner?
+อย่า ทิ้ง นะ ครับ|Don't throw it away.
+ขยะ เยอะ มาก ครับ|There's a lot of rubbish.
+ผม โดน ยุง กัด ครับ|A mosquito bit me.
+ฮัลโหล _ ใคร พูด ครับ|Hello, who's speaking?
+ถือสาย แป๊บ=a_moment นะ ครับ|Hold on a second.
+ส่ง ที่อยู่ ทาง=by ไลน์ ครับ|Send the address on LINE.
+ผม เปลี่ยน เบอร์ แล้ว ครับ|I've changed my number.
+ซิม นี้ ใช้ ได้ กี่ วัน ครับ|How many days does this SIM work?
+เวลา จำกัด ครับ|Time is limited.
+รถไฟ มา ช้า ครับ|The train is late.
+สัญญาณ ไม่ ดี ครับ|The signal is bad.
+ชาร์จ รถ ที่ไหน ครับ|Where can I charge the car?
+แบต จะ หมด แล้ว ครับ|My battery is almost empty.
+รูป นี้ สวย มาก ครับ|This picture is beautiful.
+ลง=get_off ตรงไหน ดี ครับ|Where should I get off?
+ลูก มี ไข้ ครับ|My child has a fever.
+ยา แก้=for หวัด มี ไหม ครับ|Do you have medicine for a cold?
+ผม หา กุญแจ ไม่ เจอ=find ครับ|I can't find my key.
+ผม เจ็บ หลัง ครับ|My back hurts.
+อากาศ ดีขึ้น แล้ว ครับ|The weather is better now.
+รถพยาบาล มา แล้ว ครับ|The ambulance is here.
+ผม จะ ไป หา ตำรวจ ครับ|I'll go to the police.
+ผม เกิด=be_born ที่=in ยุโรป ครับ|I was born in Europe.
+ขึ้น=get_on รถ ได้ แล้ว ครับ|You can get in the car now.
+ระวัง ขโมย นะ ครับ|Watch out for thieves.
+หมา ตัว=(counts_animals) นี้ น่ารัก ครับ|This dog is cute.
+ประกัน จ่าย ไหม ครับ|Does the insurance pay?
+ผม จะ ติดต่อ คุณ พรุ่งนี้ ครับ|I'll contact you tomorrow.
+สถานทูต เปิด วัน ไหน=which ครับ|Which days is the embassy open?
+ผม เพิ่ง มา ถึง ครับ|I've just arrived.
+หนัง เริ่ม กี่ โมง ครับ|What time does the film start?
+ค่าเรียน รวม นวม ไหม ครับ|Does the course fee include gloves?
+ผม ยืม ร่ม หน่อย ได้ ไหม ครับ|Can I borrow an umbrella?
+ผม เจ็บ มือ ครับ|My hand hurts.
+เตะ แรง มาก ครับ|That's a very hard kick!
+ผม หายใจ ไม่ ออก=out ครับ|I can't breathe.
+น้ำ ลึกๆ อันตราย ครับ|Deep water is dangerous.
+ศอก กับ เข่า แรง มาก ครับ|Elbows and knees are very powerful.
+พัก กี่ คืน ครับ|How many nights are you staying?
+สวย จัง ครับ|So beautiful!
+แดด ร้อน มาก ครับ|The sun is very hot.
+อย่า ลืม พาสปอร์ต นะ ครับ|Don't forget your passport.
+น้ำท่วม ถนน ครับ|The road is flooded.
+ฝุ่น ใน ห้อง เยอะ ครับ|There's a lot of dust in the room.
+ผม ไม่ หนาว ครับ|I'm not cold.
+พรุ่งนี้ เป็น วันหยุด ครับ|Tomorrow is a holiday.
+จอง โต๊ะ ได้ ไหม ครับ|Can I book a table?
+อาหารเช้า กี่ โมง ครับ|What time is breakfast?
+พรุ่งนี้ ผม จะ เช็คเอาท์ ครับ|I'm checking out tomorrow.
+ฝาก กุญแจ ไว้ ที่นี่ ครับ|I'll leave the key here.
+ไป เกาะ ต้อง ไป เรือ ครับ|You have to take a boat to the island.
+ผม ว่ายน้ำ ไม่ เป็น=know_how ครับ|I can't swim.
+ดำน้ำ สนุก มาก ครับ|Diving is great fun.
+ผม รู้สึก ดี ครับ|I feel good.
+ดีใจ ที่ ได้=got_to เจอ คุณ ครับ|I'm glad to meet you.
+ผม กลัว หมา ครับ|I'm afraid of dogs.
+แม่ ห่วง ผม ครับ|My mother worries about me.
+ผม คิดถึง คุณ ครับ|I miss you.
+ทำไม เครียด ครับ|Why are you stressed?
+พูด เรื่อง อะไร ครับ|What are you talking about?
+ดื่ม กาแฟ เพราะ ง่วง ครับ|I'm drinking coffee because I'm sleepy.
+คน ไทย ใจดี ครับ|Thai people are kind.
+อย่า เสียใจ เลย ครับ|Don't be sad.
+ครอบครัว คุณ มี กี่ คน ครับ|How many people are in your family?
+แฟน ผม=my ชอบ แมว ครับ|My girlfriend likes cats.
+น้อง ห้า ขวบ ครับ|The little one is five.
+คืนนี้ ไป เที่ยว ไหม ครับ|Are you going out tonight?
+ทำ ยังไง ครับ|How do you do it?
+บาร์ นี้ มี ดนตรีสด ทุก คืน ครับ|This bar has live music every night.
+คุณ ชอบ วงดนตรี อะไร ครับ|Which band do you like?
+ดื่ม น้ำ เยอะๆ นะ ครับ|Drink plenty of water.
+คืนนี้ หัวหน้า เลี้ยง ครับ|The boss is paying tonight.
+ผม ทำ เอง ครับ|I made it myself.
+ถาม ตำรวจ ก็ได้ ครับ|You can ask the police.
+วันนี้ ผม ยุ่ง _ มี ประชุม ครับ|I'm busy today, I have a meeting.
+เครื่องจักร นี้ ใหม่ ครับ|This machine is new.
+ขอ อีเมล หน่อย ได้ ไหม ครับ|Can I have your email?
+สมัครงาน ที่ไหน ดี ครับ|Where is a good place to apply for a job?
+ไม่ มี ประสบการณ์ ก็ได้ ครับ|No experience is fine too.
+หนัง เลิก กี่ โมง ครับ|What time does the film end?
+ปีใหม่ นี้ ไป ไหน ครับ|Where are you going this New Year?
+วันนี้ วันเกิด ผม=my ครับ|Today is my birthday.
+สงกรานต์ สนุก มาก ครับ|Songkran is great fun.
+ผม อยาก ซื้อ ของขวัญ ให้=for แม่ ครับ|I want to buy a present for my mother.
+อยู่ ที่นี่ มี ความสุข ครับ|I'm happy living here.
+คน ไทย ไหว้ ยังไง ครับ|How do Thais do the wai?
+พระ อยู่ ใน วัด ครับ|The monk is in the temple.
+ถอด หมวกกันน็อก ก่อน ครับ|Take off your helmet first.
+รองเท้า คู่=(counts_pairs) นี้ เท่าไร ครับ|How much is this pair of shoes?
+ที่=in วัด ห้าม ใส่=wear ขาสั้น ครับ|Shorts are not allowed in the temple.
+ขอ ดู กางเกง สีดำ ครับ|May I see the black trousers?
+บัตรคิว ผม=my หาย ครับ|I've lost my queue ticket.
+ต่อวีซ่า ใช้ เวลา นาน ไหม ครับ|Does extending a visa take long?
+รายงานตัว วัน ไหน=which ครับ|Which day do I report?
+กรอก นามสกุล ตรงนี้ ครับ|Fill in your surname here.
+ขอ แบบฟอร์ม หน่อย ครับ|A form, please.
+ที่อยู่ นี้ ใช่ ไหม ครับ|Is this address right?
+ถ่าย=photograph ให้ หน่อย ครับ|Take one for me, please.
+พาสปอร์ต หมดอายุ แล้ว ครับ|The passport has expired.
+ผม มี วีซ่า แล้ว ครับ|I already have a visa.
+ผม คิดว่า ใช่ ครับ|I think so.
+ร้อน จริง ครับ|It really is hot.
+แบบนั้น ก็ได้ ครับ|That way is fine too.
+มัน แพง ไป=too_much ครับ|It's too expensive.
+ไป รถไฟฟ้า ดีกว่า ครับ|It's better to take the skytrain.
+พรุ่งนี้ อาจจะ ฝน ตก ครับ|It might rain tomorrow.
+แน่ใจ ไหม ครับ|Are you sure?
+ราคา แล้วแต่ ไซส์ ครับ|The price depends on the size.
+ผม ชอบ เหมือน กัน ครับ|I like it too.
+เชียงใหม่ หนาว ไหม ครับ|Is Chiang Mai cold?
+เขา ชอบ เล่า เรื่อง ตลก ครับ|He likes telling funny stories.
+ผม ชอบ ฟัง เพลง ไทย ครับ|I like listening to Thai songs.
+เมื่อวาน ร้อน มาก ครับ|It was very hot yesterday.
+ผม กิน ข้าว แล้วก็ ไป ยิม ครับ|I ate and then went to the gym.
+หลังจาก นี้ ไป ไหน ครับ|Where are you going after this?
+ตอนแรก ผม ไม่ ชอบ เผ็ด ครับ|At first I didn't like spicy food.
+สุดท้าย เรา ก็ แต่งงาน กัน ครับ|In the end we got married.
+มี สอง อย่าง ครับ|There are two kinds.
+โอเค ไหม ครับ|Is that okay?
+คุณ รู้จัก เขา ไหม ครับ|Do you know him?
+คุณ เข้าใจ ไหม ครับ|Do you understand?
+ที่นี่ นักท่องเที่ยว เยอะ ครับ|There are a lot of tourists here.
+ผม ขอ ไป ห้องน้ำ ครับ|I need to go to the toilet.
+ข้าว เปล่า หนึ่ง จาน ครับ|One plain rice, please.
+มี เมนู ภาษาอังกฤษ ไหม ครับ|Do you have an English menu?
+หิว ไหม ครับ|Are you hungry?
+ใส่ น้ำตาล นิดหน่อย ครับ|A little sugar, please.
+น้ำ เย็น สอง แก้ว ครับ|Two glasses of cold water, please.
+อิ่ม ไหม ครับ|Are you full?
+จอด ข้างหน้า ครับ|Stop up ahead.
+โรงพยาบาล ไกล มาก ครับ|The hospital is very far.
+เรา เดิน ไป ทะเล กัน ครับ|Let's walk to the sea.
+ผม ลืม รหัส ครับ|I forgot the password.
+ไม่ ใส่ ผักชี ครับ|No coriander, please.
+เหนื่อย ไหม ครับ|Are you tired?
+เตียง นี้ สบาย มาก ครับ|This bed is very comfortable.
+ผม ปวดหัว มา สอง วัน แล้ว ครับ|I've had a headache for two days.
+ใน นี้ มี ถั่ว ไหม ครับ|Are there nuts in this?
+ผม กำลัง ไป ครับ|I'm on my way.
+คำ นี้ พูด ยังไง ครับ|How do you say this word?
+อัน นี้ แปลว่า ไม่ ใช่ ไหม ครับ|This means “no”, right?
+ไม่ ยาก แต่ ใช้ เวลา ครับ|It's not hard, but it takes time.
+ลอง อีก ที ครับ|Try once more.
+จ่าย เงินสด ได้ ไหม ครับ|Can I pay in cash?
+เอทีเอ็ม เสีย ครับ|The ATM is broken.
+สุดสัปดาห์ ผม ไป ตลาดนัด ครับ|At weekends I go to the market.
+เรา เรียน ด้วยกัน ครับ|We study together.
+ขอ ให้ โชคดี นะ ครับ|I wish you good luck.`;
 const D={...window.THAI.WORDS},missing=[];
-const topics=T.map(([id,name,note,src])=>{
+const build=([id,name,note,src])=>{
   const words=[],lines=[];
   for(let l of src.trim().split('\n')){
     const help=l[0]==='~',hear=l[0]==='<';if(help||hear)l=l.slice(1);
@@ -803,7 +1055,8 @@ const topics=T.map(([id,name,note,src])=>{
       const[k,g]=t.split('=');const e=D[k];if(!e)missing.push(k);th+=k;ws.push({th:k,say:e?e[0]:'',en:g?g.replace(/_/g,' '):e?e[1]:''})}
     lines.push({id:th,th,en:f[1],hear,words:ws,say:ws.map(x=>x.say).join(' '),topic:id});
   }
-  return{id,name,note,words,lines,cards:[...words,...lines]}});
+  return{id,name,note,words,lines,cards:[...words,...lines]}};
+const topics=T.map(build),more=build(['more','','',MORE]).lines;
 /* parts of the plan */
 let at=0;const parts=PARTS.map(([name,n],i)=>({name,no:i+1,topics:topics.slice(at,at+=n)}));
 /* one card per Thai text, in course order; words and sentences of a topic are mixed so each day has both */
@@ -831,5 +1084,5 @@ const srs={
     save()},
   count:()=>all.filter(srs.known).length
 };
-return{topics,parts,all,srs,missing};
+return{topics,parts,all,more,srs,missing};
 })();

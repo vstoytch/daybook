@@ -39,15 +39,13 @@ main.wrap{padding-block:32px 72px}
 .tp.now{box-shadow:inset 0 0 0 2px var(--link)}
 .plan{margin:44px 0 0;padding-top:28px;border-top:1px solid var(--line);max-width:68ch}.plan p{margin:12px 0 0}
 .list{list-style:none;margin:14px 0 0;padding:0}
-.list li{border-top:1px solid var(--line)}
+.list>li{border-top:1px solid var(--line)}.list .wb{padding:0 0 16px 36px}
 .sayb{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;padding:14px 0;min-height:44px}
 .sayb svg{flex:none;width:22px;height:22px;color:var(--link)}
 .sayb b{display:block;font-size:22px;line-height:1.6;overflow-wrap:anywhere}.sayb em{display:block;font-style:normal;font-size:16px;color:var(--mute)}.sayb span span{display:block}
 .words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));column-gap:32px}
 .tag{display:inline-block!important;font-size:13px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 10px;margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;justify-content:center}
-.chips li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 12px}
-.chips b{display:block;font-size:19px;line-height:1.5}.chips span,.chips small{display:block;font-size:14px}.chips small{color:var(--mute)}
+.fc .wbc{justify-content:center}
 .sec{margin-top:36px}
 .note{background:var(--card);border-radius:14px;padding:16px 20px;margin:20px 0 0;max-width:68ch}
 #prac{max-width:680px}
@@ -82,7 +80,8 @@ main.wrap{padding-block:32px 72px}
   <p class="msg" id="msg" aria-live="polite"></p>
 </main>
 <script src="thai/sentences.js?v=2"></script>
-<script src="thai/topics.js?v=1"></script>
+<script src="thai/topics.js?v=2"></script>
+<script src="thai/words.js?v=1"></script>
 <script>
 {
 const {topics,parts,all,srs}=THAITOPICS,$=id=>document.getElementById(id);
@@ -96,6 +95,7 @@ function say(t,rate=.85){
   $('msg').textContent=vs.length&&!v?none:'';if(vs.length&&!v)return;
   S.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';if(v)u.voice=v;u.rate=rate;S.speak(u);
 }
+THAIWORDS.say=t=>say(t);
 const show=id=>{for(const k of['home','topic','prac'])$(k).hidden=k!==id;$('msg').textContent='';if(S)S.cancel()};
 const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 
@@ -109,11 +109,11 @@ function drawHome(){
   $('parts').innerHTML=parts.map(p=>{const w=`Weeks ${Math.floor(at/2)+1} to ${Math.ceil((at+=p.topics.length)/2)}`;
     return`<section class="part"><h2>${esc(p.name)}</h2><p class="small">${w}</p><div class="grid">${p.topics.map(t=>`<a class="tp${next&&next.topic===t.id?' now':''}" href="#${t.id}"><b>${esc(t.name)}</b><span>${t.cards.filter(srs.known).length} of ${t.cards.length}</span></a>`).join('')}</div></section>`}).join('');
 }
-const row=c=>`<li><button class="sayb" data-say="${esc(c.th)}">${ICON}<span><b lang="th">${esc(c.th)}</b><em>${esc(c.say)}</em><span>${esc(c.en)}</span>${c.hear?'<span class="tag">You will hear this</span>':''}</span></button></li>`;
+const row=c=>`<li><button class="sayb" data-say="${esc(c.th)}">${ICON}<span><b lang="th">${esc(c.th)}</b><em>${esc(c.say)}</em><span>${esc(c.en)}</span>${c.hear?'<span class="tag">You will hear this</span>':''}</span></button>${c.words?THAIWORDS.html(c.words,c.th):''}</li>`;
 function drawTopic(t){
   const i=topics.indexOf(t),n=topics[i+1];
   $('topic').innerHTML=`<a class="back" href="#">All topics</a><h1 tabindex="-1">${esc(t.name)}</h1><p class="note">${esc(t.note)}</p>
-  <div class="acts"><a class="btn go" style="display:inline-flex;align-items:center;text-decoration:none" href="#practise-${t.id}">Practise this topic</a><p>Tap a line to hear it.</p></div>
+  <div class="acts"><a class="btn go" style="display:inline-flex;align-items:center;text-decoration:none" href="#practise-${t.id}">Practise this topic</a><p>Tap a line to hear it, or a word to see it in other sentences.</p></div>
   <section class="sec"><h2>Sentences</h2><ul class="list">${t.lines.map(row).join('')}</ul></section>
   <section class="sec"><h2>Words</h2><ul class="list words">${t.words.map(row).join('')}</ul></section>
   ${n?`<div class="acts"><a class="back" href="#${n.id}">Next topic: ${esc(n.name)}</a></div>`:''}`;
@@ -135,7 +135,7 @@ function next(){
 function card(){
   const c=cur,b=(id,t,go)=>`<button class="btn${go?' go':''}" id="${id}">${t}</button>`;
   $('prac').innerHTML=`<div class="pbar"><span class="small">${done+1} of ${total}${teach?' · new, say it out loud':''}</span><button class="btn" id="stop">Stop</button></div>
-  <div class="fc">${open?`<p class="th" lang="th">${esc(c.th)}</p><p class="sy">${esc(c.say)}</p><p class="q">${esc(c.en)}</p>${c.words&&c.words.length>1?`<ul class="chips">${c.words.map(w=>`<li><b lang="th">${esc(w.th)}</b><span>${esc(w.say)}</span><small>${esc(w.en)}</small></li>`).join('')}</ul>`:''}`
+  <div class="fc">${open?`<p class="th" lang="th">${esc(c.th)}</p><p class="sy">${esc(c.say)}</p><p class="q">${esc(c.en)}</p>${c.words&&c.words.length>1?THAIWORDS.html(c.words,c.th):''}`
     :c.hear?`<p class="small">What does it mean?</p><p class="th" lang="th">${esc(c.th)}</p>`:`<p class="small">Say it in Thai</p><p class="q">${esc(c.en)}</p>`}
   ${open||c.hear?`<div class="acts" style="margin:0;justify-content:center">${b('hear','Listen')}${b('slow','Slowly')}</div>`:''}</div>
   ${teach?`<div class="two one">${b('ok','Next',1)}</div>`:open?`<div class="two">${b('no','Not yet')}${b('yes','I knew it',1)}</div>`:`<div class="two one">${b('open','Show the answer',1)}</div>`}`;
