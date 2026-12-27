@@ -97,6 +97,11 @@ button,input{font:inherit;color:inherit}
 .thw b{display:block;font-size:22px;line-height:1.5}.thw span{display:block;font-size:15px}.thw small{display:block;font-size:14px;color:var(--mute)}
 .thtip{margin:18px 0 0}.threv{margin-top:16px;border-top:1px solid var(--line)}
 .threv summary{padding:10px 0;font-weight:600;cursor:pointer}
+.tht{margin-top:32px}.tht h3{font-size:28px}.tht>p{margin:8px 0 0;color:var(--mute)}
+.tht .go{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;margin-top:16px}
+.tht h4{font-size:15px;font-weight:600;color:var(--mute);margin:20px 0 8px}
+.thc{display:flex;flex-wrap:wrap;gap:8px}.thc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-weight:600;text-decoration:none}
+.thc a:hover{background:var(--card)}.thc small{font-size:14px;color:var(--mute);font-weight:400}
 .threv ul{list-style:none;margin:0;padding:0}.threv li{padding:10px 0;border-top:1px solid var(--line)}.threv li b{font-size:20px}.threv li span{display:block;font-size:15px;color:var(--mute)}
 </style>
 <section class="thai wrap" id="thai" hidden>
@@ -109,6 +114,12 @@ button,input{font:inherit;color:inherit}
     <ul class="thw" id="thw" aria-label="Word by word"></ul>
     <p class="thtip" id="thtip"></p>
     <details class="threv" id="threv"><summary>Review the last days</summary><ul id="throws"></ul></details>
+  </div>
+  <div class="tht" id="tht">
+    <h3>Thai for daily life</h3>
+    <p id="thplan"></p>
+    <a class="go" href="thai.html#practise">Practise today</a>
+    <div id="thcats"></div>
   </div>
 </section>
 
@@ -1152,7 +1163,8 @@ footer .wrap{padding-block:24px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;ju
   </div>
 </footer>
 
-<script src="thai/sentences.js?v=1"></script>
+<script src="thai/sentences.js?v=2"></script>
+<script src="thai/topics.js?v=1"></script>
 <script>
 {
 const W='https://en.wikipedia.org', ALT='https://api.wikimedia.org/feed/v1/wikipedia/en';
@@ -1233,6 +1245,14 @@ function seed(d){return d.getFullYear()*372+d.getMonth()*31+d.getDate()}
 
 /* Thai sentence of the day (thai/sentences.js) */
 let thNow=null;
+/* Topics for daily life (thai/topics.js); each one opens in thai.html */
+function drawThaiTopics(){
+  const X=window.THAITOPICS;$('tht').hidden=!X;if(!X)return;X.srs.reload();
+  const due=X.srs.due().length,fresh=X.srs.fresh().length,k=X.srs.count();
+  $('thplan').textContent=(due+fresh?`Today: ${[due&&`${due} to review`,fresh&&`${fresh} new`].filter(Boolean).join(', ')}.`:'Done for today.')+` ${k} of ${X.all.length} cards known.`;
+  $('thcats').innerHTML=X.parts.map(p=>`<h4>${esc(p.name)}</h4><div class="thc">${p.topics.map(t=>{const n=t.cards.filter(X.srs.known).length;return`<a href="thai.html#${t.id}">${esc(t.name)}${n?`<small>${n}/${t.cards.length}</small>`:''}</a>`}).join('')}</div>`).join('');
+}
+drawThaiTopics();addEventListener('pageshow',e=>{if(e.persisted)drawThaiTopics()});
 function drawThai(d){
   const t=window.THAI&&THAI.on(d);$('thai').hidden=!t;if(window.speechSynthesis)speechSynthesis.cancel();if(!t)return;
   thNow=t.th;$('thno').textContent=`Sentence ${t.no} of ${THAI.all.length}`;

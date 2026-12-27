@@ -129,5 +129,5 @@ const all=LINES.map(([w,en,tip])=>{
   return{th,en,tip,words,say:words.map(x=>x.say).join(' ')}});
 /* days since START for a local date; negative before it */
 const nth=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(START[0],START[1]-1,START[2]))/864e5);
-return{all,nth,on:d=>{const n=nth(d);return n<0?null:{...all[n%all.length],no:n%all.length+1}}};
+return{WORDS,all,nth,on:d=>{const n=nth(d);return n<0?null:{...all[n%all.length],no:n%all.length+1}}};
 })();

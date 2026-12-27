@@ -1,0 +1,835 @@
+/* Thai by topic, for daily life. Needs sentences.js first (its WORDS are shared).
+   Each topic: [id, name, note, lines]. One line per card:
+     word|how it sounds|meaning     a new word
+     word                           a word already in sentences.js or in an earlier topic
+     ~word|how it sounds|meaning    a helper word, used in sentences but not a card of its own
+     words split by spaces|English  a sentence. "word=meaning" changes a meaning for one line, "_" in it is a space
+     <words|English                 a sentence you will mostly hear, not say
+   To add a card, add a line. A new word must come before the sentence that uses it. */
+window.THAITOPICS=(()=>{
+const PARTS=[['First words',4],['Out and about',4],['Settling in',5],['Body and safety',4],['Free time and people',5],['Real conversations',4]];
+const T=[
+['greet','Greetings','Men end sentences with khráp, women with khâ. When in doubt, add it: it is what makes a sentence polite.',`
+สวัสดี
+ขอบคุณ
+ขอโทษ
+ค่ะ|khâ|polite word (woman)
+โอเค|oo-khee|okay
+อรุณสวัสดิ์|à-run-sà-wàt|good morning
+ฝันดี|fǎn-dii|sweet dreams
+เชิญ|choen|please, go ahead
+ยินดีต้อนรับ|yin-dii-dtâwn-ráp|welcome
+~นะ|ná|(softens)
+~ยังไง|yang-ngai|how
+~บ้าง|bâang|some
+~เรื่อยๆ|rûeai-rûeai|as always
+~เลย|loei|at all
+~ก่อน|gàwn|first, before
+~เดินทาง|doen-thaang|travel
+~ปลอดภัย|bplàwt-phai|safe
+~ทาง|thaang|way
+~นั่ง|nâng|sit
+เป็น ยังไง บ้าง ครับ|How's it going?
+เรื่อยๆ ครับ|Same as usual.
+<ไป ไหน มา=(and_back) ครับ|Where have you been?
+ไม่ ได้ เจอ กัน นาน เลย ครับ|Long time no see!
+ยินดี ครับ|My pleasure.
+ขอ ทาง หน่อย ครับ|Excuse me, may I get past?
+<เชิญ นั่ง ครับ|Please sit down.
+ไป ก่อน นะ ครับ|I'm off now.
+แล้ว=then เจอ กัน นะ ครับ|See you later.
+เดินทาง ปลอดภัย นะ ครับ|Have a safe trip.`],
+['me','About you','Thais ask your age and job early on. It is friendly, and it tells them how to address you.',`
+ประเทศ|bprà-thêet|country
+คน|khon|person
+อายุ|aa-yú|age
+ปี|bpii|year
+อาชีพ|aa-chîip|occupation
+วิศวกร|wít-sà-wá-gawn|engineer
+ทำงาน|tham-ngaan|to work
+โรงงาน|roong-ngaan|factory
+โสด|sòot|single
+แต่งงาน|dtàeng-ngaan|married, to marry
+งานอดิเรก|ngaan-à-dì-rèek|hobby
+~สามสิบ|sǎam-sìp|thirty
+~เมืองไทย|mueang-thai|Thailand
+~ครั้ง|khráng|time (occasion)
+~แรก|râek|first
+~หรือเปล่า|rǔue-bplào|or not?
+~ของ|khǎwng|of
+~กับ|gàp|with, and
+~ออกกำลังกาย|àwk-gam-lang-gaai|exercise
+~ก็ได้|gâw-dâai|is fine too
+~วิก|wík|Vic
+<คุณ มา จาก ประเทศ อะไร ครับ|What country are you from?
+<คุณ อายุ เท่าไร ครับ|How old are you?
+ผม อายุ สามสิบ ปี ครับ|I'm thirty years old. (Swap in your age.)
+<คุณ ทำงาน อะไร ครับ|What do you do for work?
+ผม เป็น วิศวกร ครับ|I'm an engineer.
+ผม ทำงาน ที่=at โรงงาน ครับ|I work at a factory.
+<มา เมืองไทย ครั้ง แรก หรือเปล่า ครับ|Is this your first time in Thailand?
+ผม มา อยู่=stay เมืองไทย หก เดือน ครับ|I'm in Thailand for six months.
+งานอดิเรก ของ คุณ คือ อะไร ครับ|What's your hobby?
+ผม ชอบ เล่น กีตาร์ กับ ออกกำลังกาย ครับ|I like playing guitar and exercising.
+เรียก ผม ว่า วิก ก็ได้ ครับ|You can call me Vic.`],
+['num','Numbers','Learn 1 to 10 and you can build almost everything: 35 is “three ten five”. Only 11 (sìp-èt) and 20 (yîi-sìp) break the pattern, and a final 1 is always èt.',`
+ศูนย์|sǔun|zero
+หนึ่ง
+สอง|sǎwng|two
+สาม|sǎam|three
+สี่|sìi|four
+ห้า|hâa|five
+หก
+เจ็ด|jèt|seven
+แปด|bpàet|eight
+เก้า|gâao|nine
+สิบ|sìp|ten
+สิบเอ็ด|sìp-èt|eleven
+ยี่สิบ|yîi-sìp|twenty
+ร้อย|ráwy|hundred
+พัน|phan|thousand
+หมื่น|mùuen|ten thousand
+แสน|sǎen|hundred thousand
+ครึ่ง|khrûeng|half
+บาท|bàat|baht
+~ห้าสิบ|hâa-sìp|fifty
+~ทั้งหมด|tháng-mòt|altogether
+<กี่ คน ครับ|How many people?
+สอง คน ครับ|Two people.
+สอง ร้อย ห้าสิบ บาท|250 baht
+หนึ่ง พัน ห้า ร้อย บาท|1,500 baht
+หนึ่ง หมื่น สอง พัน บาท|12,000 baht
+ทั้งหมด เท่าไร ครับ|How much is it altogether?`],
+['eat','Eating out','Order with khǎw + dish + number + counting word. Thais eat with a spoon in the right hand; the fork only pushes.',`
+ร้านอาหาร|ráan-aa-hǎan|restaurant
+อาหาร|aa-hǎan|food
+โต๊ะ|dtó|table
+ช้อน|cháwn|spoon
+ส้อม|sâwm|fork
+ตะเกียบ|dtà-gìap|chopsticks
+น้ำแข็ง|nám-khǎeng|ice
+สั่ง|sàng|to order
+แนะนำ|náe-nam|recommend
+กลับบ้าน|glàp-bâan|takeaway, go home
+เช็คบิล|chék-bin|the bill
+~รับ|ráp|receive
+~ดี|dii|good
+~น้อย|náwy|little, less
+มี โต๊ะ ว่าง ไหม ครับ|Do you have a free table?
+<รับ อะไร ดี ครับ|What would you like?
+สั่ง อาหาร หน่อย ครับ|I'd like to order, please.
+มี อะไร แนะนำ ไหม ครับ|What do you recommend?
+<กิน เผ็ด ได้ ไหม ครับ|Can you eat spicy food?
+เผ็ด น้อย ครับ|Less spicy, please.
+<กิน ที่นี่ หรือ กลับบ้าน ครับ|Eat here or take away?
+กลับบ้าน ครับ|Takeaway, please.
+ขอ ช้อน กับ ส้อม หน่อย ครับ|A spoon and fork, please.
+ไม่ ใส่ น้ำแข็ง ครับ|No ice, please.
+เช็คบิล ด้วย ครับ|The bill, please.`],
+['taste','Food and flavours','Thai dishes balance sweet, sour, salty and spicy. Add náwy to turn any of them down: wǎan náwy is “less sweet”.',`
+หมู|mǔu|pork
+เนื้อ|núea|beef
+ไก่
+ปลา|bplaa|fish
+กุ้ง|gûng|prawn
+ไข่|khài|egg
+ผัก|phàk|vegetables
+ผลไม้|phǒn-lá-máai|fruit
+มะม่วง|má-mûang|mango
+ก๋วยเตี๋ยว|gǔai-dtǐao|noodle soup
+ข้าวเหนียว|khâao-nǐao|sticky rice
+เบียร์|bia|beer
+หวาน|wǎan|sweet
+เปรี้ยว|bprîao|sour
+เค็ม|khem|salty
+~ไข่ดาว|khài-daao|fried egg
+~เย็นๆ|yen-yen|nice and cold
+~ขวด|khùat|bottle
+~เยอะๆ|yóe-yóe|lots
+~ผงชูรส|phǒng-chuu-rót|MSG
+<อร่อย ไหม ครับ|Does it taste good?
+ผม ไม่ กิน หมู ครับ|I don't eat pork.
+อัน นี้ มี กุ้ง ไหม ครับ|Is there prawn in this?
+หวาน น้อย ครับ|Less sweet, please.
+เค็ม ไป=too_much หน่อย ครับ|It's a bit too salty.
+ขอ ไข่ดาว ด้วย ครับ|With a fried egg, please.
+ใส่ ผัก เยอะๆ ครับ|Lots of vegetables, please.
+ไม่ ใส่ ผงชูรส ครับ|No MSG, please.
+ขอ ข้าวเหนียว มะม่วง หนึ่ง จาน ครับ|One mango sticky rice, please.
+ขอ เบียร์ เย็นๆ หนึ่ง ขวด ครับ|One cold beer, please.`],
+['go','Transport','rót means any vehicle, so many words start with it. For a taxi or motorbike, bpai + place is all you need.',`
+รถไฟฟ้า|rót-fai-fáa|skytrain, metro
+รถเมล์|rót-mee|bus
+รถไฟ|rót-fai|train
+แท็กซี่|tháek-sîi|taxi
+มอเตอร์ไซค์|maw-dtoe-sai|motorbike
+ตุ๊กตุ๊ก|dtúk-dtúk|tuk-tuk
+เรือ|ruea|boat
+เครื่องบิน|khrûeang-bin|plane
+สถานี|sà-thǎa-nii|station
+ป้ายรถเมล์|bpâai-rót-mee|bus stop
+ตั๋ว|dtǔa|ticket
+มิเตอร์|mí-dtôe|meter
+หมวกกันน็อก|mùak-gan-náwk|helmet
+รถติด|rót-dtìt|traffic jam
+~สยาม|sà-yǎam|Siam
+~ใบ|bai|(counts tickets)
+~รถ|rót|vehicle
+~คัน|khan|(counts vehicles)
+~ออก|àwk|leave
+~ลง|long|get off
+~ถึง|thǔeng|arrive
+~บอก|bàwk|tell
+~ขับ|khàp|drive
+~เช่า|châo|rent
+ไป สยาม ไหม ครับ|Do you go to Siam?
+เปิด=turn_on มิเตอร์ ด้วย ครับ|Please use the meter.
+ไป สนามบิน เท่าไร ครับ|How much to the airport?
+<วันนี้ รถติด มาก ครับ|Traffic is very bad today.
+ขอ ตั๋ว สอง ใบ ครับ|Two tickets, please.
+รถ คัน นี้ ไป ไหน ครับ|Where does this bus go?
+รถไฟ ออก กี่ โมง ครับ|What time does the train leave?
+ถึง แล้ว บอก ผม ด้วย นะ ครับ|Please tell me when we get there.
+ลง ที่นี่ ครับ|I'm getting off here.
+ขับ ช้าๆ หน่อย ครับ|Please drive slowly.
+ขอ หมวกกันน็อก ด้วย ครับ|A helmet too, please.
+เช่า มอเตอร์ไซค์ วัน ละ เท่าไร ครับ|How much is a motorbike per day?`],
+['way','Directions','People guide you by landmarks more than street names. Listen for líao (turn), dtrong bpai (straight on) and khâang (side).',`
+ถนน|thà-nǒn|road
+ซอย|sawy|side street
+สี่แยก|sìi-yâek|crossroads
+ไฟแดง|fai-daeng|red light
+สะพาน|sà-phaan|bridge
+ตลาด|dtà-làat|market
+ธนาคาร|thá-naa-khaan|bank
+โรงแรม|roong-raem|hotel
+แผนที่|phǎen-thîi|map
+ทางออก|thaang-àwk|exit
+ข้างหน้า|khâang-nâa|in front, ahead
+ข้างหลัง|khâang-lǎng|behind
+ข้างๆ|khâang-khâang|next to
+ตรงข้าม|dtrong-khâam|opposite
+กลับรถ|glàp-rót|make a U-turn
+~ใน|nai|in
+~นาที|naa-thii|minute
+~ก็|gâw|then
+ตลาด ไป ทาง ไหน=which ครับ|Which way is the market?
+<ตรง ไป แล้ว=then เลี้ยว ซ้าย ครับ|Go straight, then turn left.
+<เลี้ยว ขวา ที่=at ไฟแดง ครับ|Turn right at the lights.
+<อยู่ ข้างๆ ธนาคาร ครับ|It's next to the bank.
+<อยู่ ตรงข้าม โรงแรม ครับ|It's opposite the hotel.
+<อีก ห้า นาที ก็ ถึง ครับ|Five more minutes and you're there.
+กลับรถ ข้างหน้า ครับ|Make a U-turn up ahead.
+อยู่ ใน ซอย นี้ ไหม ครับ|Is it in this side street?
+ช่วย ดู แผนที่ หน่อย ครับ|Could you look at the map, please?
+ทางออก อยู่ ที่ไหน ครับ|Where is the exit?`],
+['time','Time and days','In speech the evening starts again from one: nùeng thûm is 7 pm, sǎwng thûm is 8 pm. Timetables use the 24-hour clock.',`
+เช้า|cháao|morning
+เที่ยง|thîang|noon
+บ่าย|bàai|afternoon
+ตอนเย็น|dtawn-yen|early evening
+กลางคืน|glaang-khuuen|night
+เมื่อวาน|mûea-waan|yesterday
+วันนี้
+พรุ่งนี้
+อาทิตย์|aa-thít|week
+ชั่วโมง|chûa-moong|hour
+วันจันทร์|wan-jan|Monday
+วันอังคาร|wan-ang-khaan|Tuesday
+วันพุธ|wan-phút|Wednesday
+วันพฤหัส|wan-phá-rúe-hàt|Thursday
+วันศุกร์|wan-sùk|Friday
+วันเสาร์|wan-sǎo|Saturday
+วันอาทิตย์|wan-aa-thít|Sunday
+~ทุ่ม|thûm|(evening hour)
+~หน้า|nâa|next
+~สาย|sǎai|late
+~ต้อง|dtâwng|must
+~รีบ|rîip|hurry
+เก้า โมง เช้า ครับ|Nine in the morning.
+บ่าย สอง โมง ครับ|Two in the afternoon.
+สอง ทุ่ม ครับ|Eight in the evening.
+เจอ กัน กี่ โมง ดี ครับ|What time shall we meet?
+วันศุกร์ หน้า ว่าง ไหม ครับ|Are you free next Friday?
+อาทิตย์ หน้า ผม ไม่ ว่าง ครับ|I'm not free next week.
+อีก หนึ่ง ชั่วโมง ครับ|In one hour.
+ขอโทษ ที่=for มา สาย ครับ|Sorry I'm late.
+ไม่ ต้อง รีบ ครับ|No need to hurry.`],
+['shop','Shopping','Describing words follow the noun: sûea sǐi-dam is “shirt black”. Add gwàa for “-er”: yài gwàa is “bigger”.',`
+ซื้อ|súue|to buy
+เสื้อ|sûea|shirt
+กางเกง|gaang-geeng|trousers
+รองเท้า|rawng-tháo|shoes
+ไซส์|sái|size
+สี|sǐi|colour
+สีดำ|sǐi-dam|black
+สีขาว|sǐi-khǎao|white
+ใหญ่|yài|big
+เล็ก|lék|small
+ถูก|thùuk|cheap
+แพง
+ของฝาก|khǎwng-fàak|souvenir, gift
+ร้านสะดวกซื้อ|ráan-sà-dùak-súue|convenience store
+~เฉยๆ|chǒei-chǒei|just, only
+~กว่า|gwàa|more than
+~อื่น|ùuen|other
+~ลอง|lawng|try
+~พอดี|phaw-dii|fits well
+~เปลี่ยน|bplìan|change
+~ถุง|thǔng|bag
+~แค่|khâe|only
+ดู เฉยๆ ครับ|I'm just looking.
+มี ไซส์ ใหญ่ กว่า นี้ ไหม ครับ|Do you have a bigger size?
+มี สี อื่น ไหม ครับ|Do you have another colour?
+ลอง ได้ ไหม ครับ|Can I try it on?
+ไม่ พอดี ครับ|It doesn't fit.
+เปลี่ยน ได้ ไหม ครับ|Can I exchange it?
+<ซื้อ สอง อัน ลด ให้ ครับ|Buy two and I'll give you a discount.
+ลด อีก หน่อย ได้ ไหม ครับ|Can you go a little lower?
+<เอา อะไร อีก ไหม ครับ|Anything else?
+แค่ นี้ ครับ|That's all.
+ไม่ เอา ถุง ครับ|No bag, thanks.`],
+['money','Money and bank','Many places take QR payments, but keep small notes for markets and motorbike taxis.',`
+บัญชี|ban-chii|account
+โอน|oon|to transfer
+แลกเงิน|lâek-ngoen|exchange money
+แบงก์|báeng|banknote
+เหรียญ|rǐan|coin
+เงินทอน|ngoen-thawn|change (money back)
+ใบเสร็จ|bai-sèt|receipt
+ค่าธรรมเนียม|khâa-tham-niam|fee
+สแกน|sà-gaen|scan
+ฟรี|frii|free of charge
+พาสปอร์ต|pháat-sà-bpàwt|passport
+~ย่อย|yâwy|small (money)
+~ครบ|khróp|complete
+~เรท|rêet|rate
+สแกน จ่าย ได้ ไหม ครับ|Can I pay by QR code?
+<มี แบงก์ ย่อย ไหม ครับ|Do you have smaller notes?
+ขอ ใบเสร็จ ด้วย ครับ|A receipt too, please.
+เงินทอน ไม่ ครบ ครับ|The change isn't right.
+แลกเงิน ที่ไหน ดี ครับ|Where is a good place to change money?
+วันนี้ เรท เท่าไร ครับ|What's the rate today?
+ค่าธรรมเนียม เท่าไร ครับ|How much is the fee?
+ผม อยาก เปิด บัญชี ครับ|I'd like to open an account.
+ผม โอน เงิน แล้ว ครับ|I've transferred the money.
+<ขอ ดู พาสปอร์ต หน่อย ครับ|May I see your passport?
+ตู้ กิน บัตร ผม=my ครับ|The machine swallowed my card.`],
+['home','Renting a home','Ask what electricity costs per unit before you sign: some landlords charge well above the official rate.',`
+บ้าน|bâan|house, home
+คอนโด|khawn-doo|condo
+ห้องนอน|hâwng-nawn|bedroom
+ห้องครัว|hâwng-khrua|kitchen
+เตียง|dtiang|bed
+เฟอร์นิเจอร์|foe-ní-jôe|furniture
+ชั้น|chán|floor, storey
+ลิฟต์|líp|lift
+เจ้าของ|jâo-khǎwng|owner
+ค่าเช่า|khâa-châo|rent
+มัดจำ|mát-jam|deposit
+สัญญา|sǎn-yaa|contract
+ค่าน้ำ|khâa-náam|water bill
+ค่าไฟ|khâa-fai|electricity bill
+~หน่วย|nùai|unit
+~รวม|ruam|include
+~เข้าอยู่|khâo-yùu|move in
+~เมื่อไร|mûea-rai|when
+~แถว|thǎeo|area
+~เงียบ|ngîap|quiet
+ผม อยาก เช่า หก เดือน ครับ|I'd like to rent for six months.
+ค่าเช่า เดือน ละ เท่าไร ครับ|How much is the rent per month?
+ต้อง จ่าย มัดจำ กี่ เดือน ครับ|How many months' deposit must I pay?
+ค่าไฟ หน่วย ละ เท่าไร ครับ|How much is electricity per unit?
+รวม ค่าน้ำ ไหม ครับ|Is water included?
+<อยู่ ชั้น ห้า ครับ|It's on the fifth floor.
+แถว นี้ เงียบ ไหม ครับ|Is this area quiet?
+ใกล้ รถไฟฟ้า ไหม ครับ|Is it near the skytrain?
+ขอ ดู สัญญา ก่อน ครับ|Let me see the contract first.
+เข้าอยู่ ได้ เมื่อไร ครับ|When can I move in?`],
+['fix','House jobs and repairs','sǐa covers anything broken. Name the thing, add sǐa, and people will know what you need.',`
+ซักผ้า|sák-phâa|do the laundry
+รีดผ้า|rîit-phâa|to iron
+ทำความสะอาด|tham-khwaam-sà-àat|to clean
+แม่บ้าน|mâe-bâan|cleaner, housekeeper
+ช่าง|châang|repair person
+ซ่อม|sâwm|to repair
+ผ้าเช็ดตัว|phâa-chét-dtua|towel
+หมอน|mǎwn|pillow
+พัดลม|phát-lom|fan
+ขยะ|khà-yà|rubbish
+ยุง|yung|mosquito
+น้ำรั่ว|náam-rûa|water leak
+ไฟดับ|fai-dàp|power cut
+~กิโล|gì-loo|kilo
+~เสร็จ|sèt|finished
+~ไหล|lǎi|flow
+~เพิ่ม|phôem|more, add
+~ทิ้ง|thíng|throw away
+~เยอะ|yóe|a lot
+ซักผ้า กิโล ละ เท่าไร ครับ|How much is laundry per kilo?
+เสร็จ เมื่อไร ครับ|When will it be ready?
+ทำความสะอาด ห้อง ด้วย ครับ|Please clean the room.
+ขอ ผ้าเช็ดตัว เพิ่ม ครับ|More towels, please.
+พัดลม เสีย ครับ|The fan is broken.
+น้ำ ไม่ ไหล ครับ|There's no running water.
+ช่วย เรียก ช่าง หน่อย ครับ|Please call a repair person.
+ซ่อม วันนี้ ได้ ไหม ครับ|Can you fix it today?
+ทิ้ง ขยะ ที่ไหน ครับ|Where do I throw the rubbish?
+ใน ห้อง มี ยุง เยอะ ครับ|There are a lot of mosquitoes in the room.`],
+['phone','Phone and internet','Almost everyone in Thailand chats on LINE. Asking for someone’s LINE is more usual than asking for a number.',`
+โทรศัพท์|thoo-rá-sàp|telephone
+โทร|thoo|to call
+เบอร์|boe|number
+ซิม|sim|SIM card
+เน็ต|nét|internet
+ไลน์|lai|LINE app
+ข้อความ|khâw-khwaam|message
+รูป|rûup|picture
+ส่ง|sòng|to send
+แบตหมด|bàet-mòt|the battery is empty
+สายชาร์จ|sǎai-cháat|charging cable
+สัญญาณ|sǎn-yaan|signal
+~ฮัลโหล|han-lǒo|hello (on the phone)
+~จำกัด|jam-gàt|limited
+~กลับ|glàp|back, return
+~ช้า|cháa|slow
+~ใคร|khrai|who
+~ถือสาย|thǔue-sǎai|hold the line
+~ชาร์จ|cháat|charge
+~แบต|bàet|battery
+ฮัลโหล ครับ|Hello? (on the phone)
+<ใคร โทร มา ครับ|Who's calling?
+<ถือสาย รอ สักครู่ ครับ|Please hold the line.
+ผม จะ โทร กลับ ครับ|I'll call back.
+ขอ ไลน์ ได้ ไหม ครับ|Can I have your LINE?
+ขอ เบอร์ หน่อย ได้ ไหม ครับ|Can I have your number?
+ขอ ซื้อ ซิม หน่อย ครับ|I'd like to buy a SIM card.
+เน็ต ไม่ จำกัด เท่าไร ครับ|How much is unlimited internet?
+เน็ต ช้า มาก ครับ|The internet is very slow.
+ที่นี่ ไม่ มี สัญญาณ ครับ|There's no signal here.
+ชาร์จ แบต ได้ ไหม ครับ|Can I charge my phone?
+ส่ง รูป ให้ หน่อย ครับ|Please send me the picture.`],
+['body','Health and pharmacy','Two kinds of pain: jèp is a sharp hurt or injury, bpùat is an ache from inside, as in bpùat-hǔa, headache.',`
+หัว|hǔa|head
+ท้อง|tháwng|stomach
+แขน|khǎen|arm
+ขา|khǎa|leg
+เข่า|khào|knee
+หลัง|lǎng|back
+ฟัน|fan|tooth
+เจ็บ|jèp|to hurt
+ไข้|khâi|fever
+ไอ|ai|to cough
+หวัด|wàt|a cold
+ท้องเสีย|tháwng-sǐa|diarrhoea
+ยา|yaa|medicine
+หมอ|mǎw|doctor
+คลินิก|khlí-nìk|clinic
+~ตรงนี้|dtrong-níi|right here
+~ตรงไหน|dtrong-nǎi|where exactly
+~หา|hǎa|look for, see
+~ดีขึ้น|dii-khûen|better
+<เจ็บ ตรงไหน ครับ|Where does it hurt?
+เจ็บ ตรงนี้ ครับ|It hurts here.
+ผม มี ไข้ ครับ|I have a fever.
+ผม เป็น หวัด ครับ|I have a cold.
+<เป็น มา กี่ วัน แล้ว ครับ|How many days have you had it?
+ผม อยาก หา หมอ ครับ|I want to see a doctor.
+มี หมอ ที่=who พูด ภาษาอังกฤษ ได้ ไหม ครับ|Is there a doctor who speaks English?
+<แพ้ ยา อะไร ไหม ครับ|Are you allergic to any medicine?
+ยา นี้ กิน ยังไง ครับ|How do I take this medicine?
+<กิน หลัง=after อาหาร ครับ|Take it after meals.
+ดีขึ้น แล้ว ครับ|I'm better now.`],
+['help','Emergencies','Numbers in Thailand: 1669 ambulance, 191 police, 1155 tourist police, who speak English. Learn these sentences first if you travel soon.',`
+ตำรวจ|dtam-rùat|police
+รถพยาบาล|rót-phá-yaa-baan|ambulance
+อุบัติเหตุ|ù-bàt-dtì-hèet|accident
+ไฟไหม้|fai-mâi|fire
+อันตราย|an-dtà-raai|danger
+ระวัง|rá-wang|careful!
+ขโมย|khà-mooi|thief, to steal
+หาย|hǎai|lost, missing
+กระเป๋า|grà-bpǎo|bag
+ประกัน|bprà-gan|insurance
+สถานทูต|sà-thǎan-thûut|embassy
+ด่วน|dùan|urgent
+~โดน|doon|get hit by (something bad)
+~หมา|mǎa|dog
+~กัด|gàt|bite
+~เกิด|gòet|happen
+~ขึ้น|khûen|up
+~ติดต่อ|dtìt-dtàw|contact
+เรียก รถพยาบาล ด้วย ครับ|Call an ambulance, please!
+เรียก ตำรวจ ด้วย ครับ|Call the police, please!
+มี คน เจ็บ ครับ|Someone is hurt.
+<เกิด อะไร ขึ้น ครับ|What happened?
+พาสปอร์ต ผม=my หาย ครับ|I've lost my passport.
+กระเป๋า ผม=my โดน ขโมย ครับ|My bag was stolen.
+ผม โดน หมา กัด ครับ|A dog bit me.
+ผม มี ประกัน ครับ|I have insurance.
+ช่วย ติดต่อ สถานทูต ให้ หน่อย ครับ|Please contact the embassy for me.
+ผม ไม่ เป็น ไร ครับ|I'm all right.`],
+['gym','Gym and Muay Thai','Call your trainer khruu (teacher) and greet with a wai before and after class. It is noticed.',`
+มวยไทย|muai-thai|Muay Thai
+ครู|khruu|teacher, trainer
+ซ้อม|sáwm|to train
+ต่อย|dtàwy|to punch
+เตะ|dtè|to kick
+ศอก|sàwk|elbow
+มือ|muue|hand
+นวม|nuam|boxing gloves
+ผ้าพันมือ|phâa-phan-muue|hand wraps
+กระสอบ|grà-sàwp|punching bag
+แรง|raeng|hard, strong
+เร็ว|reo|fast
+พัก|phák|to rest
+เหงื่อ|ngùea|sweat
+~ค่าเรียน|khâa-rian|course fee
+~เพิ่ง|phôeng|just now
+~เริ่ม|rôem|start
+~หายใจ|hǎai-jai|breathe
+~ลึกๆ|lúek-lúek|deeply
+~พัน|phan|wrap
+~ยืม|yuuem|borrow
+ผม เพิ่ง เริ่ม เรียน ครับ|I've only just started learning.
+ค่าเรียน เดือน ละ เท่าไร ครับ|How much is training per month?
+ซ้อม วัน ละ กี่ ชั่วโมง ครับ|How many hours a day is training?
+ยืม นวม ได้ ไหม ครับ|Can I borrow gloves?
+ช่วย พัน=wrap มือ หน่อย ครับ|Please help me wrap my hands.
+<เตะ ซ้าย ครับ|Left kick!
+<แรง อีก ครับ|Harder!
+<หายใจ ลึกๆ ครับ|Breathe deeply.
+ขอ พัก หน่อย ครับ|Let me rest a moment.
+ผม เจ็บ เข่า ครับ|My knee hurts.
+<พรุ่งนี้ มา อีก ไหม ครับ|Are you coming again tomorrow?`],
+['sky','Weather','Three seasons, all built with nâa: hot (about March to May), rainy (about June to October) and cool (about November to February).',`
+อากาศ|aa-gàat|weather, air
+ร้อน
+หนาว|nǎao|cold (weather)
+แดด|dàet|sunshine
+ลม|lom|wind
+เมฆ|mêek|cloud
+พายุ|phaa-yú|storm
+น้ำท่วม|náam-thûam|flood
+ฝุ่น|fùn|dust, smog
+ร่ม|rôm|umbrella
+หน้าร้อน|nâa-ráwn|hot season
+หน้าฝน|nâa-fǒn|rainy season
+หน้าหนาว|nâa-nǎao|cool season
+~จัง|jang|so, really
+~ลืม|luuem|forget
+~หยุด|yùt|stop
+วันนี้ อากาศ ดี มาก ครับ|The weather is very nice today.
+ร้อน จัง ครับ|It's so hot!
+แดด แรง มาก ครับ|The sun is very strong.
+พรุ่งนี้ ฝน จะ ตก ไหม ครับ|Will it rain tomorrow?
+ผม ลืม ร่ม ครับ|I forgot my umbrella.
+ฝน หยุด แล้ว ครับ|The rain has stopped.
+<ระวัง น้ำท่วม นะ ครับ|Watch out for flooding.
+วันนี้ ฝุ่น เยอะ ครับ|The air is bad today.
+เปิด=turn_on แอร์ หน่อย ครับ|Please turn on the air conditioner.
+ยุโรป หนาว กว่า ที่นี่ ครับ|Europe is colder than here.`],
+['trip','Holidays and beach','thîao is the key word: bpai thîao + place means going there for fun, whether for an evening or a month.',`
+วันหยุด|wan-yùt|day off, holiday
+ชายหาด|chaai-hàat|beach
+เกาะ|gàw|island
+ภูเขา|phuu-khǎo|mountain
+น้ำตก|nám-dtòk|waterfall
+ว่ายน้ำ|wâai-náam|to swim
+ดำน้ำ|dam-náam|to dive
+ครีมกันแดด|khriim-gan-dàet|sunscreen
+ทัวร์|thua|tour
+จอง|jawng|to book
+คืน|khuuen|night
+อาหารเช้า|aa-hǎan-cháao|breakfast
+~ไว้|wái|(kept ready)
+~เช็คเอาท์|chék-áo|check out
+~ฝาก|fàak|leave with someone
+<วันหยุด นี้ ไป ไหน ครับ|Where are you going this holiday?
+ผม จอง ห้อง ไว้ แล้ว ครับ|I've booked a room.
+ขอ ห้อง สอง คืน ครับ|A room for two nights, please.
+รวม อาหารเช้า ไหม ครับ|Is breakfast included?
+เช็คเอาท์ กี่ โมง ครับ|What time is check-out?
+ฝาก กระเป๋า ได้ ไหม ครับ|Can I leave my bag here?
+ไป เกาะ ยังไง ครับ|How do I get to the island?
+เรือ ออก กี่ โมง ครับ|What time does the boat leave?
+ว่ายน้ำ ที่นี่ ปลอดภัย ไหม ครับ|Is it safe to swim here?
+ผม อยาก ไป ดำน้ำ ครับ|I want to go diving.
+ช่วย ถ่ายรูป ให้ หน่อย ครับ|Could you take a photo for me?`],
+['feel','Feelings','jai means heart, and many feelings are built on it: dii-jai (good heart) is glad, sǐa-jai (broken heart) is sad.',`
+ดีใจ|dii-jai|glad
+เสียใจ|sǐa-jai|sad, sorry
+โกรธ|gròot|angry
+กลัว|glua|afraid
+เบื่อ|bùea|bored
+ตื่นเต้น|dtùuen-dtên|excited
+เครียด|khrîat|stressed
+เหงา|ngǎo|lonely
+ง่วง|ngûang|sleepy
+รัก|rák|to love
+คิดถึง|khít-thǔeng|to miss (someone)
+ใจดี|jai-dii|kind
+ใจร้อน|jai-ráwn|impatient
+~รู้สึก|rúu-sùek|feel
+~ใจเย็นๆ|jai-yen-yen|stay cool
+~เรื่อง|rûeang|about
+~งาน|ngaan|work
+~ห่วง|hùang|worry
+รู้สึก ยังไง ครับ|How do you feel?
+ผม ดีใจ มาก ครับ|I'm very happy.
+ใจเย็นๆ ครับ|Calm down. / Take it easy.
+ไม่ ต้อง กลัว ครับ|Don't be afraid.
+ไม่ ต้อง ห่วง ครับ|Don't worry.
+ผม คิดถึง บ้าน ครับ|I miss home.
+ผม เครียด เรื่อง งาน ครับ|I'm stressed about work.
+ผม ง่วง แล้ว ครับ|I'm sleepy now.
+เป็น อะไร หรือเปล่า ครับ|Are you all right?
+คุณ ใจดี มาก ครับ|You're very kind.
+เสียใจ ด้วย นะ ครับ|I'm sorry for your loss.`],
+['people','Family and friends','Thais use family words with strangers: phîi for someone a bit older, náwng for someone younger. phîi khráp is how to call a waiter or driver.',`
+ครอบครัว|khrâwp-khrua|family
+พ่อ|phâw|father
+แม่|mâe|mother
+พี่|phîi|older brother or sister
+น้อง|náwng|younger brother or sister
+ลูก|lûuk|child (son, daughter)
+เด็ก|dèk|child, kid
+เพื่อน|phûean|friend
+แฟน|faen|boyfriend, girlfriend
+สามี|sǎa-mii|husband
+ภรรยา|phan-rá-yaa|wife
+ผู้ชาย|phûu-chaai|man
+ผู้หญิง|phûu-yǐng|woman
+แมว|maeo|cat
+~เขา|kháo|he, she
+~ขวบ|khùap|years old (child)
+~เรา|rao|we
+พี่ ครับ|Excuse me! (to someone a bit older)
+<มี พี่ น้อง กี่ คน ครับ|How many brothers and sisters do you have?
+ผม มี น้อง หนึ่ง คน ครับ|I have one younger sibling. (Swap in yours.)
+ครอบครัว ผม=my อยู่ ที่=in ยุโรป ครับ|My family is in Europe.
+<มี แฟน หรือ ยัง ครับ|Do you have a partner yet?
+ยัง ไม่ มี ครับ|Not yet.
+นี่ เพื่อน ผม=my ครับ|This is my friend.
+เขา เป็น ใคร ครับ|Who is he? / Who is she?
+เรา เป็น เพื่อน กัน ครับ|We're friends.
+ลูก กี่ ขวบ แล้ว ครับ|How old is your child?`],
+['out','Going out','To suggest something, add gan mái: bpai duu nǎng gan mái is “shall we go and see a film?”',`
+หนัง|nǎng|film
+ดนตรีสด|don-dtrii-sòt|live music
+คอนเสิร์ต|khawn-sòet|concert
+วงดนตรี|wong-don-dtrii|band
+บาร์|baa|bar
+ตลาดนัด|dtà-làat-nát|weekend or night market
+ดื่ม|dùuem|to drink
+เต้น|dtên|to dance
+เมา|mao|drunk
+ชนแก้ว|chon-gâeo|cheers!
+นัด|nát|appointment, date
+ชวน|chuan|to invite
+น่ารัก|nâa-rák|cute, lovely
+ตลก|dtà-lòk|funny
+~คืนนี้|khuuen-níi|tonight
+~ทำ|tham|do
+~เลี้ยง|líang|treat, pay for
+~เอง|eeng|myself
+คืนนี้ ทำ อะไร ครับ|What are you doing tonight?
+ไป ดู หนัง กัน ไหม ครับ|Shall we go and see a film?
+ที่นี่ มี ดนตรีสด ไหม ครับ|Is there live music here?
+วงดนตรี นี้ เล่น ดี มาก ครับ|This band plays very well.
+ขอ เพลง นี้ ได้ ไหม ครับ|Can you play this song?
+ผม ไม่ ดื่ม ครับ|I don't drink.
+ผม เลี้ยง เอง ครับ|It's on me.
+คุณ น่ารัก มาก ครับ|You're lovely.
+วันนี้ สนุก มาก ครับ|I had a great time today.
+ไว้=later ไป กัน อีก นะ ครับ|Let's go again sometime.`],
+['work','Work','Use khun + first name for colleagues, managers included. Surnames are rarely used.',`
+งาน
+บริษัท|baw-rí-sàt|company
+หัวหน้า|hǔa-nâa|boss
+เพื่อนร่วมงาน|phûean-rûam-ngaan|colleague
+ลูกค้า|lûuk-kháa|customer
+ประชุม|bprà-chum|meeting
+เอกสาร|èek-gà-sǎan|document
+อีเมล|ii-meo|email
+คุณภาพ|khun-ná-phâap|quality
+เครื่องจักร|khrûeang-jàk|machine
+เงินเดือน|ngoen-duean|salary
+ประสบการณ์|bprà-sòp-gaan|experience
+สมัครงาน|sà-màk-ngaan|apply for a job
+~ลา|laa|take leave
+~เลิก|lôek|finish, quit
+~ยุ่ง|yûng|busy
+~ถาม|thǎam|ask
+ขอ ถาม หน่อย ครับ|May I ask something?
+ประชุม กี่ โมง ครับ|What time is the meeting?
+งาน ยุ่ง ไหม ครับ|Is work busy?
+งาน เสร็จ แล้ว ครับ|The work is finished.
+เครื่องจักร มี ปัญหา ครับ|The machine has a problem.
+ช่วย ส่ง เอกสาร ให้ หน่อย ครับ|Please send me the document.
+ผม จะ ส่ง อีเมล ให้ ครับ|I'll send you an email.
+ผม อยาก สมัครงาน ครับ|I'd like to apply for a job.
+ผม มี ประสบการณ์ ห้า ปี ครับ|I have five years of experience.
+<เลิก งาน กี่ โมง ครับ|What time do you finish work?`],
+['fest','Festivals and temples','Cover shoulders and knees at a temple, take your shoes off, and never point your feet at a Buddha image.',`
+เทศกาล|thêet-sà-gaan|festival
+สงกรานต์|sǒng-graan|Songkran (Thai New Year, April)
+ลอยกระทง|lawy-grà-thong|Loy Krathong (November)
+ปีใหม่|bpii-mài|New Year
+วันเกิด|wan-gòet|birthday
+งานแต่ง|ngaan-dtàeng|wedding
+ของขวัญ|khǎwng-khwǎn|present
+วัด|wát|temple
+พระ|phrá|monk, Buddha image
+ไหว้|wâai|to wai, pay respect
+ทำบุญ|tham-bun|make merit
+~สุขสันต์|sùk-sǎn|happy
+~ถอด|thàwt|take off
+~เข้า|khâo|enter
+~ขาสั้น|khǎa-sân|short (legs)
+~ห้าม|hâam|forbidden
+~ความสุข|khwaam-sùk|happiness
+สวัสดี ปีใหม่ ครับ|Happy New Year!
+สุขสันต์ วันเกิด ครับ|Happy birthday!
+สุขสันต์ วัน สงกรานต์ ครับ|Happy Songkran!
+ขอ=wish ให้ มี ความสุข นะ ครับ|Wishing you happiness.
+นี่ ของขวัญ ให้=for คุณ ครับ|This is a present for you.
+ไป ไหว้ พระ กัน ไหม ครับ|Shall we go to the temple to pay respects?
+ต้อง ถอด รองเท้า ไหม ครับ|Do I have to take off my shoes?
+ใส่=wear กางเกง ขาสั้น ได้ ไหม ครับ|Can I wear shorts?
+เข้า ไป ได้ ไหม ครับ|Can I go in?
+<ห้าม ถ่ายรูป ครับ|No photos, please.`],
+['visa','Visa and paperwork','Bring your passport, copies and a pen, and sign every copy. dtaw-maw is what everyone calls the immigration office.',`
+วีซ่า|wii-sâa|visa
+ต่อวีซ่า|dtàw-wii-sâa|extend a visa
+ตม.|dtaw-maw|immigration office
+เจ้าหน้าที่|jâo-nâa-thîi|officer
+แบบฟอร์ม|bàep-fawm|form
+สำเนา|sǎm-nao|copy
+ลายเซ็น|laai-sen|signature
+นามสกุล|naam-sà-gun|surname
+ที่อยู่|thîi-yùu|address
+คิว|khiu|queue
+หมดอายุ|mòt-aa-yú|to expire
+รายงานตัว|raai-ngaan-dtua|report in person (90 days)
+~กรอก|gràwk|fill in
+~เซ็น|sen|sign
+~ถ่าย|thàai|copy, photograph
+~บัตรคิว|bàt-khiu|queue ticket
+<รับ บัตรคิว ก่อน ครับ|Take a queue ticket first.
+ผม มา ต่อวีซ่า ครับ|I'm here to extend my visa.
+ผม มา รายงานตัว ครับ|I'm here for my 90-day report.
+ต้อง ใช้ เอกสาร อะไร บ้าง ครับ|Which documents do I need?
+<กรอก แบบฟอร์ม นี้ ครับ|Fill in this form.
+<เซ็น ตรงนี้ ครับ|Sign here.
+<นามสกุล เขียน ยังไง ครับ|How do you spell your surname?
+นี่ ที่อยู่ ของ ผม ครับ|This is my address.
+ถ่าย เอกสาร ที่ไหน ครับ|Where can I make copies?
+ต้อง รอ นาน ไหม ครับ|Do I have to wait long?
+วีซ่า หมดอายุ เมื่อไร ครับ|When does the visa expire?`],
+['talk','Opinions','khít-wâa (I think that) softens anything. A plain “no” can sound harsh, so Thais often say àat-jà, maybe.',`
+คิดว่า|khít-wâa|think that
+เห็นด้วย|hěn-dûai|agree
+จริง|jing|true, real
+แน่นอน|nâe-nawn|of course
+อาจจะ|àat-jà|maybe
+เพราะ|phráw|because
+ทำไม|tham-mai|why
+ดีกว่า|dii-gwàa|better
+ที่สุด|thîi-sùt|the most
+เหมือน|mǔean|the same, like
+สำคัญ|sǎm-khan|important
+ง่าย|ngâai|easy
+แปลก|bplàek|strange
+น่าสนใจ|nâa-sǒn-jai|interesting
+~แบบนั้น|bàep-nán|like that
+~มัน|man|it
+~แล้วแต่|láeo-dtàe|up to
+~แน่ใจ|nâe-jai|sure
+คุณ คิดว่า ยังไง ครับ|What do you think?
+ผม เห็นด้วย ครับ|I agree.
+ผม ไม่ เห็นด้วย ครับ|I don't agree.
+จริง หรือ=? ครับ|Really?
+<ทำไม คิด=think แบบนั้น ครับ|Why do you think so?
+เพราะ มัน สนุก ครับ|Because it's fun.
+อัน นี้ ดีกว่า ครับ|This one is better.
+อาหารไทย อร่อย ที่สุด ครับ|Thai food is the most delicious.
+อาจจะ ใช่ ครับ|Maybe so.
+ผม ไม่ แน่ใจ ครับ|I'm not sure.
+แล้วแต่ คุณ ครับ|It's up to you.
+เหมือน กัน ครับ|Same here.`],
+['story','Telling a story','Thai verbs never change. Small words carry the time: khoei (have ever), láeo (already), gam-lang (right now), jà (will).',`
+เคย|khoei|have ever, used to
+เพิ่ง
+กำลัง
+จะ
+เมื่อก่อน|mûea-gàwn|in the past
+ตอนนั้น|dtawn-nán|at that time
+ตอนแรก|dtawn-râek|at first
+แล้วก็|láeo-gâw|and then
+หลังจาก|lǎng-jàak|after
+ถ้า|thâa|if
+เพราะฉะนั้น|phráw-chà-nán|therefore
+ทันที|than-thii|immediately
+สุดท้าย|sùt-tháai|in the end
+เล่า|lâo|to tell (a story)
+~เชียงใหม่|chiang-mài|Chiang Mai
+~ไทย|thai|Thai
+~ฟัง|fang|listen
+~อย่าง|yàang|thing, kind
+คุณ เคย ไป เชียงใหม่ ไหม ครับ|Have you ever been to Chiang Mai?
+ผม เคย ไป แล้ว ครับ|I've been there.
+ผม ไม่ เคย กิน ครับ|I've never eaten it.
+<เล่า ให้=for ฟัง หน่อย ครับ|Tell me about it.
+เมื่อวาน ผม ไป ตลาด แล้วก็ กิน ก๋วยเตี๋ยว ครับ|Yesterday I went to the market and then had noodle soup.
+หลังจาก กิน ข้าว _ เรา ไป ดู หนัง ครับ|After eating, we went to see a film.
+ถ้า ฝน ตก _ ผม จะ อยู่ บ้าน ครับ|If it rains, I'll stay home.
+ตอนแรก ผม พูด ไทย ไม่ ได้ ครับ|At first I couldn't speak Thai.
+ตอนนี้ พูด ได้ แล้ว ครับ|Now I can speak it.
+สุดท้าย ทุก อย่าง โอเค ครับ|In the end everything was okay.
+ผม จะ กลับ มา อีก ครับ|I'll come back again.`]
+];
+const D={...window.THAI.WORDS},missing=[];
+const topics=T.map(([id,name,note,src])=>{
+  const words=[],lines=[];
+  for(let l of src.trim().split('\n')){
+    const help=l[0]==='~',hear=l[0]==='<';if(help||hear)l=l.slice(1);
+    const f=l.split('|');
+    if(f.length===3)D[f[0]]=[f[1],f[2]];
+    if(help)continue;
+    if(f.length!==2){const e=D[f[0]];if(!e)missing.push(f[0]);else words.push({id:f[0],th:f[0],say:e[0],en:e[1],topic:id});continue}
+    const ws=[];let th='';
+    for(const t of f[0].split(' ')){if(t==='_'){th+=' ';continue}
+      const[k,g]=t.split('=');const e=D[k];if(!e)missing.push(k);th+=k;ws.push({th:k,say:e?e[0]:'',en:g?g.replace(/_/g,' '):e?e[1]:''})}
+    lines.push({id:th,th,en:f[1],hear,words:ws,say:ws.map(x=>x.say).join(' '),topic:id});
+  }
+  return{id,name,note,words,lines,cards:[...words,...lines]}});
+/* parts of the plan */
+let at=0;const parts=PARTS.map(([name,n],i)=>({name,no:i+1,topics:topics.slice(at,at+=n)}));
+/* one card per Thai text, in course order; words and sentences of a topic are mixed so each day has both */
+const seen=new Set(),all=[];
+for(const t of topics){const w=[...t.words],l=[...t.lines],n=w.length+l.length;let i=0,j=0;
+  while(i+j<n){const c=j>=l.length||(i<w.length&&i/w.length<=j/l.length)?w[i++]:l[j++];if(!seen.has(c.id)){seen.add(c.id);all.push(c)}}}
+/* spaced repetition, kept on this device: id -> [step, day it is due] */
+const STEP=[1,3,7,16,35,80],NEW=7,KEY='thai.cards';
+const dayNo=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const read=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.c)return s}catch(e){}return{c:{},n:{}}};
+let S=read();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const srs={
+  NEW,reload(){S=read()},
+  seen:c=>!!S.c[c.id],
+  known:c=>!!S.c[c.id]&&S.c[c.id][0]>=2, /* remembered on at least two different days */
+  due(){const t=dayNo();return all.filter(c=>S.c[c.id]&&S.c[c.id][1]<=t).sort((a,b)=>S.c[a.id][1]-S.c[b.id][1])},
+  fresh(){const left=Math.max(0,NEW-(S.n[dayNo()]||0));return all.filter(c=>!S.c[c.id]).slice(0,left)},
+  today(){return[...srs.due(),...srs.fresh()]},
+  /* ok: remembered at first try. Early practice never moves a card further away */
+  mark(c,ok){const t=dayNo(),o=S.c[c.id];
+    if(!o){S.n={[t]:(S.n[t]||0)+1};S.c[c.id]=[ok?1:0,t+1]}
+    else if(!ok)S.c[c.id]=[0,t+1];
+    else if(o[1]<=t){const s=Math.min(o[0]+1,STEP.length);S.c[c.id]=[s,t+STEP[s-1]]}
+    save()},
+  count:()=>all.filter(srs.known).length
+};
+return{topics,parts,all,srs,missing};
+})();

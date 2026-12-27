@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyday Thai · Daybook</title>
+<meta name="description" content="Thai for daily life in 26 topics, with sound, word by word, and a daily practice that brings back what you forget.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Noto+Sans+Thai+Looped:wght@600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10121c);--ink:light-dark(#14161f,#eef0f7);--mute:light-dark(#555a6b,#a7adc0);--line:light-dark(#e3e5ec,#262a3a);--blue:#1d3fbb;--link:light-dark(#1d3fbb,#9fb3ff);--sun:#ffd23f;--card:light-dark(#f4f5f9,#181b28)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:clamp(36px,7vw,60px);font-weight:800}h2{font-size:28px;font-weight:800}h3{font-size:22px;font-weight:600}
+h1:focus{outline:0}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+[lang=th]{font-family:"Noto Sans Thai Looped","Thonburi","Leelawadee UI",sans-serif;font-weight:600}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font:800 24px/1 Fraunces,serif;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand i{width:26px;height:26px;border-radius:50%;background:var(--blue);box-shadow:inset -8px -6px 0 var(--sun)}
+.back{font-weight:600;color:var(--link);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+main.wrap{padding-block:32px 72px}
+.sub{color:var(--mute);margin:10px 0 0;max-width:62ch}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 0}
+.acts p{margin:0;color:var(--mute);font-size:15px}
+.meter{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:22px 0 6px}.meter i{display:block;height:100%;background:var(--blue)}
+.small{font-size:15px;color:var(--mute);margin:0}
+.part{margin-top:40px}.part .small{margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px;margin-top:14px}
+.tp{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-radius:14px;background:var(--card);text-decoration:none;min-height:60px}
+.tp b{font-size:18px}.tp span{font-size:15px;color:var(--mute);white-space:nowrap}
+.tp.now{box-shadow:inset 0 0 0 2px var(--link)}
+.plan{margin:44px 0 0;padding-top:28px;border-top:1px solid var(--line);max-width:68ch}.plan p{margin:12px 0 0}
+.list{list-style:none;margin:14px 0 0;padding:0}
+.list li{border-top:1px solid var(--line)}
+.sayb{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;padding:14px 0;min-height:44px}
+.sayb svg{flex:none;width:22px;height:22px;color:var(--link)}
+.sayb b{display:block;font-size:22px;line-height:1.6;overflow-wrap:anywhere}.sayb em{display:block;font-style:normal;font-size:16px;color:var(--mute)}.sayb span span{display:block}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));column-gap:32px}
+.tag{display:inline-block!important;font-size:13px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 10px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;justify-content:center}
+.chips li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 12px}
+.chips b{display:block;font-size:19px;line-height:1.5}.chips span,.chips small{display:block;font-size:14px}.chips small{color:var(--mute)}
+.sec{margin-top:36px}
+.note{background:var(--card);border-radius:14px;padding:16px 20px;margin:20px 0 0;max-width:68ch}
+#prac{max-width:680px}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pbar .btn{min-height:44px;padding:0 18px}
+.fc{background:var(--card);border-radius:18px;padding:28px 20px;margin-top:16px;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.fc>*{margin:0}.fc .q{font:600 30px/1.25 Fraunces,Georgia,serif}.fc .th{font-size:clamp(30px,8vw,44px);line-height:1.5;overflow-wrap:anywhere}.fc .sy{font-size:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.two .btn{min-height:56px;padding:0 8px}.two.one{grid-template-columns:1fr}
+.msg{min-height:1.6em;font-size:15px;color:var(--mute);margin:10px 0 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>Daybook</a><a class="back" href="index.html#thai">Today's sentence</a></div></header>
+<main class="wrap">
+  <section id="home">
+    <h1 tabindex="-1">Everyday Thai</h1>
+    <p class="sub">Two topics a week, then talk. Practise every day and the page brings back each card just before you would forget it.</p>
+    <div class="acts"><button class="btn go" id="start"></button><p id="todo"></p></div>
+    <div class="meter" aria-hidden="true"><i id="mt"></i></div>
+    <p class="small" id="mtt"></p>
+    <div id="parts"></div>
+    <section class="plan">
+      <h2>Your six months</h2>
+      <p><b>Months 1 to 3: the base.</b> Seven new cards a day, about 15 minutes, and say every one out loud. That covers all 26 topics.</p>
+      <p><b>From month 2: a teacher.</b> Two or three conversation lessons a week. Tones need someone who corrects you.</p>
+      <p><b>From month 3: reading.</b> Learn the Thai letters. They show the tone, so your pronunciation improves too.</p>
+      <p><b>Months 4 to 6: live in it.</b> Speak Thai every day, watch Thai series, and keep the daily cards going.</p>
+    </section>
+  </section>
+  <section id="topic" hidden></section>
+  <section id="prac" hidden></section>
+  <p class="msg" id="msg" aria-live="polite"></p>
+</main>
+<script src="thai/sentences.js?v=2"></script>
+<script src="thai/topics.js?v=1"></script>
+<script>
+{
+const {topics,parts,all,srs}=THAITOPICS,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
+const S=window.speechSynthesis;if(S)S.getVoices();
+function say(t,rate=.85){
+  const none='No Thai voice on this device. Add one in its text-to-speech settings.';
+  if(!S){$('msg').textContent=none;return}
+  const vs=S.getVoices(),v=vs.find(x=>/^th\b/i.test(x.lang.replace('_','-')));
+  $('msg').textContent=vs.length&&!v?none:'';if(vs.length&&!v)return;
+  S.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';if(v)u.voice=v;u.rate=rate;S.speak(u);
+}
+const show=id=>{for(const k of['home','topic','prac'])$(k).hidden=k!==id;$('msg').textContent='';if(S)S.cancel()};
+const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+
+function drawHome(){
+  const due=srs.due().length,fresh=srs.fresh(),k=srs.count(),next=all.find(c=>!srs.seen(c));
+  $('start').textContent=due+fresh.length?"Start today's practice":'Practise some more';
+  $('todo').textContent=due+fresh.length?[due&&`${due} to review`,fresh.length&&`${fresh.length} new`].filter(Boolean).join(', '):'Done for today.';
+  $('mt').style.width=100*k/all.length+'%';
+  $('mtt').textContent=`${k} of ${all.length} cards known. A card counts once you remember it on two different days. Saved on this device.`;
+  let at=0;
+  $('parts').innerHTML=parts.map(p=>{const w=`Weeks ${Math.floor(at/2)+1} to ${Math.ceil((at+=p.topics.length)/2)}`;
+    return`<section class="part"><h2>${esc(p.name)}</h2><p class="small">${w}</p><div class="grid">${p.topics.map(t=>`<a class="tp${next&&next.topic===t.id?' now':''}" href="#${t.id}"><b>${esc(t.name)}</b><span>${t.cards.filter(srs.known).length} of ${t.cards.length}</span></a>`).join('')}</div></section>`}).join('');
+}
+const row=c=>`<li><button class="sayb" data-say="${esc(c.th)}">${ICON}<span><b lang="th">${esc(c.th)}</b><em>${esc(c.say)}</em><span>${esc(c.en)}</span>${c.hear?'<span class="tag">You will hear this</span>':''}</span></button></li>`;
+function drawTopic(t){
+  const i=topics.indexOf(t),n=topics[i+1];
+  $('topic').innerHTML=`<a class="back" href="#">All topics</a><h1 tabindex="-1">${esc(t.name)}</h1><p class="note">${esc(t.note)}</p>
+  <div class="acts"><a class="btn go" style="display:inline-flex;align-items:center;text-decoration:none" href="#practise-${t.id}">Practise this topic</a><p>Tap a line to hear it.</p></div>
+  <section class="sec"><h2>Sentences</h2><ul class="list">${t.lines.map(row).join('')}</ul></section>
+  <section class="sec"><h2>Words</h2><ul class="list words">${t.words.map(row).join('')}</ul></section>
+  ${n?`<div class="acts"><a class="back" href="#${n.id}">Next topic: ${esc(n.name)}</a></div>`:''}`;
+}
+$('topic').onclick=e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)};
+
+/* practice: cards you will say show English first; cards you will hear play the Thai first */
+let q=[],cur=null,open=false,total=0,done=0,first=0,missed=new Set(),met=new Set(),teach=false,home='#';
+function begin(cards,back){q=[...cards];total=q.length;done=0;first=0;missed=new Set();met=new Set();home=back;next()}
+function next(){
+  cur=q.shift();open=false;
+  if(!cur){
+    $('prac').innerHTML=`<h1 tabindex="-1">Well done</h1><p class="sub">${first} of ${total} right at the first try.${missed.size?' The others come back tomorrow.':''}</p><div class="acts"><a class="btn go" style="display:inline-flex;align-items:center;text-decoration:none" href="${home}">${home==='#'?'All topics':'Back to the topic'}</a></div>`;
+    $('prac').querySelector('h1').focus({preventScroll:true});return}
+  /* a new card is shown first, then asked a few cards later */
+  teach=!srs.seen(cur)&&!met.has(cur.id);open=teach;
+  card();if(cur.hear||teach)say(cur.th);
+}
+function card(){
+  const c=cur,b=(id,t,go)=>`<button class="btn${go?' go':''}" id="${id}">${t}</button>`;
+  $('prac').innerHTML=`<div class="pbar"><span class="small">${done+1} of ${total}${teach?' · new, say it out loud':''}</span><button class="btn" id="stop">Stop</button></div>
+  <div class="fc">${open?`<p class="th" lang="th">${esc(c.th)}</p><p class="sy">${esc(c.say)}</p><p class="q">${esc(c.en)}</p>${c.words&&c.words.length>1?`<ul class="chips">${c.words.map(w=>`<li><b lang="th">${esc(w.th)}</b><span>${esc(w.say)}</span><small>${esc(w.en)}</small></li>`).join('')}</ul>`:''}`
+    :c.hear?`<p class="small">What does it mean?</p><p class="th" lang="th">${esc(c.th)}</p>`:`<p class="small">Say it in Thai</p><p class="q">${esc(c.en)}</p>`}
+  ${open||c.hear?`<div class="acts" style="margin:0;justify-content:center">${b('hear','Listen')}${b('slow','Slowly')}</div>`:''}</div>
+  ${teach?`<div class="two one">${b('ok','Next',1)}</div>`:open?`<div class="two">${b('no','Not yet')}${b('yes','I knew it',1)}</div>`:`<div class="two one">${b('open','Show the answer',1)}</div>`}`;
+  $('stop').onclick=()=>{location.hash=home};
+  if($('hear')){$('hear').onclick=()=>say(c.th);$('slow').onclick=()=>say(c.th,.5)}
+  if(teach){$('ok').onclick=()=>{met.add(c.id);q.splice(Math.min(3,q.length),0,c);next()};$('ok').focus({preventScroll:true})}
+  else if(open){$('no').onclick=()=>rate(false);$('yes').onclick=()=>rate(true);$('yes').focus({preventScroll:true})}
+  else{$('open').onclick=()=>{open=true;card();say(c.th)};$('open').focus({preventScroll:true})}
+}
+function rate(ok){
+  /* only the first answer counts for the schedule; a missed card returns a few cards later until you know it */
+  if(!missed.has(cur.id)){srs.mark(cur,ok);if(ok)first++;else missed.add(cur.id)}
+  if(ok)done++;else q.splice(Math.min(3,q.length),0,cur);
+  next();
+}
+$('start').onclick=()=>{location.hash='#practise'};
+
+function route(){
+  srs.reload();const h=location.hash.slice(1),m=h.match(/^practise(?:-(\w+))?$/),t=topics.find(x=>x.id===(m?m[1]:h));
+  if(m){show('prac');
+    if(t)begin(t.cards.filter(c=>!srs.known(c)).concat(t.cards.filter(srs.known)).slice(0,15),'#'+t.id);
+    else{const c=srs.today();begin(c.length?c.slice(0,40):all.filter(c=>!srs.seen(c)).slice(0,srs.NEW).concat(all.filter(srs.seen).slice(-8)),'#')}}
+  else if(t){show('topic');drawTopic(t)}
+  else{show('home');drawHome()}
+  scrollTo(0,0);if(h&&!m){const e=document.querySelector('main>section:not([hidden]) h1');if(e)e.focus({preventScroll:true})}
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
