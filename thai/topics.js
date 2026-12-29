@@ -1639,6 +1639,8 @@ const build=([id,name,note,src])=>{
   return{id,name,note,words,lines,cards:[...words,...lines]}};
 const topics=T.map(build),more=build(['more','','',MORE]).lines;
 const basics=BASICS.map(b=>({...build(b),verbs:!!b[4]}));for(const b of basics)more.push(...b.lines);more.push(...build(['more','','',MORE2]).lines);
+/* the A1 goals from a1.js */
+const a1=(window.THAIA1||[]).map(([id,name,goal,note,src])=>({...build([id,name,note,src]),goal}));for(const u of a1)more.push(...u.lines);
 /* parts of the plan */
 let at=0;const parts=PARTS.map(([name,n],i)=>({name,no:i+1,topics:topics.slice(at,at+=n)}));
 /* one card per Thai text, in course order; words and sentences of a topic are mixed so each day has both */
@@ -1648,6 +1650,7 @@ for(const t of topics){const w=[...t.words],l=[...t.lines],n=w.length+l.length;l
 /* everything that can be practised: the course, and basic words that are not in it. Those only come back for review once
    practised, so the seven new cards a day stay with the course */
 const deck=[...all];for(const b of basics)for(const w of b.words)if(!seen.has(w.id)){seen.add(w.id);deck.push(w)}
+for(const u of a1)for(const w of u.cards)if(!seen.has(w.id)){seen.add(w.id);deck.push(w)}
 /* the dictionary for the search: every word on the Thai pages */
 const syn=window.THAISYN||{};
 const verbs=new Set([...VERBS,...basics.filter(b=>b.verbs).flatMap(b=>b.words.map(w=>w.th))]);
@@ -1716,5 +1719,5 @@ const srs={
     save()},
   count:()=>all.filter(srs.known).length
 };
-return{topics,parts,all,more,basics,dict,syn,find,check,asks,srs,missing};
+return{topics,parts,all,more,basics,a1,dict,syn,find,check,asks,srs,missing};
 })();

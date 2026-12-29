@@ -65,6 +65,9 @@ main.wrap{padding-block:32px 72px}
 .grp{margin-top:36px;scroll-margin-top:200px}.grp .small{margin-top:6px;max-width:62ch}.grp .back{margin-top:4px}
 .ans{display:flex;gap:10px;width:100%;max-width:420px}.ans input{flex:1;min-height:52px;font:inherit;font-size:18px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:0 16px}
 .good{color:light-dark(#17693a,#7fdca4);font-weight:700}.exo{margin:4px 0 0}.exo .btn{display:inline-flex;align-items:center;text-decoration:none}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 30px}.tabs a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;font-weight:700;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}.tabs a[aria-current]{color:var(--link);border-color:var(--link)}
+.goals{list-style:none;margin:14px 0 0;padding:0}.goals a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}.goals b{font-size:19px;line-height:1.35}.goals span{color:var(--mute);font-size:15px}.goals .n{text-align:right;white-space:nowrap}.goals .meter{grid-column:1/-1;margin:6px 0 0;height:5px}.goals .done b::after{content:" ✓";color:light-dark(#17693a,#7fdca4)}
+.opts{display:grid;gap:10px;margin-top:14px}.opts button{min-height:60px;padding:10px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-align:left;font-size:18px}.opts b{display:block;font-size:21px;line-height:1.5}.opts button small{color:var(--mute);font-size:15px}.opts .r{border-color:light-dark(#17693a,#7fdca4);box-shadow:inset 0 0 0 2px light-dark(#17693a,#7fdca4)}.opts .w{border-color:light-dark(#b42318,#ff9d8f);box-shadow:inset 0 0 0 2px light-dark(#b42318,#ff9d8f)}.opts button:disabled{cursor:default;color:inherit}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.two .btn{min-height:56px;padding:0 8px}.two.one{grid-template-columns:1fr}
 .msg{min-height:1.6em;font-size:15px;color:var(--mute);margin:10px 0 0}
 </style>
@@ -72,6 +75,7 @@ main.wrap{padding-block:32px 72px}
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>Daybook</a><a class="back" href="index.html#thai">Today's sentence</a></div></header>
 <main class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Thai"><a href="#">Course</a><a href="#a1">A1 level</a><a href="#words">Vocabulary</a></nav>
   <section id="home">
     <h1 tabindex="-1">Everyday Thai</h1>
     <p class="sub">Two topics a week, then talk. Practise every day and the page brings back each card just before you would forget it.</p>
@@ -89,8 +93,8 @@ main.wrap{padding-block:32px 72px}
     </section>
   </section>
   <section id="topic" hidden></section>
+  <section id="a1" hidden></section>
   <section id="words" hidden>
-    <a class="back" href="#">All topics</a>
     <h1 tabindex="-1">Vocabulary</h1>
     <p class="sub">The basic words, the things around you and the verbs. Tap a word to hear it and see it in sentences. The smaller lines under it are synonyms, with when to use them. When you have practised every word in a section, its exercise opens.</p>
     <div class="find">
@@ -104,14 +108,15 @@ main.wrap{padding-block:32px 72px}
   <section id="prac" hidden></section>
   <p class="msg" id="msg" aria-live="polite"></p>
 </main>
-<script src="lib/fresh.js?v=2" defer></script>
+<script src="lib/fresh.js?v=3" defer></script>
 <script src="thai/sentences.js?v=3"></script>
 <script src="thai/synonyms.js?v=2"></script>
-<script src="thai/topics.js?v=5"></script>
+<script src="thai/a1.js?v=1"></script>
+<script src="thai/topics.js?v=6"></script>
 <script src="thai/words.js?v=2"></script>
 <script>
 {
-const {topics,parts,all,basics,dict,syn,find,check,asks,srs}=THAITOPICS,$=id=>document.getElementById(id);
+const {topics,parts,all,basics,a1,dict,syn,find,check,asks,srs}=THAITOPICS,$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
 const S=window.speechSynthesis;if(S)S.getVoices();
@@ -123,7 +128,8 @@ function say(t,rate=.85){
   S.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='th-TH';if(v)u.voice=v;u.rate=rate;S.speak(u);
 }
 THAIWORDS.say=t=>say(t);
-const show=id=>{for(const k of['home','topic','words','prac'])$(k).hidden=k!==id;$('msg').textContent='';if(S)S.cancel()};
+const show=id=>{for(const k of['home','topic','a1','words','prac'])$(k).hidden=k!==id;
+  $('tabs').hidden=!['home','a1','words'].includes(id);[...$('tabs').children].forEach((a,i)=>['home','a1','words'][i]===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('msg').textContent='';if(S)S.cancel()};
 const pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 
 /* a section is complete once every word in it has been practised; then its exercise opens */
@@ -146,14 +152,49 @@ function drawHome(){
 }
 const row=c=>`<li><button class="sayb" data-say="${esc(c.th)}">${ICON}<span><b lang="th">${esc(c.th)}</b><em>${esc(c.say)}</em><span>${esc(c.en)}</span>${c.hear?'<span class="tag">You will hear this</span>':''}</span></button>${c.words?THAIWORDS.html(c.words,c.th):''}</li>`;
 function drawTopic(t){
-  const i=topics.indexOf(t),n=topics[i+1];
-  $('topic').innerHTML=`<a class="back" href="#">All topics</a><h1 tabindex="-1">${esc(t.name)}</h1><p class="note">${esc(t.note)}</p>
-  <div class="acts"><a class="btn go" style="display:inline-flex;align-items:center;text-decoration:none" href="#practise-${t.id}">Practise this topic</a><p>Tap a line to hear it, or a word to see it in other sentences.</p></div>${exo(t)}
+  const g=t.goal?a1:topics,n=g[g.indexOf(t)+1];
+  $('topic').innerHTML=`<a class="back" href="${t.goal?'#a1':'#'}">${t.goal?'All A1 goals':'All topics'}</a><h1 tabindex="-1">${esc(t.name)}</h1>${t.goal?`<p class="sub">${esc(t.goal)}</p>`:''}<p class="note">${esc(t.note)}</p>
+  <div class="acts"><a class="btn go" style="display:inline-flex;align-items:center;text-decoration:none" href="#practise-${t.id}">Practise this ${t.goal?'goal':'topic'}</a><p>Tap a line to hear it, or a word to see it in other sentences.</p></div>${exo(t)}
   <section class="sec"><h2>Sentences</h2><ul class="list">${t.lines.map(row).join('')}</ul></section>
   <section class="sec"><h2>Words</h2><ul class="list words">${t.words.map(row).join('')}</ul></section>
-  ${n?`<div class="acts"><a class="back" href="#${n.id}">Next topic: ${esc(n.name)}</a></div>`:''}`;
+  ${n?`<div class="acts"><a class="back" href="#${n.id}">Next: ${esc(n.name)}</a></div>`:''}`;
 }
 $('topic').onclick=e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)};
+
+/* A1: goals, then a check with 30 questions over all of them */
+const CHECK='thai.a1check',PASS=24,mixed=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const lastCheck=()=>{try{return JSON.parse(localStorage.getItem(CHECK))}catch(e){return null}};
+const a1cards=[...new Map(a1.flatMap(u=>u.cards).map(c=>[c.id,c])).values()];
+function drawA1(){
+  const k=a1cards.filter(srs.known).length,b=lastCheck(),nx=a1.find(u=>u.cards.some(c=>!srs.seen(c)));
+  $('a1').innerHTML=`<h1 tabindex="-1">Reach A1</h1><p class="sub">A1 is the first level of the European scale: you manage simple, everyday talk when the other person speaks slowly and helps. These ${a1.length} goals are built around that. Words you already know from the course count here too.</p>
+  <div class="acts">${nx?`<a class="btn go" style="display:inline-flex;align-items:center;text-decoration:none" href="#practise-${nx.id}">${k||srs.seen(nx.cards[0])?'Continue':'Start'}: ${esc(nx.name)}</a>`:''}</div>
+  <div class="meter" aria-hidden="true"><i style="width:${100*k/a1cards.length}%"></i></div><p class="small">${k} of ${a1cards.length} words and phrases known. One counts once you remember it on two different days.</p>
+  <ul class="goals" style="margin-top:28px">${a1.map(u=>{const n=u.cards.filter(srs.known).length,t=u.cards.length;return`<li><a href="#${u.id}"${n===t?' class="done"':''}><b>${esc(u.goal)}</b><span class="n">${n} of ${t}</span><span>${esc(u.name)}</span><i class="meter" aria-hidden="true"><i style="width:${100*n/t}%"></i></i></a></li>`}).join('')}</ul>
+  <section class="plan"><h2>A1 check</h2><p>30 questions from all goals: listen, read and choose. ${PASS} right is a pass. Take it whenever you like.</p>${b?`<p class="small">Best so far: ${b.best} of 30${b.best>=PASS?', passed':''}.</p>`:''}<div class="acts"><a class="btn${nx?'':' go'}" style="display:inline-flex;align-items:center;text-decoration:none" href="#check">${b?'Take it again':'Take the check'}</a></div>
+  <p class="small" style="margin-top:16px">The check tests what you understand, not how you speak. Say every phrase out loud, and let a teacher or a Thai friend listen to your tones. It is not an official exam.</p></section>`;
+}
+function startCheck(){
+  const L=[...new Map(a1.flatMap(u=>u.lines).map(c=>[c.id,c])).values()],q=[],used=new Set();
+  const clean=c=>c.en.replace(/ *\((Swap|a woman).*?\)/,''),voice=!!S&&S.getVoices().some(v=>/^th\b/i.test(v.lang.replace('_','-')));
+  /* at least one question from every goal, the rest at random */
+  const pool=mixed([...a1.map(u=>mixed(u.lines)[0]),...mixed(L)].filter(c=>!used.has(c.id)&&used.add(c.id)).slice(0,30));
+  const kinds=mixed([...Array(30).keys()].map(i=>i<12?voice?'listen':'read':i<20?'read':'say'));
+  pool.forEach((c,i)=>{const near=a1.find(u=>u.lines.includes(c)).lines,bad=[],en=new Set([clean(c)]);for(const x of[...mixed(near),...mixed(L)]){if(bad.length===3)break;if(!en.has(clean(x))){en.add(clean(x));bad.push(x)}}q.push({c,kind:kinds[i],o:mixed([c,...bad])})});
+  let i=0,good=0;const miss=[];
+  const ask=()=>{const{c,kind,o}=q[i],say3=kind==='say';
+    $('prac').innerHTML=`<div class="pbar"><span class="small">A1 check: ${i+1} of 30</span><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#a1">Stop</a></div>
+    <div class="fc" style="min-height:190px"><p class="small">${kind==='listen'?'What did you hear?':say3?'How do you say this in Thai?':'What does this mean?'}</p>${kind==='listen'?'<div class="acts" style="margin:0;justify-content:center"><button class="btn go" id="hear">Listen</button><button class="btn" id="slow">Slowly</button></div>':say3?`<p class="q">${esc(clean(c))}</p>`:`<p class="th" style="font-size:28px" lang="th">${esc(c.th)}</p><p class="sy">${esc(c.say)}</p>`}</div>
+    <div class="opts">${o.map((x,k)=>`<button data-k="${k}">${say3?`<b lang="th">${esc(x.th)}</b><small>${esc(x.say)}</small>`:esc(clean(x))}</button>`).join('')}</div><div id="after" aria-live="polite"></div>`;
+    if(kind==='listen'){$('hear').onclick=()=>say(c.th);$('slow').onclick=()=>say(c.th,.5);say(c.th)}
+    const B=[...$('prac').querySelectorAll('.opts button')];B.forEach(b=>b.onclick=()=>{const x=o[b.dataset.k],ok=x===c;if(ok)good++;else miss.push(c);B.forEach((z,k)=>{z.disabled=true;if(o[k]===c)z.className='r'});if(!ok)b.className='w';if(kind!=='listen')say(c.th);
+      $('after').innerHTML=`<p class="${ok?'good':'small'}" style="margin:14px 0 0">${ok?'Correct':'Not quite'}</p>${say3?'':`<p style="margin:4px 0 0"><b lang="th">${esc(c.th)}</b> <span class="small">${esc(c.say)}</span></p>`}<div class="two one"><button class="btn go" id="nx">${i<29?'Next':'See the result'}</button></div>`;$('nx').onclick=()=>{i++;i<30?ask():end()};$('nx').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'})});
+    scrollTo(0,0)};
+  const end=()=>{const b=lastCheck(),best=Math.max(good,b?b.best:0),weak=a1.filter(u=>miss.some(c=>u.lines.includes(c)));try{localStorage.setItem(CHECK,JSON.stringify({best,last:good}))}catch(e){}
+    $('prac').innerHTML=`<h1 tabindex="-1">${good>=PASS?'You passed':'Almost there'}</h1><p class="sub">${good} of 30 right. ${good>=PASS?'You understand the A1 phrases on this page. Now make sure you can say them too.':`${PASS} is a pass.`}</p>${weak.length?`<section class="sec"><h2>Practise these goals</h2><div class="grid">${weak.map(u=>`<a class="tp" href="#${u.id}"><b>${esc(u.name)}</b></a>`).join('')}</div></section><section class="sec"><h2>Phrases to look at again</h2><ul class="list">${miss.map(row).join('')}</ul></section>`:''}<div class="acts"><button class="btn go" id="again">Take it again</button><a class="back" href="#a1">Back to the A1 goals</a></div>`;
+    $('again').onclick=startCheck;$('prac').querySelector('h1').focus({preventScroll:true});scrollTo(0,0)};
+  ask();
+}
 
 /* vocabulary: basic words in groups, and a search over every word */
 const syns=th=>syn[th]?`<div class="syn" role="group" aria-label="Synonyms">${syn[th].map(s=>`<button type="button" data-say="${esc(s.th)}"><small>${esc(s.note)}</small><span><b lang="th">${esc(s.th)}</b> ${esc(s.say)}</span></button>`).join('')}</div>`:'';
@@ -178,7 +219,7 @@ function next(){
   cur=q.shift();open=false;
   if(!cur&&ex)return exEnd();
   if(!cur){const n=sec?left(sec):0;
-    $('prac').innerHTML=`<h1 tabindex="-1">Well done</h1><p class="sub">${first} of ${total} right at the first try.${missed.size?' The others come back tomorrow.':''}</p>${sec?n?`<p class="sub">${pl(n,'word')} left in this section, then its exercise opens.</p><div class="acts"><button class="btn go" id="more">Practise the next ones</button></div>`:exo(sec).replace('class="exo"','class="exo acts"'):''}<div class="acts"><a class="btn${sec?'':' go'}" style="display:inline-flex;align-items:center;text-decoration:none" href="${home}">${home==='#'?'All topics':home==='#words'?'Back to the vocabulary':'Back to the topic'}</a></div>`;
+    $('prac').innerHTML=`<h1 tabindex="-1">Well done</h1><p class="sub">${first} of ${total} right at the first try.${missed.size?' The others come back tomorrow.':''}</p>${sec?n?`<p class="sub">${pl(n,'word')} left in this section, then its exercise opens.</p><div class="acts"><button class="btn go" id="more">Practise the next ones</button></div>`:exo(sec).replace('class="exo"','class="exo acts"'):''}<div class="acts"><a class="btn${sec?'':' go'}" style="display:inline-flex;align-items:center;text-decoration:none" href="${home}">${home==='#'?'All topics':sec&&sec.goal?'Back to the goal':home==='#words'?'Back to the vocabulary':'Back to the topic'}</a></div>`;
     if($('more'))$('more').onclick=route;
     $('prac').querySelector('h1').focus({preventScroll:true});return}
   if(ex)return exCard();
@@ -242,23 +283,25 @@ function exRate(ok){
 function exEnd(){
   const b=best(),o=b[sec.id];if(!o||first>=o[0]||o[1]!==total){b[sec.id]=[first,total];try{localStorage.setItem(EX,JSON.stringify(b))}catch(e){}}
   const miss=sec.words.filter(c=>missed.has(c.id));
-  $('prac').innerHTML=`<h1 tabindex="-1">${miss.length?'Exercise done':'All correct'}</h1><p class="sub">${first} of ${total} right at the first try.</p>${miss.length?`<section class="sec"><h2>Look at these again</h2><ul class="list">${miss.map(row).join('')}</ul></section>`:''}<div class="acts"><button class="btn go" id="again">Do it again</button><a class="back" href="${home}">${home==='#words'?'Back to the vocabulary':'Back to the topic'}</a></div>`;
+  $('prac').innerHTML=`<h1 tabindex="-1">${miss.length?'Exercise done':'All correct'}</h1><p class="sub">${first} of ${total} right at the first try.</p>${miss.length?`<section class="sec"><h2>Look at these again</h2><ul class="list">${miss.map(row).join('')}</ul></section>`:''}<div class="acts"><button class="btn go" id="again">Do it again</button><a class="back" href="${home}">${home==='#words'?'Back to the vocabulary':sec.goal?'Back to the goal':'Back to the topic'}</a></div>`;
   $('again').onclick=route;$('prac').querySelector('h1').focus({preventScroll:true});scrollTo(0,0);
 }
 $('prac').addEventListener('click',e=>{const b=e.target.closest('.sayb');if(b)say(b.dataset.say)});
 $('start').onclick=()=>{location.hash='#practise'};
 
 function route(){
-  srs.reload();const h=location.hash.slice(1),m=h.match(/^practise(?:-(\w+))?$/),x=h.match(/^exercise-(\w+)$/),t=topics.find(x=>x.id===(m?m[1]:h)),b=m&&basics.find(x=>x.id===m[1]);
+  srs.reload();const h=location.hash.slice(1),m=h.match(/^practise(?:-(\w+))?$/),x=h.match(/^exercise-(\w+)$/),t=[...topics,...a1].find(x=>x.id===(m?m[1]:h)),b=m&&basics.find(x=>x.id===m[1]);
   /* new first, then not yet known, then known */
   const order=a=>[...a.filter(c=>!srs.seen(c)),...a.filter(c=>srs.seen(c)&&!srs.known(c)),...a.filter(srs.known)];
-  if(x){const s=[...basics,...topics].find(s=>s.id===x[1]);
+  if(x){const s=[...basics,...topics,...a1].find(s=>s.id===x[1]);
     if(!s||left(s)){location.replace(s?'#practise-'+s.id:'#');return}
     show('prac');exercise(s)}
   else if(m){show('prac');
     if(b)begin(order(b.words).slice(0,12),'#words',b);
     else if(t)begin(order(t.cards).slice(0,15),'#'+t.id,t);
     else{const c=srs.today();begin(c.length?c.slice(0,40):all.filter(c=>!srs.seen(c)).slice(0,srs.NEW).concat(all.filter(srs.seen).slice(-8)),'#')}}
+  else if(h==='check'){show('prac');startCheck()}
+  else if(h==='a1'){show('a1');drawA1()}
   else if(h==='words'){show('words');drawWords()}
   else if(t){show('topic');drawTopic(t)}
   else{show('home');drawHome()}
