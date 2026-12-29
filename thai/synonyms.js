@@ -147,4 +147,13 @@ window.THAISYN=Object.fromEntries(`
 ลอง|ทดลอง,thót-lawng,to test
 เปลี่ยน|แลก,lâek,to swap
 ตาย|เสียชีวิต,sǐa-chii-wít,to pass away, polite|เสีย,sǐa,softer, in speech
+ผนัง|กำแพง,gam-phaeng,a wall outside, around a garden
+ห้องนั่งเล่น|ห้องรับแขก,hâwng-ráp-khàek,for receiving guests
+ที่นอน|ฟูก,fûuk,a thin one, on the floor
+รถยนต์|รถ,rót,the usual word in speech
+ทีวี|โทรทัศน์,thoo-rá-thát,formal, written
+คอมพิวเตอร์|คอม,khawm,short, casual
+แว่นตา|แว่น,wâen,short, casual
+ร้าน|ร้านค้า,ráan-kháa,a shop that sells goods
+ตึก|อาคาร,aa-khaan,formal, on signs
 `.trim().split('\n').map(l=>{const[w,...r]=l.split('|');return[w,r.map(x=>{const[th,say,...n]=x.split(',');return{th,say,note:n.join(',').trim()}})]}));

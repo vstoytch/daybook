@@ -1184,6 +1184,206 @@ const BASICS=[
 อ๋อ _ เข้าใจ แล้ว ครับ|Oh, now I understand.
 เอ๊ะ _ กุญแจ อยู่ ไหน|Huh, where's the key?
 จริงเหรอ ครับ _ ดีใจ ด้วย นะ ครับ|Really? I'm happy for you!`],
+['hhouse','The house','To ask if a place has something, say mii … mái: mii rá-biang mái, “is there a balcony?”',`
+บ้าน
+ประตู|bprà-dtuu|door
+หน้าต่าง|nâa-dtàang|window
+ห้อง
+ห้องนอน
+ห้องครัว
+ห้องนั่งเล่น|hâwng-nâng-lên|living room
+ห้องน้ำ
+ผนัง|phà-nǎng|wall
+พื้น|phúuen|floor
+เพดาน|phee-daan|ceiling
+หลังคา|lǎng-khaa|roof
+บันได|ban-dai|stairs, ladder
+ระเบียง|rá-biang|balcony
+สวน|sǔan|garden
+รั้ว|rúa|fence
+ที่จอดรถ|thîi-jàwt-rót|parking space
+กุญแจ
+~ล็อก|láwk|to lock
+~เปียก|bpìak|wet
+~สูง|sǔung|high, tall
+~สีแดง|sǐi-daeng|red
+ตอนนี้ ผม อยู่ บ้าน ครับ|I'm at home now.
+ปิด ประตู ด้วย ครับ|Please close the door.
+ล็อก ประตู หรือ ยัง ครับ|Have you locked the door yet?
+ขอ เปิด หน้าต่าง หน่อย ครับ|May I open the window?
+ห้องครัว อยู่ ข้างๆ ห้องนั่งเล่น ครับ|The kitchen is next to the living room.
+ผนัง สีขาว สวย ดี ครับ|White walls look nice.
+ระวัง พื้น เปียก ครับ|Careful, the floor is wet.
+เพดาน สูง มาก ครับ|The ceiling is very high.
+หลังคา บ้าน สีแดง ครับ|The roof of the house is red.
+บันได อยู่ ทาง ซ้าย ครับ|The stairs are on the left.
+ห้อง มี ระเบียง ไหม ครับ|Does the room have a balcony?
+สวน ของ บ้าน นี้ สวย ครับ|The garden of this house is beautiful.
+หมา อยู่ หลัง=behind รั้ว ครับ|The dog is behind the fence.
+มี ที่จอดรถ ไหม ครับ|Is there a parking space?`],
+['hfurn','Furniture and bedroom','Tables and chairs are counted with dtua, the same word as for animals: gâo-îi sǎwng dtua, “two chairs”.',`
+เตียง
+ที่นอน|thîi-nawn|mattress
+หมอน
+ผ้าห่ม|phâa-hòm|blanket
+ผ้าปูที่นอน|phâa-bpuu-thîi-nawn|bed sheet
+โต๊ะ
+เก้าอี้|gâo-îi|chair
+โซฟา|soo-faa|sofa
+ตู้เสื้อผ้า|dtûu-sûea-phâa|wardrobe
+ลิ้นชัก|lín-chák|drawer
+ชั้นวางของ|chán-waang-khǎwng|shelf
+กระจก|grà-jòk|mirror
+โคมไฟ|khoom-fai|lamp
+ผ้าม่าน|phâa-mâan|curtain
+พรม|phrom|carpet
+นาฬิกา|naa-lí-gaa|clock, watch
+พัดลม
+แอร์
+~นุ่ม|nûm|soft
+~นอน|nawn|to sleep, lie down
+~แข็ง|khǎeng|hard
+~ผืน|phǔuen|(counts cloths)
+เตียง นี้ นุ่ม มาก ครับ|This bed is very soft.
+ที่นอน แข็ง ไป=too ครับ|The mattress is too hard.
+ขอ หมอน อีก ใบ=(counts_pillows) ครับ|One more pillow, please.
+ขอ ผ้าห่ม อีก ผืน ครับ|One more blanket, please.
+ช่วย เปลี่ยน ผ้าปูที่นอน หน่อย ครับ|Please change the bed sheets.
+โต๊ะ ตัว=(counts_furniture) นี้ เท่าไร ครับ|How much is this table?
+เก้าอี้ ตัว=(counts_furniture) นี้ ว่าง ไหม ครับ|Is this chair free?
+เขา นอน บน โซฟา ครับ|He is lying on the sofa.
+เสื้อ อยู่ ใน ตู้เสื้อผ้า ครับ|The shirt is in the wardrobe.
+กุญแจ อยู่ ใน ลิ้นชัก ครับ|The key is in the drawer.
+แก้ว อยู่ บน ชั้นวางของ ครับ|The glass is on the shelf.
+ห้องน้ำ ไม่ มี กระจก ครับ|The bathroom has no mirror.
+ช่วย เปิด=turn_on โคมไฟ หน่อย ครับ|Please turn on the lamp.
+ผม ปิด ผ้าม่าน ก่อน นอน ครับ|I close the curtains before going to bed.
+พรม สีแดง สวย มาก ครับ|The red carpet is very beautiful.
+นาฬิกา เสีย ครับ|The clock is broken.
+ห้อง นี้ มี พัดลม ครับ|This room has a fan.`],
+['hkitch','Kitchen and utensils','Thais eat with a spoon in the right hand and a fork in the left. Chopsticks are mostly for noodles.',`
+ช้อน
+ส้อม
+มีด|mîit|knife
+ตะเกียบ
+จาน
+ชาม|chaam|bowl
+ถ้วย|thûai|cup
+แก้ว
+ขวด
+หม้อ|mâw|pot
+กระทะ|grà-thá|pan, wok
+กาน้ำ|gaa-náam|kettle
+เขียง|khǐang|chopping board
+ที่เปิดขวด|thîi-bpòet-khùat|bottle opener
+เตา|dtao|stove
+ตู้เย็น|dtûu-yen|fridge
+หม้อหุงข้าว|mâw-hǔng-khâao|rice cooker
+ไมโครเวฟ|mai-khroo-wêep|microwave
+~คม|khom|sharp
+~แตก|dtàek|broken (glass, plates)
+~หั่น|hàn|to slice
+~ล้าง|láang|to wash
+มีด นี้ คม มาก ครับ|This knife is very sharp.
+ขอ ชาม อีก ใบ=(counts_bowls) ครับ|One more bowl, please.
+ขอ กาแฟ หนึ่ง ถ้วย ครับ|One cup of coffee, please.
+จาน แตก แล้ว ครับ|The plate is broken.
+หม้อ ร้อน มาก ครับ|The pot is very hot.
+ช่วย ล้าง กระทะ ด้วย ครับ|Please wash the pan too.
+กาน้ำ อยู่ ที่ไหน ครับ|Where is the kettle?
+ผม หั่น ผัก บน เขียง ครับ|I slice the vegetables on the chopping board.
+มี ที่เปิดขวด ไหม ครับ|Do you have a bottle opener?
+ปิด=turn_off เตา หรือ ยัง ครับ|Have you turned off the stove yet?
+เบียร์ อยู่ ใน ตู้เย็น ครับ|The beer is in the fridge.
+หม้อหุงข้าว นี้ ใช้ ยังไง ครับ|How do you use this rice cooker?
+ใส่ ใน ไมโครเวฟ สอง นาที ครับ|Put it in the microwave for two minutes.`],
+['hbath','Bathroom and cleaning','If something runs out, name it and add mòt láeo: sà-bùu mòt láeo, “the soap has run out”.',`
+สบู่|sà-bùu|soap
+แชมพู|chaem-phuu|shampoo
+แปรงสีฟัน|bpraeng-sǐi-fan|toothbrush
+ยาสีฟัน|yaa-sǐi-fan|toothpaste
+ผ้าเช็ดตัว
+ทิชชู่|thít-chûu|tissue, toilet paper
+หวี|wǐi|comb
+ฝักบัว|fàk-bua|shower head
+ก๊อกน้ำ|gáwk-náam|tap
+ไม้กวาด|máai-gwàat|broom
+ถังขยะ|thǎng-khà-yà|bin
+เครื่องซักผ้า|khrûeang-sák-phâa|washing machine
+~สะอาด|sà-àat|clean
+สบู่ หมด แล้ว ครับ|The soap has run out.
+ผม อยาก ซื้อ แชมพู ครับ|I'd like to buy shampoo.
+ผม ลืม แปรงสีฟัน ครับ|I forgot my toothbrush.
+ยาสีฟัน อยู่ ที่ไหน ครับ|Where is the toothpaste?
+ขอ ผ้าเช็ดตัว สะอาด ครับ|A clean towel, please.
+ขอ ทิชชู่ หน่อย ครับ|Some tissue, please.
+หวี นี้ ของ ใคร ครับ|Whose comb is this?
+ฝักบัว ไม่ มี น้ำ ร้อน ครับ|The shower has no hot water.
+ช่วย ปิด=turn_off ก๊อกน้ำ ด้วย ครับ|Please turn off the tap too.
+ไม้กวาด อยู่ หลัง=behind ประตู ครับ|The broom is behind the door.
+ทิ้ง ขยะ ใน ถังขยะ ครับ|Throw the rubbish in the bin.
+เครื่องซักผ้า เสีย ครับ|The washing machine is broken.`],
+['hthings','Things you use every day','No plural: nǎng-sǔue is “book” and “books”. To count, add the number and a counting word: nǎng-sǔue sǎwng lêm, “two books”.',`
+โทรศัพท์
+มือถือ|muue-thǔue|mobile phone
+สายชาร์จ
+คอมพิวเตอร์|khawm-phíu-dtôe|computer
+ทีวี|thii-wii|TV
+รีโมต|rii-mòot|remote control
+ปลั๊กไฟ|bplák-fai|socket, plug
+ไฟ|fai|light, fire
+กระเป๋า
+กระเป๋าสตางค์|grà-bpǎo-sà-dtaang|wallet
+ถุง
+กล่อง|glàwng|box
+ร่ม
+แว่นตา|wâen-dtaa|glasses
+หนังสือ|nǎng-sǔue|book
+ปากกา|bpàak-gaa|pen
+กระดาษ|grà-dàat|paper
+กรรไกร|gan-grai|scissors
+~เล่ม|lêm|(counts books)
+~แผ่น|phàen|sheet
+มือถือ ของ ผม แบต หมด ครับ|My phone's battery is dead.
+คอมพิวเตอร์ ของ ผม เสีย ครับ|My computer is broken.
+เขา ดู ทีวี ทุก วัน ครับ|He watches TV every day.
+รีโมต อยู่ ใต้ โซฟา ครับ|The remote control is under the sofa.
+ปลั๊กไฟ อยู่ ตรงไหน ครับ|Where is the socket?
+ช่วย ปิด=turn_off ไฟ ด้วย ครับ|Please turn off the light.
+กระเป๋าสตางค์ ของ ผม หาย ครับ|My wallet is missing.
+ใส่ ใน กล่อง นี้ ครับ|Put it in this box.
+อย่า ลืม ร่ม นะ ครับ|Don't forget the umbrella.
+แว่นตา อยู่ บน โต๊ะ ครับ|The glasses are on the table.
+หนังสือ เล่ม นี้ สนุก ครับ|This book is fun.
+ขอ ยืม ปากกา หน่อย ครับ|May I borrow a pen?
+ขอ กระดาษ หนึ่ง แผ่น ครับ|One sheet of paper, please.
+มี กรรไกร ไหม ครับ|Do you have scissors?`],
+['hstreet','Car, street and town','In everyday speech rót alone means “car”. Cars, motorbikes and bicycles are all counted with khan.',`
+รถ
+รถยนต์|rót-yon|car
+มอเตอร์ไซค์
+จักรยาน|jàk-grà-yaan|bicycle
+รถเมล์
+รถบรรทุก|rót-ban-thúk|truck
+ยางรถ|yaang-rót|tyre
+ถนน
+ป้าย|bpâai|sign
+ไฟแดง
+ปั๊มน้ำมัน|bpám-nám-man|petrol station
+ตึก|dtùek|building
+ร้าน|ráan|shop
+ต้นไม้|dtôn-máai|tree
+~ขี่|khìi|to ride
+~แบน|baen|flat
+รถยนต์ คัน นี้ ใหม่ ครับ|This car is new.
+ผม ขี่ จักรยาน ไป ทำงาน ครับ|I ride a bicycle to work.
+ระวัง รถบรรทุก ครับ|Watch out for the truck.
+ยางรถ แบน ครับ|The tyre is flat.
+ป้าย นี้ แปลว่า อะไร ครับ|What does this sign mean?
+ปั๊มน้ำมัน อยู่ ไกล ไหม ครับ|Is the petrol station far?
+ตึก นี้ มี ลิฟต์ ไหม ครับ|Does this building have a lift?
+ร้าน เปิด กี่ โมง ครับ|What time does the shop open?
+จอด ใต้ ต้นไม้ ได้ ไหม ครับ|Can I park under the tree?`],
 ['vbe','Verbs: be, have, go, do','Thai verbs never change: bpai is go, goes, went and gone. Time words do the rest.',`
 เป็น
 อยู่
@@ -1421,7 +1621,7 @@ const MORE2=`
 เขา มา ทันที ครับ|He came immediately.`;
 const VERBS='เชิญ แต่งงาน สั่ง แนะนำ กลับบ้าน กลับรถ โอน แลกเงิน สแกน ซักผ้า รีดผ้า ทำความสะอาด ซ่อม โทร เจ็บ ไอ ระวัง ขโมย หาย ซ้อม ต่อย เตะ พัก ว่ายน้ำ ดำน้ำ จอง กลัว คิดถึง เต้น ชวน สมัครงาน ไหว้ ทำบุญ ต่อวีซ่า หมดอายุ รายงานตัว คิดว่า เห็นด้วย เล่า เดินทาง ออกกำลังกาย รีบ เช่า รวม เข้าอยู่ ไหล เพิ่ม ทิ้ง ชาร์จ กัด เกิด ติดต่อ หายใจ พัน เช็คเอาท์ ฝาก รู้สึก ห่วง เลี้ยง ลา เลิก กรอก เซ็น ถ่าย ถ่ายรูป เที่ยว จอด เลี้ยว ลด เสีย ปวดหัว แพ้ แปลว่า เรียก เข้าใจ ขอ ตก แก้ ปวด'.split(' ');
 /* More English words that should find a Thai word in the search */
-const ALSO={'ดู':'see','เจอ':'see','เห็น':'look watch','พูด':'say talk tell','บอก':'say','คุย':'speak','เอา':'get bring','ได้':'get may could able','หา':'search find visit','อยู่':'live stay is am are located','เป็น':'is am are was were become','มี':'has own exist','ทำ':'make','กลับ':'come go','ซ้อม':'practise practice','ฝึก':'practice train','เรียน':'learn','โทร':'phone ring','นอน':'bed','ถึง':'reach until to','ใส่':'wear add','เที่ยว':'visit trip','เริ่ม':'begin','หยุด':'quit','ปิด':'shut','ส่ง':'mail','จ่าย':'spend','เลือก':'pick','ถือ':'carry','วาง':'place','แต่งงาน':'marry','พา':'bring lead','ขอ':'ask request','ต้อง':'have need should','อยาก':'would','ใช้':'need','ของ':'my mine your his her their our belong','กับ':'together','ด้วย':'also','แล้ว':'then','ก่อน':'until ago','ตอน':'while','มัน':'its','รับ':'get pick accept','กิน':'have','ออก':'exit out go','ขึ้น':'get on up','ลง':'get off down','พัก':'relax stay break','ช่วย':'please','จำ':'forget','เสีย':'break','แก้':'repair','ซ่อม':'fix','เจ็บ':'pain','ห่วง':'care','ดูแล':'care','ยังไง':'what way','ทุกคน':'everybody all','พวกเขา':'their','เธอ':'hers','เขา':'his hers'};
+const ALSO={'รถ':'car cars','ก๊อกน้ำ':'faucet','ถังขยะ':'trash garbage dustbin','ตู้เย็น':'refrigerator','รถบรรทุก':'lorry','มือถือ':'cell cellphone smartphone','เตียง':'beds','แว่นตา':'spectacles','ปั๊มน้ำมัน':'gas fuel','ทิชชู่':'napkin','เตา':'cooker','รถยนต์':'cars','ปลั๊กไฟ':'outlet','บันได':'steps','โซฟา':'couch','ผ้าม่าน':'curtains','ยางรถ':'tire','จักรยาน':'bike','ดู':'see','เจอ':'see','เห็น':'look watch','พูด':'say talk tell','บอก':'say','คุย':'speak','เอา':'get bring','ได้':'get may could able','หา':'search find visit','อยู่':'live stay is am are located','เป็น':'is am are was were become','มี':'has own exist','ทำ':'make','กลับ':'come go','ซ้อม':'practise practice','ฝึก':'practice train','เรียน':'learn','โทร':'phone ring','นอน':'bed','ถึง':'reach until to','ใส่':'wear add','เที่ยว':'visit trip','เริ่ม':'begin','หยุด':'quit','ปิด':'shut','ส่ง':'mail','จ่าย':'spend','เลือก':'pick','ถือ':'carry','วาง':'place','แต่งงาน':'marry','พา':'bring lead','ขอ':'ask request','ต้อง':'have need should','อยาก':'would','ใช้':'need','ของ':'my mine your his her their our belong','กับ':'together','ด้วย':'also','แล้ว':'then','ก่อน':'until ago','ตอน':'while','มัน':'its','รับ':'get pick accept','กิน':'have','ออก':'exit out go','ขึ้น':'get on up','ลง':'get off down','พัก':'relax stay break','ช่วย':'please','จำ':'forget','เสีย':'break','แก้':'repair','ซ่อม':'fix','เจ็บ':'pain','ห่วง':'care','ดูแล':'care','ยังไง':'what way','ทุกคน':'everybody all','พวกเขา':'their','เธอ':'hers','เขา':'his hers'};
 const D={...window.THAI.WORDS},missing=[];
 const build=([id,name,note,src])=>{
   const words=[],lines=[];
