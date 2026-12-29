@@ -9,6 +9,7 @@ No server, no build step: GitHub Pages serves the files as they are.
 - `thai.html`, `thai/topics.js`: Thai for daily life, 26 topics with words and sentences, and a daily practice that repeats cards after 1, 3, 7, 16, 35 and 80 days. Progress stays on the device. Add a card with one line in `topics.js`.
 - `thai.html#words`: basic vocabulary in groups (small words, everyday things such as house, kitchen and car, verbs) and a search over every word, with a verbs filter. Words are in `BASICS` in `topics.js`.
 - `thai.html#a1`, `thai/a1.js`: the A1 tab, 16 “I can” goals with words and phrases, and `#check`, 30 questions over all of them (24 is a pass, best score kept on the device). Same line format as `topics.js`, which builds it.
+- Practice shows the English and asks for the Thai in Latin letters, typed or built from word blocks. `compare` in `topics.js` decides what is right: it ignores tones and accepts common other spellings.
 - `thai.html#exercise-<section>`: a mixed Thai and English exercise, open once every word of that section or topic has been practised. Answers are said or typed; `check` in `topics.js` decides what is right.
 - `thai/synonyms.js`: the synonyms under each vocabulary word, with when to use them; the search finds them too. One line per word.
 - `thai/words.js`: the word by word under each Thai sentence; tapping a word lists the other sentences that use it, found automatically.

@@ -68,6 +68,8 @@ main.wrap{padding-block:32px 72px}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 30px}.tabs a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;font-weight:700;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}.tabs a[aria-current]{color:var(--link);border-color:var(--link)}
 .goals{list-style:none;margin:14px 0 0;padding:0}.goals a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}.goals b{font-size:19px;line-height:1.35}.goals span{color:var(--mute);font-size:15px}.goals .n{text-align:right;white-space:nowrap}.goals .meter{grid-column:1/-1;margin:6px 0 0;height:5px}.goals .done b::after{content:" ✓";color:light-dark(#17693a,#7fdca4)}
 .opts{display:grid;gap:10px;margin-top:14px}.opts button{min-height:60px;padding:10px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-align:left;font-size:18px}.opts b{display:block;font-size:21px;line-height:1.5}.opts button small{color:var(--mute);font-size:15px}.opts .r{border-color:light-dark(#17693a,#7fdca4);box-shadow:inset 0 0 0 2px light-dark(#17693a,#7fdca4)}.opts .w{border-color:light-dark(#b42318,#ff9d8f);box-shadow:inset 0 0 0 2px light-dark(#b42318,#ff9d8f)}.opts button:disabled{cursor:default;color:inherit}
+.blk{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.blk button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px}.blk button[aria-pressed=true]{opacity:.35}
+.lnk{min-height:44px;border:0;background:none;color:var(--link);font-weight:600}.cmp{font-size:20px;line-height:1.7}.cmp span{margin:0 4px}.cmp .y{color:light-dark(#17693a,#7fdca4)}.cmp .x{color:light-dark(#b42318,#ff9d8f);text-decoration:underline;text-underline-offset:5px;font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.two .btn{min-height:56px;padding:0 8px}.two.one{grid-template-columns:1fr}
 .msg{min-height:1.6em;font-size:15px;color:var(--mute);margin:10px 0 0}
 </style>
@@ -112,11 +114,11 @@ main.wrap{padding-block:32px 72px}
 <script src="thai/sentences.js?v=3"></script>
 <script src="thai/synonyms.js?v=2"></script>
 <script src="thai/a1.js?v=1"></script>
-<script src="thai/topics.js?v=6"></script>
+<script src="thai/topics.js?v=7"></script>
 <script src="thai/words.js?v=2"></script>
 <script>
 {
-const {topics,parts,all,basics,a1,dict,syn,find,check,asks,srs}=THAITOPICS,$=id=>document.getElementById(id);
+const {topics,parts,all,basics,a1,dict,syn,find,check,compare,asks,srs}=THAITOPICS,$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
 const S=window.speechSynthesis;if(S)S.getVoices();
@@ -212,11 +214,13 @@ $('q').oninput=drawWords;$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()
 $('fa').onclick=()=>{only=false;drawWords()};$('fv').onclick=()=>{only=true;drawWords()};
 $('groups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)$('g-'+b.dataset.g).scrollIntoView()});
 
-/* practice: cards you will say show English first; cards you will hear play the Thai first */
+/* practice: cards you will say show English first, and you type the Thai in Latin letters or build it from word blocks;
+   cards you will hear play the Thai first */
+const BL='thai.blocks';let blocks=false,said=null;try{blocks=localStorage.getItem(BL)==='1'}catch(e){}
 let q=[],cur=null,open=false,total=0,done=0,first=0,missed=new Set(),met=new Set(),teach=false,home='#',sec=null,ex=false,typed=false;
 function begin(cards,back,s=null,e=false){sec=s;ex=e;typed=false;q=[...cards];total=q.length;done=0;first=0;missed=new Set();met=new Set();home=back;next()}
 function next(){
-  cur=q.shift();open=false;
+  cur=q.shift();open=false;said=null;
   if(!cur&&ex)return exEnd();
   if(!cur){const n=sec?left(sec):0;
     $('prac').innerHTML=`<h1 tabindex="-1">Well done</h1><p class="sub">${first} of ${total} right at the first try.${missed.size?' The others come back tomorrow.':''}</p>${sec?n?`<p class="sub">${pl(n,'word')} left in this section, then its exercise opens.</p><div class="acts"><button class="btn go" id="more">Practise the next ones</button></div>`:exo(sec).replace('class="exo"','class="exo acts"'):''}<div class="acts"><a class="btn${sec?'':' go'}" style="display:inline-flex;align-items:center;text-decoration:none" href="${home}">${home==='#'?'All topics':sec&&sec.goal?'Back to the goal':home==='#words'?'Back to the vocabulary':'Back to the topic'}</a></div>`;
@@ -229,17 +233,40 @@ function next(){
 }
 function card(){
   const c=cur,b=(id,t,go)=>`<button class="btn${go?' go':''}" id="${id}">${t}</button>`;
+  if(!open&&!c.hear)return typeCard(c);
+  const verdict=said?`<p class="${said.r.ok?'good':'small'}" role="status">${said.r.ok?said.r.exact?'Correct':'Correct. This is how it is written here:':`You wrote “${esc(said.t)}”`}</p>${said.r.ok||c.words===undefined?'':`<p class="cmp">${said.r.words.map(w=>`<span class="${w.ok?'y':'x'}">${esc(w.say)}</span>`).join(' ')}</p><p class="small">Underlined: missing or different.</p>`}`:'';
   $('prac').innerHTML=`<div class="pbar"><span class="small">${done+1} of ${total}${teach?' · new, say it out loud':''}</span><button class="btn" id="stop">Stop</button></div>
-  <div class="fc">${open?`<p class="th" lang="th">${esc(c.th)}</p><p class="sy">${esc(c.say)}</p><p class="q">${esc(c.en)}</p>${c.words&&c.words.length>1?THAIWORDS.html(c.words,c.th):''}`
-    :c.hear?`<p class="small">What does it mean?</p><p class="th" lang="th">${esc(c.th)}</p>`:`<p class="small">Say it in Thai</p><p class="q">${esc(c.en)}</p>`}
+  <div class="fc">${verdict}${open?`<p class="th" lang="th">${esc(c.th)}</p><p class="sy">${esc(c.say)}</p><p class="q">${esc(c.en)}</p>${c.words&&c.words.length>1?THAIWORDS.html(c.words,c.th):''}`
+    :`<p class="small">What does it mean?</p><p class="th" lang="th">${esc(c.th)}</p>`}
   ${open||c.hear?`<div class="acts" style="margin:0;justify-content:center">${b('hear','Listen')}${b('slow','Slowly')}</div>`:''}</div>
-  ${teach?`<div class="two one">${b('ok','Next',1)}</div>`:open?`<div class="two">${b('no','Not yet')}${b('yes','I knew it',1)}</div>`:`<div class="two one">${b('open','Show the answer',1)}</div>`}`;
+  ${teach?`<div class="two one">${b('ok','Next',1)}</div>`:open&&said&&said.r.ok?`<div class="two one">${b('yes','Next',1)}</div>`:open?`<div class="two">${b('no','Not yet',said)}${b('yes',said?'I was right':'I knew it',!said)}</div>`:`<div class="two one">${b('open','Show the answer',1)}</div>`}`;
   $('stop').onclick=()=>{location.hash=home};
   if($('hear')){$('hear').onclick=()=>say(c.th);$('slow').onclick=()=>say(c.th,.5)}
   if(teach){$('ok').onclick=()=>{met.add(c.id);q.splice(Math.min(3,q.length),0,c);next()};$('ok').focus({preventScroll:true})}
-  else if(open){$('no').onclick=()=>rate(false);$('yes').onclick=()=>rate(true);$('yes').focus({preventScroll:true})}
+  else if(open){if($('no'))$('no').onclick=()=>rate(false);$('yes').onclick=()=>rate(true);$(said&&!said.r.ok?'no':'yes').focus({preventScroll:true})}
   else{$('open').onclick=()=>{open=true;card();say(c.th)};$('open').focus({preventScroll:true})}
 }
+function typeCard(c){
+  const W=c.words&&c.words.length>1?c.words.filter(w=>w.th!=='ครับ'&&w.th!=='ค่ะ'):null;let picked=[];
+  /* blocks: the words of the phrase and three others, in mixed order */
+  const tiles=W?mixed([...W.map(w=>w.say),...mixed(dict).filter(d=>!W.some(w=>w.say===d.say)&&d.say.length<12).slice(0,3).map(d=>d.say)]):[];
+  $('prac').innerHTML=`<div class="pbar"><span class="small">${done+1} of ${total}</span><button class="btn" id="stop">Stop</button></div>
+  <div class="fc"><p class="small">Write it in Thai, with Latin letters</p><p class="q">${esc(c.en)}</p>
+  <form class="ans" id="af"><input id="an" aria-label="The Thai, in Latin letters" placeholder="Type here" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"><button class="btn go">Check</button></form>
+  ${W?`<div class="blk" id="bl" role="group" aria-label="Word blocks"${blocks?'':' hidden'}>${tiles.map((t,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${esc(t)}</button>`).join('')}</div><button type="button" class="lnk" id="bt" aria-expanded="${blocks}">${blocks?'Hide the word blocks':'Help me with word blocks'}</button>`:''}
+  <p class="small">No tone marks needed.${W?' You can leave out khráp.':''}</p></div><div class="two one"><button class="btn" id="open">Show the answer</button></div>`;
+  $('stop').onclick=()=>{location.hash=home};const an=$('an');
+  $('af').onsubmit=e=>{e.preventDefault();const t=an.value.trim();if(!t)return;said={t,r:best2(c,t)};open=true;card();say(c.th)};
+  $('open').onclick=()=>{open=true;card();say(c.th)};
+  if(W){const draw=()=>{an.value=picked.map(i=>tiles[i]).join(' ');for(const b of $('bl').children)b.setAttribute('aria-pressed',picked.includes(+b.dataset.i))};
+    $('bl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;picked=picked.includes(i)?picked.filter(x=>x!==i):[...picked,i];draw()};
+    an.oninput=()=>{picked=[];for(const b of $('bl').children)b.setAttribute('aria-pressed',false)};
+    $('bt').onclick=()=>{blocks=!blocks;try{localStorage.setItem(BL,blocks?'1':'0')}catch(e){}$('bl').hidden=!blocks;$('bt').setAttribute('aria-expanded',blocks);$('bt').textContent=blocks?'Hide the word blocks':'Help me with word blocks'}}
+  if(!blocks||!W)an.focus({preventScroll:true});
+}
+/* another phrase with the same English is right too */
+const lines=[...topics,...a1].flatMap(t=>t.lines);
+function best2(c,t){const r=compare(c,t);if(r.ok)return r;for(const x of lines)if(x!==c&&x.en===c.en){const y=compare(x,t);if(y.ok)return{...y,exact:false}}return r}
 function rate(ok){
   /* only the first answer counts for the schedule; a missed card returns a few cards later until you know it */
   if(!missed.has(cur.id)){srs.mark(cur,ok);if(ok)first++;else missed.add(cur.id)}

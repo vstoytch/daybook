@@ -1696,6 +1696,29 @@ function check(c,text,toThai){
   const raw=text.trim(),a=sound(raw),same=[d.th,...(syn[d.th]||[]).map(x=>x.th),...dict.filter(x=>gloss(x.en).some(m=>gloss(c.en).includes(m))).map(x=>x.th)];
   if(/[\u0E00-\u0E7F]/.test(raw))return same.includes(raw.replace(/\s/g,''));
   return!!a&&[d.say,...(syn[d.th]||[]).map(x=>x.say),...same.map(t=>byTh.get(t)).filter(Boolean).map(x=>x.say)].some(x=>sound(x)===a)}
+/* practice: a phrase typed in Latin letters. Tones, spaces and hyphens never matter. Each word becomes a pattern of the spellings
+   people use for its sounds: k for g or kh, p for bp or ph, o for aw, eu for ue, dee for dii. It keeps apart what changes the word:
+   gai (chicken) is not khai (egg). khrap may be left out, so may a first "I", and chan and kha are fine.
+   Gives {ok, exact, words:[{say, ok}]} so the page can show which words were missing */
+const SP=[['iao','(?:i+a+o|i+[eo]?w|ie?ow|eaw)'],['a+eo','(?:a+e+[ow]w?|e+[ow]w?)'],['aeo','(?:a+e+[ow]w?|e+[ow]w?)'],['eo','e+o?w?'],['a+o','a+[ou]w?'],['a+i','(?:a+[iy]+|e?i)'],['a+w','(?:a+w|o+r?|a+u)'],
+  ['u+e','(?:u+e*|e+u+)'],['ae','(?:a+e+|e+)'],['oe','(?:o+e*r?|e+[ru]?|u+r)'],['a+','a+'],['i+','(?:i+|e{2,}|y)'],['e+','(?:e+|a+y)'],['u+','(?:u+|o{2,})'],['o+','(?:o+h?|o+w)'],
+  ['bp','(?:bp|p|b)'],['ph','ph?'],['dt','(?:dt|t|td)'],['th','th?'],['kh','kh?'],['ng','ng'],['ch','(?:ch?|sh)'],['g','[gk]'],['j','(?:j|dj)'],['p','[pb]'],['t','[td]'],['k','[kg]'],['y','[yi]'],['w','[wvuo]'],['r','r'],['[a-z]','']].map(([k,v])=>[new RegExp('^'+k),v]);
+const latin=x=>plain(x).replace(/[^a-z]/g,''),pats=new Map();
+const pat=say=>{if(!pats.has(say)){let r=latin(say),o='';while(r)for(const[k,v]of SP){const m=r.match(k);if(m){o+=v||m[0];r=r.slice(m[0].length);break}}pats.set(say,o)}return pats.get(say)};
+const polite=w=>w.th==='ครับ'||w.th==='ค่ะ',wordPat=(w,many)=>many&&polite(w)?'(?:kh?r?[au]+[pb]|kh?a+)?':many&&w.th==='ผม'&&w.say==='phǒm'&&w.en!=='hair'?'(?:'+pat(w.say)+'|(?:di)?ch[ao]+n)':pat(w.say);
+function compare(c,text){
+  const raw=text.trim(),W=c.words&&c.words.length>1?c.words:[{th:c.th,say:c.say}],many=W.length>1,need=many?W.filter(w=>!polite(w)):W;
+  if(/[\u0E00-\u0E7F]/.test(raw)){const t=s=>s.replace(/\s|ครับ|ค่ะ/g,''),ok=many?t(raw)===t(c.th):check(c,raw,true);return{ok,exact:ok,words:need.map(w=>({say:w.say,ok:raw.includes(w.th)}))}}
+  if(!many&&check(c,raw,true))return{ok:true,exact:true,words:[{say:c.say,ok:true}]};
+  const u=latin(raw).slice(0,200),P=W.map(w=>wordPat(w,many)),j=need.map(w=>w.say).join('');
+  const exact=sound(u)===sound(j)||sound(u)===sound(W.map(w=>w.say).join(''));
+  const ok=exact||!!u&&new RegExp('^'+P.map((p,i)=>many&&i===0&&W[0].th==='ผม'&&need.length>1?'(?:'+p+')?':p).join('')+'$').test(u);
+  if(ok)return{ok,exact,words:need.map(w=>({say:w.say,ok}))};
+  /* which words are there, in order: the longest run of matches */
+  const R=need.map(w=>new RegExp(wordPat(w,many),'y')),memo=new Map();
+  const f=(i,p)=>{if(i===R.length)return[0,[]];const k=i*999+p;if(memo.has(k))return memo.get(k);const a=f(i+1,p);let r=[a[0],[false,...a[1]]];
+    for(let q=p;q<u.length;q++){R[i].lastIndex=q;const m=R[i].exec(u);if(m&&m[0]){const b=f(i+1,q+m[0].length),v=b[0]+m[0].length;if(v>r[0])r=[v,[true,...b[1]]]}}memo.set(k,r);return r};
+  const hit=f(0,0)[1];return{ok,exact,words:need.map((w,i)=>({say:w.say,ok:hit[i]}))}}
 /* spaced repetition, kept on this device: id -> [step, day it is due] */
 const STEP=[1,3,7,16,35,80],NEW=7,KEY='thai.cards';
 const dayNo=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
@@ -1719,5 +1742,5 @@ const srs={
     save()},
   count:()=>all.filter(srs.known).length
 };
-return{topics,parts,all,more,basics,a1,dict,syn,find,check,asks,srs,missing};
+return{topics,parts,all,more,basics,a1,dict,syn,find,check,compare,asks,srs,missing};
 })();
