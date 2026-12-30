@@ -12,6 +12,7 @@ No server, no build step: GitHub Pages serves the files as they are.
 - Practice shows the English and asks for the Thai in Latin letters, typed or built from word blocks. `compare` in `topics.js` decides what is right: it ignores tones and accepts common other spellings.
 - `thai.html#exercise-<section>`: a mixed Thai and English exercise, open once every word of that section or topic has been practised. Answers are said or typed; `check` in `topics.js` decides what is right.
 - `thai/synonyms.js`: the synonyms under each vocabulary word, with when to use them; the search finds them too. One line per word.
+- `thai.html#letters`, `thai/letters.js`: learn to read. 19 lessons with four or five letters each, asked at least five times in a lesson (sound, pick, listen, write), then again after 1, 2, 4, 7, 14, 30 and 60 days; words made only of letters taught so far, drills for weak letters and look-alikes, and the tone rules. Add a letter or word with one line in `LESSONS`.
 - `thai/words.js`: the word by word under each Thai sentence; tapping a word lists the other sentences that use it, found automatically.
 - `globe.html`, `globe/`: Time Machine and Live Earth (`globe.html#live`). Add a history event with one line in `globe/data.js`. Data sources and licences are in `globe/README.md`.
 - `guess.html`, `guess/`: Where & when, the daily puzzle. 24 scenes in `guess/scenes.js`, shown in the order of `ORDER`, then again from the start. Add a scene there and its id to the end of `ORDER`.
