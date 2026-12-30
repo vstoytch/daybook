@@ -187,11 +187,11 @@ function info(x){
 function draw(el){
   load();clearTimeout(timer);run++;
   const d=due().length,got=items.filter(seen).length,nx=lessons.find(l=>l.letters.some(x=>!seen(x))),right=Object.values(P.c).reduce((n,s)=>n+s[2],0),tw=twinSets().length;
-  const more=[got>1&&['#exercise-letters-mix','Drill my letters','30 quick questions, weakest letters first'],tw&&['#exercise-letters-twins','Look-alikes','Only letters that are easy to mix up'],got>8&&['#exercise-letters-words','Read words','20 words with the letters you know']].filter(Boolean);
+  const more=[['#letters-build','Build words','How letters become a word, with a word builder'],got>1&&['#exercise-letters-mix','Drill my letters','30 quick questions, weakest letters first'],tw&&['#exercise-letters-twins','Look-alikes','Only letters that are easy to mix up'],got>8&&['#exercise-letters-words','Read words','20 words with the letters you know']].filter(Boolean);
   el.innerHTML=`<h1 tabindex="-1">Thai letters</h1><p class="sub">Four or five letters at a time. In a lesson you meet each one at least ${NEED} times: read it, hear it, pick it, write it. After that it comes back over days and weeks. One lesson takes 5 to 10 minutes. Do a new one only when the last one feels easy.</p>
   <div class="acts">${d?link('#exercise-letters-review',`Review ${d} letter${d===1?'':'s'}`,1):''}${nx?link('#exercise-letters-'+nx.id,`${got?'Next lesson':'Start'}: ${esc(nx.name)}`,!d):''}</div>
   <div class="meter" aria-hidden="true"><i style="width:${100*got/items.length}%"></i></div><p class="small">${got} of ${items.length} letters and signs learned, ${items.filter(strong).length} of them strong. ${right} right answers so far. Saved on this device.</p>
-  ${more.length?`<section class="sec"><h2>Repeat as often as you like</h2><div class="grid">${more.map(([h,t,s])=>`<a class="tp lttp" href="${h}"><b>${t}</b><span>${s}</span></a>`).join('')}</div></section>`:''}
+  ${more.length?`<section class="sec"><h2>${got>1?'Repeat as often as you like':'From letters to words'}</h2><div class="grid">${more.map(([h,t,s])=>`<a class="tp lttp" href="${h}"><b>${t}</b><span>${s}</span></a>`).join('')}</div></section>`:''}
   <section class="sec"><h2>Lessons</h2><ul class="goals">${lessons.map(l=>{const n=l.letters.filter(seen).length,t=l.letters.length,row=`<li><a href="#exercise-letters-${l.id}"${n===t?' class="done"':''}><b>${l.id}. ${esc(l.name)}</b><span class="n">${n===t?`Done ${P.d[l.id]||1}×`:`${n} of ${t}`}</span><span class="ltset" lang="th">${l.letters.map(x=>x.c).join('  ')}</span></a></li>`;
     return row+(l.id==='14'?`<li><a href="#letters-tones"${P.d.tones?' class="done"':''}><b>How to read the tone</b><span class="n">${P.d.tones?`Done ${P.d.tones}×`:''}</span><span>The rules in one table, then an exercise</span></a></li>`:'')}).join('')}</ul></section>
   <section class="sec"><h2>All letters</h2><p class="small">Tap one to hear it and see how to remember it. The bars show how well you know it.</p>${[['Consonants',ORDER.map(c=>by.get(c))],['Vowels',items.filter(x=>x.kind==='vowel')],['Signs',items.filter(x=>x.kind==='mark')],['Numbers',items.filter(x=>x.kind==='number')]].map(([n,a])=>`<h3 style="margin-top:24px">${n}</h3><div class="ltg">${a.map(x=>`<button type="button" data-l="${x.c}" aria-expanded="false" aria-label="${esc(x.c+' '+x.sound)}"><b lang="th">${x.c}</b><span>${esc(x.sound.replace(/ \(.*/,''))}</span>${bars(x)}</button>`).join('')}</div>`).join('')}</section>`;
@@ -221,7 +221,7 @@ const HASH=()=>location.hash;
 function start(id,el){
   load();box=el;clearTimeout(timer);const me=++run,back='#letters',here=HASH(),L=lessons.find(l=>l.id===id);
   const alive=()=>me===run&&HASH()===here;
-  if(id==='tones')return toneRound(alive);
+  if(id==='tones')return toneRound(alive);if(id==='build')return buildRound(alive);
   const node=(x,need,intro,word)=>({x,need,first:need,right:0,wrong:0,intro,word,last:-9});
   let wait=[],live=[],turn=0,onlyTwins=false,title='';
   const known=items.filter(seen);
@@ -319,6 +319,73 @@ function start(id,el){
     $('again').onclick=()=>start(id==='review'?'mix':id,box);box.onclick=e=>{const b=e.target.closest('[data-s]');if(b)say(b.dataset.s,.7)};box.querySelector('h1').focus({preventScroll:true});scrollTo(0,0)}
   box.onclick=null;next();
 }
+/* build a word: start + vowel + end + mark. In a pattern C is the start, F the end, M the place of the mark.
+   [id, sound, picture, pattern without an end, pattern with an end, short, where it goes] */
+const VOW=[['aa','aa','◌า','CMา','CMาF',0,'after the consonant'],['a','a','◌ะ ◌ั','CMะ','CัMF',1,'after it, or above it when an end letter follows'],['ii','ii','◌ี','CีM','CีMF',0,'above the consonant'],['i','i','◌ิ','CิM','CิMF',1,'above the consonant'],['uu','uu','◌ู','CูM','CูMF',0,'below the consonant'],['u','u','◌ุ','CุM','CุMF',1,'below the consonant'],['uue','uue','◌ือ ◌ื','CืMอ','CืMF',0,'above the consonant, with an extra อ when nothing follows'],['ue','ue','◌ึ','CึM','CึMF',1,'above the consonant'],
+['ee','ee','เ◌','เCM','เCMF',0,'before the consonant'],['ae','ae','แ◌','แCM','แCMF',0,'before the consonant'],['oo','oo','โ◌','โCM','โCMF',0,'before the consonant'],['aw','aw','◌อ','CMอ','CMอF',0,'after the consonant'],['o','o','not written','','CMF',1,'nowhere: it is not written'],['ai','ai','ไ◌','ไCM','',0,'before the consonant'],['ao','ao','เ◌า','เCMา','',0,'around the consonant'],['am','am','◌ำ','CMำ','',0,'above and after the consonant'],
+['ia','ia','เ◌ีย','เCีMย','เCีMยF',0,'around the consonant'],['uea','uea','เ◌ือ','เCืMอ','เCืMอF',0,'around the consonant'],['ua','ua','◌ัว ◌ว','CัMว','CMวF',0,'above and after it, or only ว when an end letter follows'],['oe','oe','เ◌อ เ◌ิ','เCMอ','เCิMF',0,'around the consonant']].map(([id,sound,pic,open,shut,short,where])=>({id,sound,pic,open,shut,short,where}));
+const VO=new Map(VOW.map(v=>[v.id,v])),STARTS=[...'กจดตบปอขฉถผฝสหคงชซทนพฟมยรลว'],ENDS=['',...'นมงกดบ'],MARKS=['','่','้','๊','๋'],SIGN={mid:'',low:'\u0300',fall:'\u0302',high:'\u0301',rise:'\u030c'};
+/* gives null when Thai has no such spelling */
+function make(c,v,f,m){
+  const V=VO.get(v),x=by.get(c),p=f?V.shut:V.open;if(!p||(m>2&&x.cls!=='m'))return null;
+  const th=p.replace('C',c).replace('F',f).replace('M',MARKS[m]),e=f?by.get(f).end:'',dead=/[ktp]/.test(e)||(!f&&!!V.short);
+  const t=m===4?'rise':m===3?'high':m===2?(x.cls==='l'?'high':'fall'):m===1?(x.cls==='l'?'fall':'low'):dead?(x.cls!=='l'?'low':V.short?'high':'fall'):x.cls==='h'?'rise':'mid';
+  const say=((c==='อ'?'':x.sound)+V.sound+e).replace(/[aeiou]/,a=>a+SIGN[t]).normalize('NFC');
+  return{th,say,tone:t,dead,c,v,f,m}}
+/* every word on the Thai pages that can be built this way */
+const made=[];for(const c of STARTS)for(const{id:v}of VOW)for(const f of ENDS)for(let m=0;m<5;m++){const w=make(c,v,f,m),d=w&&dict.get(w.th);if(d&&d.say.normalize('NFC')===w.say)made.push({...w,en:d.en})}
+function toneWhy(w){const x=by.get(w.c),k=`${w.c} is ${CLASS[x.cls]} class`;
+  return w.m>2?`Mark ${w.m} always gives a ${NAMES[w.tone]} tone.`:w.m?`${k}, and with mark ${w.m} the tone is ${NAMES[w.tone]}.`:w.dead?`${k}, there is no mark and the word stops short: ${NAMES[w.tone]} tone.`:`${k} and there is no mark: ${NAMES[w.tone]} tone.`}
+let mix={c:'ม',v:'aa',f:'ก',m:0};
+function drawBuild(el){
+  load();clearTimeout(timer);run++;
+  const ex=(a,b,c)=>`<li><b class="ltx" lang="th">${a}</b><span>${b}</span><span class="ltx" lang="th">${c}</span></li>`;
+  el.innerHTML=`<a class="back" href="#letters">All letters</a><h1 tabindex="-1">How to build a word</h1><p class="sub">Thai words are made of syllables, and every syllable is built the same way. You put it together in four steps.</p>
+  <ol class="ltsteps"><li><b>Start</b> with a consonant. It is always said first. If the word starts with a vowel sound, use the silent <span lang="th">อ</span>.</li><li><b>Add the vowel.</b> It can stand after, before, above, below or around the consonant.</li><li><b>Add an end letter</b>, if there is one. Only n, m, ng, k, t, p and the glides i and o can end a syllable.</li><li><b>Add the tone mark</b>, if there is one. It sits above the start consonant, on top of any vowel there.</li></ol>
+  <section class="sec"><h2>Try it</h2><p class="small">Change one part and watch the word change.</p><div class="fc ltout" id="out" aria-live="polite"></div><div id="picks"></div></section>
+  <div class="acts">${link('#exercise-letters-build','Build words step by step',1)}</div>
+  <section class="sec"><h2>Where the vowel goes</h2><p class="small">The same letter <span lang="th">ก</span> with different vowels.</p><ul class="ltrows">${ex('กา','gaa','after')}${ex('เก','gee','before')}${ex('กี','gii','above')}${ex('กู','guu','below')}${ex('เกา','gao','around')}${ex('กก','gòk','not written')}</ul></section>
+  <section class="sec"><h2>Longer words</h2><p class="sub">Cut them into syllables and read one after the other. There are no spaces, so look for the vowels: one that stands in front, such as <span lang="th">เ แ โ ไ</span>, always starts a new syllable.</p><ul class="ltrows">${[['กา + แฟ','กาแฟ'],['อา + หาร','อาหาร'],['โรง + แรม','โรงแรม'],['เว + ลา','เวลา'],['ห้อง + น้ำ','ห้องน้ำ'],['รอง + เท้า','รองเท้า']].map(([p,w])=>`<li><button type="button" data-say="${w}"><b class="ltx" lang="th">${p}</b><span>${esc(dict.get(w).say)}</span><span>${esc(dict.get(w).en)}</span></button></li>`).join('')}</ul></section>
+  <section class="sec"><h2>Three things that surprise you</h2><p class="note"><b>Two consonants at the start.</b> <span lang="th">ปลา</span> is bplaa: say them together. The vowel in front goes before both: <span lang="th">ไกล</span> is glai.</p><p class="note"><b>A silent ห.</b> In <span lang="th">ใหม่</span>, mài, you don’t hear the <span lang="th">ห</span>. It only changes the tone.</p><p class="note"><b>A hidden short “a”.</b> In some longer words the first consonant gets an “a” that nobody writes: <span lang="th">ตลาด</span> is dtà-làat, <span lang="th">สบาย</span> is sà-baai.</p></section>`;
+  const paint=()=>{const w=make(mix.c,mix.v,mix.f,mix.m),x=by.get(mix.c),V=VO.get(mix.v),d=w&&dict.get(w.th),mine=d&&d.say.normalize('NFC')===w.say;
+    const parts=[mix.c+' '+(mix.c==='อ'?'(silent)':x.sound),V.sound,mix.f&&mix.f+' '+by.get(mix.f).end,mix.m&&'mark '+mix.m].filter(Boolean);
+    $('out').innerHTML=w?`<p class="small">${parts.map(p=>`<span>${p}</span>`).join(' + ')}</p><p class="ltbig" lang="th">${w.th}</p><p class="q">${esc(d?d.say:w.say)}</p><p>${mine?`<b class="good">A real word:</b> ${esc(d.en)}`:d?`<b class="good">A real word:</b> ${esc(d.en)}. <span class="small">It breaks the rule a little: by its spelling it would be ${esc(w.say)}.</span>`:'<span class="small">Good for practice, but not a word in your list.</span>'}</p><p class="small">${V.id==='o'?'The vowel is not written':'The vowel goes '+V.where}. ${d&&!mine?'':toneWhy(w)}</p>${btn('hear','Listen')}`
+      :`<p>${!(mix.f?V.shut:V.open)?mix.v==='o'?'The hidden “o” needs an end letter. Choose one in step 3.':`“${V.sound}” already ends the syllable. Choose “none” in step 3.`:'Marks 3 and 4 are only used with middle class letters.'}</p>`;
+    if($('hear'))$('hear').onclick=()=>say(w.th,.7);
+    const row=(k,t,a)=>`<h3>${t}</h3><div class="ltpick" role="group" aria-label="${t.replace(/<.*?>/g,'')}">${a.map(([v,big,small])=>`<button type="button" data-p="${k}" data-v="${v}" aria-pressed="${String(mix[k])===String(v)}"><b lang="th">${big}</b><span>${small}</span></button>`).join('')}</div>`;
+    const keep=[...$('picks').querySelectorAll('.ltpick')].map(e=>e.scrollLeft);
+    $('picks').innerHTML=row('c','1. Start',STARTS.map(c=>[c,c,c==='อ'?'silent':by.get(c).sound]))+row('v','2. Vowel',VOW.map(v=>[v.id,v.id==='o'?'–':v.pic,v.id==='o'?'hidden o':v.sound]))+row('f','3. End',ENDS.map(f=>[f,f||'–',f?by.get(f).end:'none']))+row('m','4. Mark',MARKS.map((m,i)=>[i,m?'◌'+m:'–',i?'mark '+i:'none']));
+    [...$('picks').querySelectorAll('.ltpick')].forEach((e,i)=>{if(keep.length)e.scrollLeft=keep[i];else{const a=e.querySelector('[aria-pressed=true]');e.scrollLeft=a.offsetLeft-e.offsetLeft-e.clientWidth/2+a.offsetWidth/2}});return w};
+  paint();
+  el.onclick=e=>{const s=e.target.closest('[data-say]');if(s)return say(s.dataset.say,.7);const b=e.target.closest('[data-p]');if(!b)return;const k=b.dataset.p;mix[k]=k==='m'?+b.dataset.v:b.dataset.v;const w=paint(),f=$('picks').querySelector(`[data-p="${k}"][aria-pressed=true]`);if(f)f.focus({preventScroll:true});if(w)say(w.th,.7)};
+}
+/* the exercise: one word at a time, one step at a time */
+function buildRound(alive){
+  const ok=c=>seen(by.get(c)),lv=c=>{const x=by.get(c)||by.get('◌'+c)||by.get(c+'◌');return x?at(x.lesson):0};
+  const hard=w=>Math.max(...[...w.th].map(lv),w.v==='o'?9:0),mine=made.filter(w=>[...w.th].every(c=>{const x=by.get(c)||by.get('◌'+c)||by.get(c+'◌');return x&&seen(x)})&&(w.v!=='o'||P.d['10']));
+  const from=mine.length>=8?mine:[...made].sort((a,b)=>hard(a)-hard(b)).slice(0,16),W=mixed(from).slice(0,8);let i=0,good=0,steps=0;
+  const word=()=>{if(!alive())return;const w=W[i],V=VO.get(w.v),x=by.get(w.c),todo=['c','v','f',...(w.dead?[]:['m'])];let s=0,slip=false;
+    const now=()=>s===0?'':s===1?w.c:s===2?(V.open||w.c).replace('C',w.c).replace('M',''):make(w.c,w.v,w.f,0).th;
+    const step=()=>{if(!alive())return;const k=todo[s];if(!k)return done();
+      let o,ask,lab,right=w[k];
+      if(k==='c'){const u=new Set([x.sound]);o=[w.c];for(const c of[...mixed(STARTS.filter(ok)),...mixed([...'มนกดบรลยปตวอ'])])if(o.length<4&&!u.has(by.get(c).sound)){u.add(by.get(c).sound);o.push(c)}ask=w.c==='อ'?'It starts with a vowel sound. Which letter carries it?':`Which letter starts it with “${x.sound}”?`;lab=c=>c}
+      else if(k==='v'){o=[w.v,...mixed(VOW.filter(v=>v.id!==w.v&&(w.f?v.shut:v.open)&&v.id!=='o')).slice(0,3).map(v=>v.id)];ask=`Which one makes “${V.sound}” here?`;lab=v=>{const p=w.f?VO.get(v).shut:VO.get(v).open;return p.replace('M','').replace('F','').replace('C',w.c)+(v==='o'?' (nothing)':'')}}
+      else if(k==='f'){o=['',...(w.f?[w.f]:[]),...mixed(ENDS.filter(f=>f&&f!==w.f))].slice(0,4);ask='Does it need an end letter?';lab=f=>f||'No end letter'}
+      else{o=x.cls==='m'?[0,1,2,3,4]:[0,1,2];ask=`${w.c} is ${CLASS[x.cls]} class. Which mark makes the tone ${NAMES[w.tone]}?`;lab=m=>m?'◌'+MARKS[m]:'No mark'}
+      if(k!=='m')o=mixed(o);
+      box.innerHTML=`<div class="pbar"><span class="small">Word ${i+1} of ${W.length} · step ${s+1} of ${todo.length}</span><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#letters-build">Stop</a></div><div class="fc" style="min-height:210px"><p class="q">${esc(w.say)}</p><p>${esc(w.en)}</p><p class="ltbig" lang="th" style="font-size:64px;min-height:1.5em">${now()}</p>${btn('hear','Listen')}</div><p style="margin:16px 0 0;font-weight:700">${ask}</p><div class="opts ltopts">${o.map((v,n)=>`<button data-k="${n}"><b class="ltl" lang="th"${/[a-z]/i.test(lab(v))?' style="font-size:19px"':''}>${lab(v)}</b></button>`).join('')}</div><div id="after" aria-live="polite"></div>`;
+      $('hear').onclick=()=>say(w.th,.6);if(!s)say(w.th,.6);
+      const B=[...box.querySelectorAll('.ltopts button')];B.forEach(b=>b.onclick=()=>{const yes=o[b.dataset.k]===right;steps++;if(yes)good++;else slip=true;B.forEach((z,n)=>{z.disabled=true;if(o[n]===right)z.className='r'});if(!yes)b.className='w';
+        if(yes&&k!=='m'){$('after').innerHTML='<p class="good" style="margin:14px 0 0">Correct</p>';timer=setTimeout(()=>{s++;step()},700);return}
+        $('after').innerHTML=`<div class="note"><b>${yes?'Correct.':'Not quite.'}</b> ${k==='c'?`<span lang="th">${w.c}</span>: ${esc(x.tip)}`:k==='v'?V.id==='o'?'The short “o” is not written.':`“${V.sound}” goes ${V.where}.`:k==='f'?w.f?`It ends in ${by.get(w.f).end}: that is <span lang="th">${w.f}</span>.`:'You hear nothing after the vowel.':toneWhy(w)}</div><div class="two one">${btn('nx','Go on',1)}</div>`;$('nx').onclick=()=>{s++;step()};$('nx').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'})});scrollTo(0,0)};
+    const done=()=>{if(slip&&!w.again&&W.length<12)W.push({...w,again:true});say(w.th,.7);
+      box.innerHTML=`<div class="pbar"><span class="small">Word ${i+1} of ${W.length}</span><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#letters-build">Stop</a></div><div class="fc"><p class="good">You built it</p><p class="ltbig" lang="th">${w.th}</p><p class="q">${esc(w.say)}</p><p>${esc(w.en)}</p><p class="small">${toneWhy(w)}</p>${btn('hear','Listen')}</div><p class="small" style="margin-top:12px">Say it out loud three times, then go on.</p><div class="two one">${btn('nx',i<W.length-1?'Next word':'See the result',1)}</div>`;
+      $('hear').onclick=()=>say(w.th,.6);$('nx').onclick=()=>{i++;i<W.length?word():end()};$('nx').focus({preventScroll:true});scrollTo(0,0)};
+    step()};
+  const end=()=>{P.d.build=(P.d.build||0)+1;save();box.innerHTML=`<h1 tabindex="-1">Well done</h1><p class="sub">You built these words. ${good} of ${steps} steps right.</p><div class="ltg">${[...new Map(W.map(w=>[w.th,w])).values()].map(w=>`<button type="button" class="ltw" data-s="${w.th}"><b lang="th">${w.th}</b><span>${esc(w.say)}</span></button>`).join('')}</div><div class="acts">${btn('again','Build some more',1)}<a class="back" href="#letters-build">Back to the builder</a></div>`;
+    $('again').onclick=()=>start('build',box);box.onclick=e=>{const b=e.target.closest('[data-s]');if(b)say(b.dataset.s,.7)};box.querySelector('h1').focus({preventScroll:true});scrollTo(0,0)};
+  box.onclick=null;word();
+}
 function toneRound(alive){
   const Q=[...mixed(ORDER.filter(c=>'กจดตบปอขฉถผฝสหศคงชซทนพฟมยรลว'.includes(c))).slice(0,6).map(c=>({x:by.get(c)})),...mixed(toneWords).slice(0,14).map(w=>({w}))];let i=0,good=0;
   const T=['mid','low','fall','high','rise'];
@@ -330,6 +397,6 @@ function toneRound(alive){
   const end=()=>{P.d.tones=(P.d.tones||0)+1;save();box.innerHTML=`<h1 tabindex="-1">${good} of ${Q.length} right</h1><p class="sub">${good>=16?'You can read tones. Now say each word out loud with its tone.':'This takes many rounds. Look at the table again, then do one more.'}</p><div class="acts">${btn('again','Once more',1)}<a class="back" href="#letters-tones">Back to the table</a></div>`;$('again').onclick=()=>start('tones',box);box.querySelector('h1').focus({preventScroll:true});scrollTo(0,0)};
   box.onclick=null;ask();
 }
-return{lessons,items,missing,tone,heard,toneWords,start,draw,drawTones,due:()=>{load();return due().length},
+return{lessons,items,missing,tone,heard,toneWords,start,draw,drawTones,drawBuild,make,made,due:()=>{load();return due().length},
   init(o){({$,say,voice,esc}=o)}};
 })();

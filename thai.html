@@ -80,6 +80,9 @@ main.wrap{padding-block:32px 72px}
 .ltb{display:flex;gap:3px;justify-content:center;margin-top:8px}.ltb i{width:7px;height:7px;border-radius:50%;background:var(--line)}.ltb .f{background:var(--link)}
 .ltopts{grid-template-columns:1fr 1fr}.ltopts button{text-align:center}.ltopts .ltl{font-size:40px;line-height:1.55}
 .lttiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.lttiles button{min-width:60px;min-height:64px;padding:0 14px;font-size:30px;line-height:1.6;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.lttiles button:disabled{opacity:.25}
+.ltsteps{max-width:62ch;padding-left:24px;margin:18px 0 0}.ltsteps li{margin-top:10px}
+.ltout{min-height:350px}.ltpick{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin-top:6px}#picks h3{margin-top:20px;font-size:19px}.ltpick button{flex:none;min-width:58px;padding:4px 10px 8px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.ltpick button[aria-pressed=true]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}.ltpick b{display:block;font-size:26px;line-height:1.6;white-space:nowrap}.ltpick span{display:block;font-size:14px;line-height:1.2;color:var(--mute);white-space:nowrap}
+.ltrows{list-style:none;margin:12px 0 0;padding:0}.ltrows li{border-top:1px solid var(--line)}.ltrows li:not(:has(button)),.ltrows button{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;align-items:center;width:100%;min-height:56px;text-align:left}.ltrows button{border:0;background:none;padding:0}.ltrows b{font-size:22px;line-height:1.7}.ltrows span{font-size:16px;color:var(--mute)}
 #cv{width:min(280px,100%);aspect-ratio:1;border:1px solid var(--link);border-radius:18px;background:var(--bg);touch-action:none;cursor:crosshair}
 .ltt{overflow-x:auto;margin-top:14px}.ltt table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:14px;line-height:1.4}.ltt th,.ltt td{text-align:left;vertical-align:top;padding:10px 8px 10px 0;border-top:1px solid var(--line)}.ltt td b,.ltt td span{display:block}.ltt td span{font-size:20px;line-height:1.6}.ltt thead th{border:0}
 </style>
@@ -128,7 +131,7 @@ main.wrap{padding-block:32px 72px}
 <script src="thai/a1.js?v=1"></script>
 <script src="thai/topics.js?v=7"></script>
 <script src="thai/words.js?v=2"></script>
-<script src="thai/letters.js?v=1"></script>
+<script src="thai/letters.js?v=2"></script>
 <script>
 {
 const {topics,parts,all,basics,a1,dict,syn,find,check,compare,asks,srs}=THAITOPICS,$=id=>document.getElementById(id);
@@ -345,7 +348,7 @@ function route(){
     else{const c=srs.today();begin(c.length?c.slice(0,40):all.filter(c=>!srs.seen(c)).slice(0,srs.NEW).concat(all.filter(srs.seen).slice(-8)),'#')}}
   else if(h==='check'){show('prac');startCheck()}
   else if(h==='a1'){show('a1');drawA1()}
-  else if(h==='letters'||h==='letters-tones'){show('abc');h==='letters'?LT.draw($('abc')):LT.drawTones($('abc'))}
+  else if(h==='letters'||h==='letters-tones'||h==='letters-build'){show('abc');(h==='letters'?LT.draw:h==='letters-build'?LT.drawBuild:LT.drawTones)($('abc'))}
   else if(h==='words'){show('words');drawWords()}
   else if(t){show('topic');drawTopic(t)}
   else{show('home');drawHome()}
